@@ -1413,11 +1413,10 @@
     /* tabelas  cartoes */
     .tbl-wrap{background:transparent;border:0;border-radius:0}
     .tbl thead{display:none}
-    /* R69: nas tabelas com cabecalho verde, a barra de titulos aparece no telemovel */
-    .tbl-wrap.tbl-verde .tbl thead{
-      display:table;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;
-      margin-bottom:9px;border-radius:10px;overflow:hidden;
-    }
+    /* R103: no telemovel cada linha ja e' um cartao com o nome do veiculo e os
+       valores por baixo --- a barra de titulos (Carro/Cliente/Tel./Data/Estado/
+       Valor/IVA/Total) era ruido e desaparece, como nas restantes tabelas */
+    .tbl-wrap.tbl-verde .tbl thead{display:none}
     /* R80: so a linha de titulos (thead) escapa ao formato de cartao; a 1.a linha
        de dados tem de ser cartao como as outras */
     .tbl-wrap.tbl-verde .tbl thead tr:first-child{display:table-row;background:transparent;border:0;padding:0;margin:0}
@@ -1443,11 +1442,21 @@
     .tbl td{border:0;padding:3px 0;font-size:12.5px}
     .tbl td:first-child{margin-bottom:4px}
     .tbl td:last-child{text-align:left!important}
-    /* R102: no telemovel a foto do carro e' o destaque do cartao, nao um
-       icone de 52x38 px. O nome do veiculo fica por baixo da foto. */
+    /* R102/R103: no telemovel a foto do carro e' o destaque do cartao; o nome e o
+       cliente ficam por baixo e os tres valores alinham a' direita, como em Vendas */
+    .tbl-wrap .tbl tr.cli{display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+    .tbl-wrap .tbl tr.cli>td{padding:0;border:0;width:auto}
+    .tbl-wrap .tbl tr.cli>td:nth-child(1){grid-column:1 / -1;margin-bottom:8px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(2){grid-column:1;font-weight:700;font-size:14.5px;color:var(--ink)}
+    .tbl-wrap .tbl tr.cli>td:nth-child(3){grid-column:1;color:var(--muted);font-size:12.5px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(4){grid-column:1;color:var(--muted);font-size:12px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(5){grid-column:1;margin-top:8px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(6),
+    .tbl-wrap .tbl tr.cli>td:nth-child(8){grid-column:2;text-align:right!important;font-weight:700;font-size:14.5px;color:var(--ink)}
+    .tbl-wrap .tbl tr.cli>td:nth-child(7){grid-column:2;text-align:right!important;color:var(--muted);font-size:12px}
     .tbl td .cell-car{display:block}
     .tbl td .cell-car img{width:100%;height:auto;aspect-ratio:16/9;border-radius:11px}
-    .tbl td .cell-car .b{display:block;margin-top:8px;font-size:14.5px}
+    .tbl td .cell-car .b{display:block;margin-top:8px;font-size:15px;font-weight:800}
 
     .ov{padding:12px 10px}
     .modal{padding:20px 18px 18px;border-radius:14px;max-height:calc(100dvh - 24px)}
@@ -1508,6 +1517,14 @@
   /* tablet em retrato e telemoveis grandes: 3 colunas de cartoes */
   @media (min-width:620px) and (max-width:1180px){
     .cars{grid-template-columns:repeat(3,1fr)}
+  }
+
+  /* R103: em ecras medios (tablet) a foto em destaque nao pode comer o cartao
+     inteiro --- fica alta mas limitada, para se ver mais do que um negocio */
+  @media (min-width:601px) and (max-width:1180px){
+    .tbl td .cell-car img,
+    .vneg .topo img.vneg-foto,
+    .orc-top img.orc-foto{aspect-ratio:auto;height:200px;object-fit:cover}
   }
 
   /* telemovel estreito (ate 400 px) */
