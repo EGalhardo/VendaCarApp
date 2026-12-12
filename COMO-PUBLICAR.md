@@ -1,0 +1,40 @@
+# Como publicar a VendaCarApp (site online)
+
+O código está todo no GitHub. O que falta é **ligar a publicação** — o GitHub Pages
+nunca foi ativado e o endereço antigo `vendacar-orpin.vercel.app` já não existe
+(devolve `DEPLOYMENT_NOT_FOUND`).
+
+## Opção A — GitHub Pages (10 segundos, grátis, atualiza sozinho a cada push)
+
+1. Abrir https://github.com/EGalhardo/VendaCarApp/settings/pages
+2. Em **Source** escolher **Deploy from a branch**
+3. **Branch:** `main` — pasta: `/ (root)` → **Save**
+4. Esperar 1 a 2 minutos. Endereço final:
+
+   **https://egalhardo.github.io/VendaCarApp/**
+
+Não é preciso configurar mais nada: o `index.html` está na raiz do `main`, é um
+ficheiro único e **não tem nenhuma dependência externa** (sem CDN, sem fontes
+externas) — por isso funciona tal e qual no Pages.
+
+## Opção B — Vercel
+
+Se preferirem a Vercel: criar um projeto novo ligado ao repositório
+`EGalhardo/VendaCarApp` (framework: *Other*, sem build) e o site fica em
+`https://<nome>.vercel.app`. Depois é só dizer-me o endereço para eu confirmar
+que serve a versão certa.
+
+## Como confirmo que está publicado a versão certa
+
+Comparo o `sha256` do ficheiro em produção com o do repositório.
+Versão atual (commit `78aa26a`, R107):
+
+```
+4e9f7a1f447ff89a3de3a34724b28ac09d31176a65eef88be5ff7cdc5055d32a  index.html
+```
+
+## Se quiserem que eu ligue o Pages por API
+
+Preciso de um token com a permissão **Pages: Read and write** neste repositório
+(o token atual não a tem — o GitHub responde `403 Resource not accessible`).
+Criar em https://github.com/settings/personal-access-tokens
