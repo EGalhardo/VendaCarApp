@@ -1384,6 +1384,28 @@
     .d-price{font-size:25px;margin-top:12px}
     .mini img{width:84px;height:60px}
 
+    /* R102: no telemovel a foto do carro e' o destaque do cartao --- antes era
+       uma miniatura de 52x38 px (Orcamentos) e 96x68 px (Vendas), ilegivel */
+    .orc-card .orc-top{
+      display:grid;grid-template-columns:1fr auto;grid-template-areas:"foto foto" "info valor";
+      gap:10px 12px;align-items:center;
+    }
+    .orc-card .orc-top img.orc-foto{
+      grid-area:foto;width:100%;height:auto;aspect-ratio:16/9;border-radius:11px;
+    }
+    .orc-card .orc-info{grid-area:info;min-width:0}
+    .orc-card .orc-top>div:last-child{grid-area:valor;align-items:flex-end}
+
+    .vneg .topo{
+      display:grid;grid-template-columns:1fr auto;grid-template-areas:"foto foto" "nome valor";
+      gap:10px 12px;align-items:center;
+    }
+    .vneg .topo img.vneg-foto{
+      grid-area:foto;width:100%;height:auto;aspect-ratio:16/9;border-radius:11px;
+    }
+    .vneg .topo>div{grid-area:nome;min-width:0}
+    .vneg .topo .vl{grid-area:valor;margin-left:0;font-size:14px}
+
     .stat-grid{grid-template-columns:1fr 1fr;gap:12px}
     .stat-card{padding:14px}
     .stat-card .n{font-size:22px}
@@ -1421,7 +1443,11 @@
     .tbl td{border:0;padding:3px 0;font-size:12.5px}
     .tbl td:first-child{margin-bottom:4px}
     .tbl td:last-child{text-align:left!important}
-    .tbl td .cell-car img{width:52px;height:38px}
+    /* R102: no telemovel a foto do carro e' o destaque do cartao, nao um
+       icone de 52x38 px. O nome do veiculo fica por baixo da foto. */
+    .tbl td .cell-car{display:block}
+    .tbl td .cell-car img{width:100%;height:auto;aspect-ratio:16/9;border-radius:11px}
+    .tbl td .cell-car .b{display:block;margin-top:8px;font-size:14.5px}
 
     .ov{padding:12px 10px}
     .modal{padding:20px 18px 18px;border-radius:14px;max-height:calc(100dvh - 24px)}
@@ -1444,7 +1470,8 @@
     .cli-head{flex-wrap:wrap;gap:10px}
     .cli-stats{gap:16px;width:100%;justify-content:flex-start;text-align:left}
     .orc-rows{grid-template-columns:1fr;gap:0}
-    .orc-top img{width:74px;height:54px}
+    .orc-top img.orc-foto{width:100%;height:auto}
+    .orc-top img:not(.orc-foto){width:74px;height:54px}
     .orc-val{font-size:15.5px}
     .orc-actions{flex-direction:column;gap:9px}
     /* acao principal com altura de toque confortavel (estava a colapsar) */
@@ -3861,7 +3888,7 @@ function renderVendas(){
     const c = CARROS.find(x => x.id === o.carro) || CARROS[0];
     const valor = totalOrc(o);
     return `<article class="vneg${fechado ? ' fechado' : ''}" data-orc="${o.id}">
-      <div class="topo">${o.carro ? '<img' + attrFoto(c.img) + ' alt="">' : ''}
+      <div class="topo">${o.carro ? '<img class="vneg-foto"' + attrFoto(c.img) + ' alt="">' : ''}
         <div><div class="nm">${o.nome}</div><div class="cr">${nomeDoCarro(o)} \u00B7 ${fmtTel(o.tel)}</div></div>
         <div class="vl" data-valor="${valor}">${fmt(valor)}</div>
       </div>
@@ -5542,7 +5569,7 @@ function abrirCliente(nome, tel, semNavegar){
     const saldo = Math.max(valorOrc(o) - (o.entrada || 0), 0);   /* R92 */
     return `<article class="orc-card">
       <div class="orc-top">
-        ${o.carro ? '<img' + attrFoto(c.img) + ' alt="">' : ''}
+        ${o.carro ? '<img class="orc-foto"' + attrFoto(c.img) + ' alt="">' : ''}
         <div class="orc-info">
           <div class="n">${nomeDoCarro(o)}</div>
           <div class="m">${o.carro ? c.tipo : 'Modelo j\u00E1 n\u00E3o est\u00E1 no estoque'}</div>
