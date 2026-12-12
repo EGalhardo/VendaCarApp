@@ -1454,6 +1454,27 @@
     .tbl-wrap .tbl tr.cli>td:nth-child(6),
     .tbl-wrap .tbl tr.cli>td:nth-child(8){grid-column:2;text-align:right!important;font-weight:700;font-size:14.5px;color:var(--ink)}
     .tbl-wrap .tbl tr.cli>td:nth-child(7){grid-column:2;text-align:right!important;color:var(--muted);font-size:12px}
+    /* R104: Clientes --- o cabecalho (Cliente/Telefone/Orcamentos/Total/Ultimo
+       contacto) deixa de aparecer no telemovel e o cartao fica com a mesma
+       harmonia de Orcamentos/Vendas: quem e' em cima, valores a' direita,
+       ultimo contacto em baixo, apagar no canto superior direito */
+    .tbl-wrap .tbl tr.cli{
+      display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;
+      position:relative;
+    }
+    .tbl-wrap .tbl tr.cli>td{padding:0!important;border:0!important;width:auto}
+    .tbl-wrap .tbl tr.cli>td:nth-child(1){grid-area:1 / 1}
+    .tbl-wrap .tbl tr.cli>td:nth-child(6){grid-area:1 / 2;justify-self:end;align-self:center}
+    .tbl-wrap .tbl tr.cli>td:nth-child(2){grid-area:2 / 1;color:var(--muted);font-size:12.5px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(3){grid-area:2 / 2;text-align:right!important;color:var(--muted);font-size:12px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(4){grid-area:3 / 2;text-align:right!important;font-weight:800;font-size:15px;color:var(--ink)}
+    .tbl-wrap .tbl tr.cli>td:nth-child(5){grid-area:4 / 1;color:var(--muted);font-size:12px;margin-top:2px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(1) .cell-car{display:flex;align-items:center;gap:12px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(1) .cell-car .avx{
+      width:46px;height:46px;font-size:16px;border-radius:50%;flex:0 0 auto;
+    }
+    .tbl-wrap .tbl tr.cli>td:nth-child(1) .cell-car .b{font-size:15px;font-weight:800;color:var(--ink)}
+
     .tbl td .cell-car{display:block}
     .tbl td .cell-car img{width:100%;height:auto;aspect-ratio:16/9;border-radius:11px}
     .tbl td .cell-car .b{display:block;margin-top:8px;font-size:15px;font-weight:800}
