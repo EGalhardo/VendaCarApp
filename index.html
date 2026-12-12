@@ -1397,14 +1397,14 @@
     .orc-card .orc-top>div:last-child{grid-area:valor;align-items:flex-end}
 
     .vneg .topo{
-      display:grid;grid-template-columns:1fr auto;grid-template-areas:"foto foto" "nome valor";
-      gap:10px 12px;align-items:center;
+      display:grid;grid-template-columns:1fr;grid-template-areas:"foto" "nome" "valor";
+      gap:6px;align-items:start;
     }
     .vneg .topo img.vneg-foto{
       grid-area:foto;width:100%;height:auto;aspect-ratio:16/9;border-radius:11px;
     }
     .vneg .topo>div{grid-area:nome;min-width:0}
-    .vneg .topo .vl{grid-area:valor;margin-left:0;font-size:14px}
+    .vneg .topo .vl{grid-area:valor;margin-left:0;font-size:15px;margin-top:2px}
 
     .stat-grid{grid-template-columns:1fr 1fr;gap:12px}
     .stat-card{padding:14px}
@@ -1444,37 +1444,43 @@
     .tbl td:last-child{text-align:left!important}
     /* R102/R103: no telemovel a foto do carro e' o destaque do cartao; o nome e o
        cliente ficam por baixo e os tres valores alinham a' direita, como em Vendas */
-    .tbl-wrap .tbl tr.cli{display:grid;grid-template-columns:1fr auto;gap:2px 10px}
-    .tbl-wrap .tbl tr.cli>td{padding:0;border:0;width:auto}
-    .tbl-wrap .tbl tr.cli>td:nth-child(1){grid-column:1 / -1;margin-bottom:8px}
-    .tbl-wrap .tbl tr.cli>td:nth-child(2){grid-column:1;font-weight:700;font-size:14.5px;color:var(--ink)}
-    .tbl-wrap .tbl tr.cli>td:nth-child(3){grid-column:1;color:var(--muted);font-size:12.5px}
-    .tbl-wrap .tbl tr.cli>td:nth-child(4){grid-column:1;color:var(--muted);font-size:12px}
-    .tbl-wrap .tbl tr.cli>td:nth-child(5){grid-column:1;margin-top:8px}
+    /* R105: no telemovel cada dado fica POR BAIXO da imagem (uma coluna) ---
+       nada ao lado, para o cartao se ler de cima para baixo */
+    .tbl-wrap .tbl tr.cli{display:grid;grid-template-columns:1fr;gap:0}
+    .tbl-wrap .tbl tr.cli>td{padding:0;border:0;width:auto;text-align:left!important}
+    .tbl-wrap .tbl tr.cli>td:nth-child(1){margin-bottom:8px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(2){font-weight:800;font-size:15px;color:var(--ink);margin-bottom:2px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(3){color:var(--muted);font-size:12.5px;margin-bottom:2px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(4){color:var(--muted);font-size:12px;margin-bottom:8px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(5){margin-bottom:10px}
     .tbl-wrap .tbl tr.cli>td:nth-child(6),
-    .tbl-wrap .tbl tr.cli>td:nth-child(8){grid-column:2;text-align:right!important;font-weight:700;font-size:14.5px;color:var(--ink)}
-    .tbl-wrap .tbl tr.cli>td:nth-child(7){grid-column:2;text-align:right!important;color:var(--muted);font-size:12px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(8){font-weight:800;font-size:15px;color:var(--ink);margin-top:2px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(7){color:var(--muted);font-size:12px;margin-top:2px}
     /* R104: Clientes --- o cabecalho (Cliente/Telefone/Orcamentos/Total/Ultimo
        contacto) deixa de aparecer no telemovel e o cartao fica com a mesma
        harmonia de Orcamentos/Vendas: quem e' em cima, valores a' direita,
        ultimo contacto em baixo, apagar no canto superior direito */
-    .tbl-wrap .tbl tr.cli{
-      display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;
-      position:relative;
-    }
-    .tbl-wrap .tbl tr.cli>td{padding:0!important;border:0!important;width:auto}
-    .tbl-wrap .tbl tr.cli>td:nth-child(1){grid-area:1 / 1}
-    .tbl-wrap .tbl tr.cli>td:nth-child(6){grid-area:1 / 2;justify-self:end;align-self:center}
-    .tbl-wrap .tbl tr.cli>td:nth-child(2){grid-area:2 / 1;color:var(--muted);font-size:12.5px}
-    .tbl-wrap .tbl tr.cli>td:nth-child(3){grid-area:2 / 2;text-align:right!important;color:var(--muted);font-size:12px}
-    .tbl-wrap .tbl tr.cli>td:nth-child(4){grid-area:3 / 2;text-align:right!important;font-weight:800;font-size:15px;color:var(--ink)}
-    .tbl-wrap .tbl tr.cli>td:nth-child(5){grid-area:4 / 1;color:var(--muted);font-size:12px;margin-top:2px}
+    /* R105: Clientes --- mesma leitura de cima para baixo; o botao apagar fica
+       na ultima linha, alinhado a' direita, sem tapar nada */
+    .tbl-wrap .tbl tr.cli{display:grid;grid-template-columns:1fr;gap:0;position:relative}
+    .tbl-wrap .tbl tr.cli>td{padding:0!important;border:0!important;width:auto;text-align:left!important}
+    .tbl-wrap .tbl tr.cli>td:nth-child(6){justify-self:end;margin-top:10px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(2){color:var(--muted);font-size:12.5px;margin-top:4px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(3){color:var(--muted);font-size:12px;margin-top:2px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(4){font-weight:800;font-size:15px;color:var(--ink);margin-top:2px}
+    .tbl-wrap .tbl tr.cli>td:nth-child(5){color:var(--muted);font-size:12px;margin-top:2px}
     .tbl-wrap .tbl tr.cli>td:nth-child(1) .cell-car{display:flex;align-items:center;gap:12px}
     .tbl-wrap .tbl tr.cli>td:nth-child(1) .cell-car .avx{
       width:46px;height:46px;font-size:16px;border-radius:50%;flex:0 0 auto;
     }
     .tbl-wrap .tbl tr.cli>td:nth-child(1) .cell-car .b{font-size:15px;font-weight:800;color:var(--ink)}
 
+    /* R103 deixou o .cell-car em flex (avatar + nome, usado em Clientes). No
+       cartao de Orcamentos a foto fica em cima e o nome por baixo dela. */
+    .tbl-wrap .tbl tr.cli>td:nth-child(1) .cell-car{display:block}
+    /* R105: os valores (class "b") herdavam float:right e ficavam ao lado;
+       no telemovel passam a ficar por baixo, alinhados a' esquerda */
+    .tbl td.b{float:none!important;display:block;width:100%!important;text-align:left!important}
     .tbl td .cell-car{display:block}
     .tbl td .cell-car img{width:100%;height:auto;aspect-ratio:16/9;border-radius:11px}
     .tbl td .cell-car .b{display:block;margin-top:8px;font-size:15px;font-weight:800}
