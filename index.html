@@ -1448,6 +1448,17 @@
        nada ao lado, para o cartao se ler de cima para baixo */
     .tbl-wrap .tbl tr.cli{display:grid;grid-template-columns:1fr;gap:0}
     .tbl-wrap .tbl tr.cli>td{padding:0;border:0;width:auto;text-align:left!important}
+    /* R107: cada dado passa a ter o nome por cima, para se saber o que e' */
+    .tbl-wrap .tbl tr.cli>td[data-c]::before{
+      content:attr(data-c) ": ";font-size:11px;font-weight:700;color:var(--muted);
+      letter-spacing:.2px;display:inline;
+    }
+    .tbl-wrap .tbl tr.cli>td[data-c="Ve\ED culo"]::before{content:none;display:none}
+    #tblOrc tr.cli .cell-car .b::before{
+      content:"Modelo";display:block;font-size:11px;font-weight:700;
+      color:var(--muted);letter-spacing:.2px;margin:8px 0 1px;
+    }
+    .tbl-wrap .tbl tr.cli>td.b[data-c]::before{color:var(--muted);font-weight:700}
     .tbl-wrap .tbl tr.cli>td:nth-child(1){margin-bottom:8px}
     .tbl-wrap .tbl tr.cli>td:nth-child(2){font-weight:800;font-size:15px;color:var(--ink);margin-bottom:2px}
     .tbl-wrap .tbl tr.cli>td:nth-child(3){color:var(--muted);font-size:12.5px;margin-bottom:2px}
