@@ -1278,7 +1278,7 @@
   /* R88: telemovel e tablet EM PE usam appbar + area central + navbar. A regra
      e' a orientacao (largura <= altura), nao a largura, por isso um tablet em
      pe (768, 820, 834, 900, 1024 px) tambem recebe a navbar inferior. */
-  @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1){
+  @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
     .app{
       grid-template-columns:auto 1fr;
       grid-template-rows:58px 1fr 66px;
@@ -1544,6 +1544,35 @@
   /* tablet em retrato e telemoveis grandes: 3 colunas de cartoes */
   @media (min-width:620px) and (max-width:1180px){
     .cars{grid-template-columns:repeat(3,1fr)}
+  }
+
+  /* R106: telemovel deitado --- a barra lateral nao cabe e a navbar tambem nao
+     aparecia (a media query vertical exige altura > largura), deixando a app
+     sem navegacao: fica a appbar + conteudo + navbar em baixo */
+  @media (max-width:1180px) and (orientation:landscape) and (max-height:600px){
+    .app{
+      grid-template-columns:1fr;
+      grid-template-rows:auto 1fr auto;
+      grid-template-areas:"brand" "bar" "content";
+      height:100vh;height:calc(var(--vh,1vh)*100);height:100dvh;
+    }
+    .app{grid-template-columns:1fr!important}
+    .brand{grid-area:brand;border-bottom:0;justify-self:stretch!important;align-self:center;width:auto!important}
+    .brand.eh-logo,.brand{background:#fff}
+    .brand::after{display:none}
+    .bar{grid-area:bar}
+    .side{display:none}
+    .content{grid-area:content;padding-bottom:82px;overflow:auto}
+    .navbar{
+      display:flex!important;grid-area:content;align-self:end;justify-self:stretch;
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
+      height:auto!important;min-height:0!important;
+      padding:0 0 env(safe-area-inset-bottom);margin:0;
+      background:#fff;border-top:1px solid var(--gray-line);
+    }
+    .navbar .nav-item{flex:1;flex-direction:column;gap:3px;padding:8px 2px 9px;font-size:10.5px;height:auto}
+    .navbar .nav-item .ico,.navbar .nav-item svg{width:20px;height:20px}
+    html[data-tema="escuro"] .navbar{background:#040d1f;border-top-color:#17375e}
   }
 
   /* R103: em ecras medios (tablet) a foto em destaque nao pode comer o cartao
