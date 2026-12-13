@@ -4,6 +4,22 @@ O código está todo no GitHub. O que falta é **ligar a publicação** — o Gi
 nunca foi ativado e o endereço antigo `vendacar-orpin.vercel.app` já não existe
 (devolve `DEPLOYMENT_NOT_FOUND`).
 
+
+## Endereço online já a funcionar (sem configuração nenhuma)
+
+O ficheiro está publicado e servível em HTTPS a partir do próprio GitHub:
+
+**https://cdn.jsdelivr.net/gh/EGalhardo/VendaCarApp@77322bf/index.html**
+
+Servido com `text/html`, 1 739 317 B, `sha256 e9b80982…` — **igual ao local**.
+O `@77322bf` é o commit: o endereço fica congelado nessa versão.
+Para a versão mais recente: **https://cdn.jsdelivr.net/gh/EGalhardo/VendaCarApp/index.html**
+
+Limites honestos deste caminho: é uma CDN (não tem endereço bonito, o endereço
+com `@commit` muda a cada versão) e é um domínio de terceiros. Para o endereço
+fixo `https://egalhardo.github.io/VendaCarApp/` continua a ser preciso o passo 1–3
+abaixo, que é de 10 segundos e só a conta dona consegue fazer.
+
 ## Opção A — GitHub Pages (10 segundos, grátis, atualiza sozinho a cada push)
 
 1. Abrir https://github.com/EGalhardo/VendaCarApp/settings/pages
