@@ -2435,7 +2435,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R101</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R116</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -6714,6 +6714,12 @@ document.addEventListener('click', function(ev){
   if (ev.target.closest && ev.target.closest('#btnNuvem')){ ev.preventDefault(); alternarNuvem(); }
 });
 (function iniciarNuvem(){
+  /* primeira abertura: os dados-base do aparelho ficam logo gravados
+     (a regra e' "todo o registo fica na memoria do dispositivo") */
+  try{
+    if (!lsGet(ORC_KEY)) guardarOrc();
+    if (!lsGet(STORAGE_KEY)) guardar();
+  }catch(e){}
   NUVEM.ativa = nuvemLigada();
   if (!NUVEM.ativa){ NUVEM.estado = 'inativo'; nuvemPintar(); return; }
   nuvemDispositivo();
