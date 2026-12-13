@@ -8,3 +8,5 @@ node_modules/
 .sudo_as_admin_successful
 *.bundle
 .npm/
+node_modules/
+.vercel/

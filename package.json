@@ -1,0 +1,9 @@
+{
+  "name": "vendacar-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VendaCar - app de orcamentos de carros (HTML unico) + funcao de envio de email",
+  "dependencies": {
+    "nodemailer": "^7.0.0"
+  }
+}

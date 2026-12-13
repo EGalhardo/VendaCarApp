@@ -5458,7 +5458,6 @@ function comporDocumento(dados, fotos){
 }
 
 function enviarEmailOrcamento(p){
-  var disp = nuvemDispositivo();
   var car = CARROS.find(function(c){ return c.nome === p.carroNome; }) || atual || null;
   return fotosParaAnexo(car).then(function(fotos){
     return comporDocumento(p.dados, fotos).then(function(composto){
@@ -5468,19 +5467,35 @@ function enviarEmailOrcamento(p){
         anexos.push({ nome: 'viatura-' + (i + 1) + '.jpg', tipo: f.tipo || 'image/jpeg', base64: f.base64 });
       });
       if (!anexos[0].base64) throw new Error('PDF vazio');
-      return fetch(NUVEM.url + '/functions/v1/enviar-orcamento', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + NUVEM.chave, 'apikey': NUVEM.chave },
-        body: JSON.stringify({ device: disp, email: p.email, nome: p.nome, texto: p.texto,
-                               html: composto.htmlEmail, anexos: anexos,
-                               loja: (typeof LOJA !== 'undefined' ? LOJA.dados || '' : '') })
-      }).then(function(r){
-        return r.json().catch(function(){ return {}; }).then(function(j){
-          if (!r.ok || !j.ok) throw new Error((j && j.erro) || ('HTTP ' + r.status));
-          j.__anexos = anexos.length;
-          return j;
-        });
-      });
+      var envio = JSON.stringify({ device: nuvemDispositivo(), email: p.email, nome: p.nome,
+                                   texto: p.texto, html: composto.htmlEmail, anexos: anexos,
+                                   loja: (typeof LOJA !== 'undefined' ? LOJA.dados || '' : '') });
+      /* tenta cada caminho por ordem: site (Gmail) -> Supabase (Resend) */
+      var tentar = function(i){
+        if (i >= EMAIL.via.length) return Promise.reject(new Error('sem servico de email disponivel'));
+        var destino = EMAIL.via[i];
+        var cabecalho = { 'Content-Type': 'application/json' };
+        if (destino.tipo === 'supabase'){
+          cabecalho['Authorization'] = 'Bearer ' + NUVEM.chave;
+          cabecalho['apikey'] = NUVEM.chave;
+        }
+        return fetch(destino.url, { method: 'POST', headers: cabecalho, body: envio })
+          .then(function(r){
+            if (r.status === 404 || r.status === 405 || r.status === 501) return tentar(i + 1);
+            return r.json().catch(function(){ return {}; }).then(function(j){
+              if (!r.ok) throw new Error((j && j.erro) || ('HTTP ' + r.status));
+              if (j && j.ok === false) throw new Error(j.erro || 'envio recusado');
+              j.__anexos = anexos.length;
+              return j;
+            });
+          })
+          .catch(function(e){
+            /* falha de rede ou 5xx: tenta o caminho seguinte; erro de validacao: para */
+            if (/HTTP 5\d\d|Failed to fetch|NetworkError/i.test(String(e && e.message))) return tentar(i + 1);
+            throw e;
+          });
+      };
+      return tentar(0);
     });
   });
 }
@@ -6535,7 +6550,14 @@ var WORKER_MIDIA_B64 =
   'KGUgJiYgZS5tZXNzYWdlIHx8IGUpIH0pOwogIH0KfTsK';
 var WORKER_MIDIA = (function(){ try{ return atob(WORKER_MIDIA_B64); }catch(e){ return ''; } })();
 
-var EMAIL = { funcao: 'enviar-orcamento', de: 'VendaCar <onboarding@resend.dev>' };
+/* R120: envio do email. Primeiro tenta a funcao do proprio site (Gmail, na Vercel);
+   se ela nao existir (404) ou faltarem credenciais (501), cai na funcao do Supabase. */
+var EMAIL = {
+  via: [
+    { tipo: 'site',     url: '/api/enviar-email' },
+    { tipo: 'supabase', url: NUVEM.url + '/functions/v1/enviar-orcamento' }
+  ]
+};
 var NUVEM_DISP_KEY = 'vendacar_dispositivo_v1';
 var NUVEM_ON_KEY   = 'vendacar_nuvem_ligada_v1';
 var nuvemTimer = null, nuvemOcupado = false, nuvemPendente = false;
