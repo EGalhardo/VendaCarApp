@@ -40,7 +40,7 @@ async function porBrevo(pedido, anexos) {
   const corpo = {
     sender: { name: nome, email: de },
     to: [{ email: pedido.email, name: pedido.nome || undefined }],
-    replyTo: { email: de, name: nome },
+    replyTo: { email: pedido.resposta || de, name: nome },
     subject: pedido.assunto,
     textContent: pedido.texto,
     attachment: anexos.map(function (a) {
@@ -73,7 +73,7 @@ async function porGmail(pedido, anexos) {
   const info = await transporte.sendMail({
     from: nome + ' <' + utilizador + '>',
     to: pedido.email,
-    replyTo: utilizador,
+    replyTo: pedido.resposta || utilizador,
     subject: pedido.assunto,
     text: pedido.texto + (anexos.length ? '\n\nEm anexo: ' + anexos.map(a => a.filename).join(', ') : ''),
     html: pedido.html || undefined,
@@ -97,6 +97,8 @@ module.exports = async function handler(req, res) {
   const html = String(d.html || '').slice(0, 200000);
   const nome = String(d.nome || '').slice(0, 120);
   const loja = String(d.loja || '').slice(0, 160);
+  const lojaEmail = String(d.lojaEmail || '').slice(0, 140);   /* R122: resposta do cliente */
+  const lojaZap = String(d.lojaZap || '').slice(0, 20);
 
   if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) return json(res, 400, { ok: false, erro: 'email invalido' });
   if (texto.length < 5 && html.length < 20) return json(res, 400, { ok: false, erro: 'mensagem vazia' });
@@ -125,8 +127,12 @@ module.exports = async function handler(req, res) {
     anexos.push({ filename: nomeSeguro(a.nome, i, tipo), content: b64, contentType: tipo });
   }
 
+  const resposta = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(lojaEmail) ? lojaEmail : '';
+  const rodapeLoja = [loja, lojaZap ? '+244 ' + lojaZap : '', resposta ? 'Responda para: ' + resposta : '']
+    .filter(Boolean).join(' \u00B7 ');
   const pedido = {
-    email: email, nome: nome, html: html, texto: texto,
+    email: email, nome: nome, html: html, resposta: resposta,
+    texto: texto + (rodapeLoja ? '\n\n' + rodapeLoja : ''),
     assunto: 'Or\u00E7amento \u2014 ' + (process.env.EMAIL_FROM_NAME || 'VendaCar') +
              (loja ? ' \u00B7 ' + loja : '') + (nome ? ' \u00B7 ' + nome : '')
   };
