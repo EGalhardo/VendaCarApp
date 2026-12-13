@@ -6412,6 +6412,31 @@ function traduzirTexto(txt, mapa){
 
 const ATRIBUTOS = ['placeholder','aria-label','title','data-c','data-ab'];
 
+/* R115: lista de todos os textos da app, com o original guardado.
+   Antes filtrava-se por letras latinas --- depois de traduzir para chin\u00EAs o
+   texto deixava de ser reconhecido e nunca voltava a ser traduzido. */
+var _TEXTOS = [];
+function recolherTextos(raiz){
+  if (!raiz) return;
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null);
+  let n;
+  while (n = w.nextNode()){
+    const p = n.parentElement;
+    if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+    if (!n.nodeValue || !n.nodeValue.trim()) continue;
+    if (_TEXTOS.indexOf(n) === -1){ n.__orig = n.nodeValue; _TEXTOS.push(n); }
+  }
+}
+function repintarTextos(mapa){
+  for (let i = 0; i < _TEXTOS.length; i++){
+    const n = _TEXTOS[i];
+    if (!n.isConnected){ _TEXTOS.splice(i,1); i--; continue; }
+    if (n.__orig === undefined) n.__orig = n.nodeValue;
+    const t = traduzirTexto(n.__orig, mapa);
+    n.nodeValue = t || n.__orig;
+  }
+}
+
 /* etiquetas vindas de atributos (data-c das tabelas, placeholders, aria-label, title) */
 function traduzirAtributos(raiz, mapa){
   if (!raiz || !raiz.querySelectorAll) return;
@@ -6446,20 +6471,8 @@ function aplicarIdioma(lang){
 
   const andar = (raiz) => {
     if (!raiz) return;
-    /* textos */
-    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null);
-    const alvos = [];
-    let n; while (n = w.nextNode()){
-      if (n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) continue;
-      if (!/[A-Za-z\u00C0-\u024F]/.test(n.nodeValue)) continue;
-      alvos.push(n);
-    }
-    alvos.forEach(n => {
-      /* guarda sempre o original em portugu\u00EAs para poder voltar atr\u00E1s */
-      if (!n.__orig) n.__orig = n.nodeValue;
-      const t = traduzirTexto(n.__orig, mapa);
-      n.nodeValue = t || n.__orig;
-    });
+    recolherTextos(raiz);      /* guarda o original de cada texto (uma s\u00F3 vez) */
+    repintarTextos(mapa);      /* p\u00F5e o idioma escolhido em todos eles */
     traduzirAtributos(raiz, mapa);
   };
 
@@ -6514,9 +6527,16 @@ ir = function(page){
       if (page === 'listaorc') renderTabelaOrc();
       andar(document.querySelector('.content'));
       traduzirAtributos(document.querySelector('.content'), mapa);
+      /* titulo e subtitulo vem sempre dos TITLES da pagina atual */
       const bt = document.getElementById('barTitle'), bs = document.getElementById('barSub');
-      if (bt){ if (!bt.__orig) bt.__orig = bt.textContent; bt.textContent = traduzirTexto(bt.__orig, mapa) || bt.__orig; }
-      if (bs){ if (!bs.__orig) bs.__orig = bs.textContent; bs.textContent = traduzirTexto(bs.__orig, mapa) || bs.__orig; }
+      const par = (typeof TITLES !== 'undefined' && TITLES[page]) || ['', ''];
+      if (bt) bt.textContent = traduzirTexto(par[0], mapa) || par[0];
+      if (bs){
+        const subEl = document.querySelector('.content section:not(.hidden) .page-head .sub');
+        const base = (subEl && subEl.textContent.trim()) ? subEl.textContent.trim()
+                   : (traduzirTexto(par[1], mapa) || par[1]);
+        bs.textContent = base;
+      }
     }catch(e){}
   }
 };
