@@ -27,7 +27,8 @@ que serve a versão certa.
 ## Como confirmo que está publicado a versão certa
 
 Comparo o `sha256` do ficheiro em produção com o do repositório.
-Versão atual (commit `78aa26a`, R107):
+Versão atual (commit `6c9763c`, R115):
+`sha256 f021fe5f39eb7cb67441b79169aa21ec45b87bebfbe2a73b669da5b98a92d9c8` (1 732 200 B)
 
 ```
 4e9f7a1f447ff89a3de3a34724b28ac09d31176a65eef88be5ff7cdc5055d32a  index.html
