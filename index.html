@@ -5554,8 +5554,8 @@ document.getElementById('btnEmail').addEventListener('click', () => {
   enviarEmailOrcamento(p).then(function(j){
     var o = ORCAMENTOS.find(function(x){ return x.id === p.orcId; });
     if (o){ o.email = email; o.emailEm = Date.now(); o.emailEstado = 'enviado'; guardarOrc(); renderTabelaOrc(); }
-    toast('Or\u00E7amento enviado para ' + email + ' (' + (j.__anexos || 1) + ' ficheiros em anexo)');
     document.getElementById('mEnviar').classList.remove('open');
+    toast('Or\u00E7amento enviado para ' + email + ' (' + (j.__anexos || 1) + ' ficheiros em anexo)');
   }).catch(function(e){
     var o = ORCAMENTOS.find(function(x){ return x.id === p.orcId; });
     if (o){ o.email = email; o.emailEstado = 'erro'; guardarOrc(); }
