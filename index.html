@@ -186,6 +186,43 @@
     display:flex;align-items:center;justify-content:center;color:#6c7a75;cursor:pointer;flex:0 0 auto;
   }
   .ic-btn:hover{background:#f6f8f7}
+
+  /* R113: menu de idiomas (globo na appbar) */
+  .idioma-wrap{position:relative;display:flex;align-items:center}
+  .idioma-btn{position:relative}
+  /* indicador de ligacao: um ponto no canto do globo (verde = online, vermelho = offline) */
+  .rede-mini{
+    position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;
+    background:#2f9e44;box-shadow:0 0 0 2px #fff;
+  }
+  .rede-mini[data-rede="off"]{background:#d64545}
+  html[data-tema="escuro"] .rede-mini{box-shadow:0 0 0 2px #040d1f}
+  .idioma-menu{
+    position:absolute;top:calc(100% + 8px);right:0;z-index:70;min-width:196px;
+    background:#fff;border:1px solid var(--gray-line);border-radius:12px;padding:6px;
+    box-shadow:0 14px 34px rgba(12,32,24,.16);
+  }
+  .idioma-menu[hidden]{display:none}
+  .idioma-op{
+    display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border:0;background:none;
+    font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-2);text-align:left;
+    border-radius:9px;cursor:pointer;
+  }
+  .idioma-op:hover,.idioma-op:focus-visible{background:#f2f7f3;outline:none}
+  .idioma-op .bandeira{
+    width:26px;height:20px;border-radius:5px;background:#eef3f0;color:#5b6b65;
+    font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .idioma-op .nome{flex:1;min-width:0}
+  .idioma-op .visto{opacity:0;color:var(--green);font-weight:900}
+  .idioma-op[aria-checked="true"]{background:#eef8f0;color:var(--green-ink)}
+  .idioma-op[aria-checked="true"] .bandeira{background:var(--green);color:#fff}
+  .idioma-op[aria-checked="true"] .visto{opacity:1}
+  html[data-tema="escuro"] .idioma-menu{background:#040d1f;border-color:#17375e}
+  html[data-tema="escuro"] .idioma-op:hover{background:#07182c}
+  html[data-tema="escuro"] .idioma-op[aria-checked="true"]{background:#042b25}
+  html[data-tema="escuro"] .idioma-op .bandeira{background:#0b2540;color:#9fb0c6}
+  html[data-tema="escuro"] .idioma-op[aria-checked="true"] .bandeira{background:var(--green);color:#04120a}
   /* ---------- botao de tema (claro / escuro) ---------- */
   .tema-btn .ico-sol{display:none}
   html[data-tema="escuro"] .tema-btn .ico-lua{display:none}
@@ -202,16 +239,15 @@
   .bar-acoes{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
   .bar-sep{width:1px;height:26px;background:var(--line);display:block;flex:0 0 auto}
   /* R72: estado da ligacao a internet (Globe verde / Globe Off vermelho, estilo Lucide) */
-  .rede-btn{cursor:default}
-  .rede-btn .ico-rede{display:none}
-  .rede-btn[data-rede="on"]  .ico-globe{display:block}
-  .rede-btn[data-rede="off"] .ico-globeoff{display:block}
-  .rede-btn[data-rede="on"]{color:#2f9e44}
-  .rede-btn[data-rede="off"]{color:#d64545}
-  html[data-tema="escuro"] .rede-btn[data-rede="on"]{color:#34d97a}
-  html[data-tema="escuro"] .rede-btn[data-rede="off"]{color:#f2726b}
-  html[data-tema="escuro"] .rede-btn:hover{background:transparent}
-  .rede-btn:hover{background:transparent}
+  /* R113: o globo e' agora o botao do idioma (mantem a cor do estado da ligacao) */
+  .idioma-btn{cursor:pointer;position:relative}
+  .idioma-btn .ico-rede{display:none}
+  .idioma-btn[data-rede="on"]  .ico-globe{display:block}
+  .idioma-btn[data-rede="off"] .ico-globeoff{display:block}
+  .idioma-btn[data-rede="on"]{color:#2f9e44}
+  .idioma-btn[data-rede="off"]{color:#d64545}
+  html[data-tema="escuro"] .idioma-btn[data-rede="on"]{color:#34d97a}
+  html[data-tema="escuro"] .idioma-btn[data-rede="off"]{color:#f2726b}
   .who .av{
     width:34px;height:34px;border-radius:50%;background:var(--green-soft);color:var(--green-ink);
     font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;
@@ -1896,8 +1932,12 @@ setTimeout(function(){
     </div>
 
     <div class="bar-acoes">
-      <span class="ic-btn rede-btn" id="btnRede" data-rede="on" role="status" aria-live="polite"
-            title="Ligado &#224; internet" aria-label="Ligado &#224; internet">
+      <!-- R113: o globo deixou de ser o indicador de rede e passou a abrir o menu de idiomas -->
+      <div class="idioma-wrap">
+      <button class="ic-btn idioma-btn" id="btnIdioma" title="Idioma" aria-label="Escolher idioma"
+              aria-haspopup="true" aria-expanded="false">
+        <span class="rede-mini" id="btnRede" data-rede="on" role="status" aria-live="polite"
+              title="Ligado &#224; internet" aria-label="Ligado &#224; internet" aria-hidden="true"></span>
         <svg class="ico-rede ico-globe" width="18" height="18" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
@@ -1910,7 +1950,20 @@ setTimeout(function(){
           <path d="M2 12h20"/>
           <path d="m4.9 19.1 14.2-14.2"/>
         </svg>
-      </span>
+      </button>
+      <div class="idioma-menu" id="menuIdioma" role="menu" aria-labelledby="btnIdioma" hidden>
+        <button type="button" class="idioma-op" role="menuitemradio" data-idioma="pt" aria-checked="true">
+          <span class="bandeira">PT</span><span class="nome">Portugu&#234;s</span><span class="visto">&#10003;</span></button>
+        <button type="button" class="idioma-op" role="menuitemradio" data-idioma="en" aria-checked="false">
+          <span class="bandeira">EN</span><span class="nome">English</span><span class="visto">&#10003;</span></button>
+        <button type="button" class="idioma-op" role="menuitemradio" data-idioma="fr" aria-checked="false">
+          <span class="bandeira">FR</span><span class="nome">Fran&#231;ais</span><span class="visto">&#10003;</span></button>
+        <button type="button" class="idioma-op" role="menuitemradio" data-idioma="de" aria-checked="false">
+          <span class="bandeira">DE</span><span class="nome">Deutsch</span><span class="visto">&#10003;</span></button>
+        <button type="button" class="idioma-op" role="menuitemradio" data-idioma="zh" aria-checked="false">
+          <span class="bandeira">&#20013;</span><span class="nome">&#20013;&#25991;</span><span class="visto">&#10003;</span></button>
+      </div>
+      </div>
       <button class="ic-btn tema-btn" id="btnTema" title="Modo escuro" aria-label="Alternar modo claro/escuro" aria-pressed="false">
         <svg class="ico-lua" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M20 14.6A8.5 8.5 0 019.4 4 8.5 8.5 0 1020 14.6z"/></svg>
@@ -5118,13 +5171,13 @@ function exigeRede(){
 /* estado da liga\u00E7\u00E3o (j\u00E1 n\u00E3o h\u00E1 c\u00E1psula na appbar) */
 function renderEstadoRede(){
   /* R72: icone da ligacao na appbar (Globe verde / Globe Off vermelho) */
-  const icone = document.getElementById('btnRede');
+  const icone = document.getElementById('btnIdioma');
   if (icone){
     const on = temRede();
     icone.dataset.rede = on ? 'on' : 'off';
-    const titulo = on ? 'Ligado \u00E0 internet' : 'Sem liga\u00E7\u00E3o \u00E0 internet';
-    icone.title = titulo;
-    icone.setAttribute('aria-label', titulo);
+    const txt = window.__NET_TXT || ['Ligado \u00E0 internet','Sem liga\u00E7\u00E3o \u00e0 internet'];
+    icone.title = (on ? txt[0] : txt[1]) + ' \u00B7 ' + (NOME_IDIOMA || 'Idioma');
+    icone.setAttribute('aria-label', icone.title);
   }
 
   /* R97: no Perfil o estado diz so se ha ligacao */
@@ -6121,6 +6174,400 @@ window.addEventListener('load', medirEcra);
 setTimeout(medirEcra, 350);
 setTimeout(medirEcra, 1200);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') medirEcra(); });
+
+/* ==========================================================
+   R113 \u00B7 IDIOMAS (globo da appbar)
+   Traduz a interface: textos vis\u00EDveis, atributos (placeholder,
+   aria-label, title), etiquetas das tabelas e os textos das p\u00E1ginas
+   que o JavaScript gera. As mensagens j\u00E1 enviadas e os dados do
+   utilizador (nomes, carros, valores) nunca s\u00E3o alterados.
+   ========================================================== */
+const IDIOMA_KEY = 'vendacar_idioma_v1';
+const IDIOMAS = [
+  {id:'pt', nome:'Portugu\u00EAs',  curto:'PT'},
+  {id:'en', nome:'English',        curto:'EN'},
+  {id:'fr', nome:'Fran\u00E7ais',  curto:'FR'},
+  {id:'de', nome:'Deutsch',        curto:'DE'},
+  {id:'zh', nome:'\u4E2D\u6587',   curto:'\u4E2D'}
+];
+
+const T = {
+  pt:{},
+  en:{
+    'Autom\u00F3vel':'Vehicles','Gest\u00E3o de estoque de ve\u00EDculos':'Vehicle inventory management',
+    'Or\u00E7amentos':'Quotes','Hist\u00F3rico de simula\u00E7\u00F5es':'Simulation history',
+    'Vendas':'Sales','Funil comercial e neg\u00F3cios em curso':'Sales funnel and deals in progress',
+    'Clientes':'Customers','Clientes que receberam or\u00E7amentos':'Customers who received quotes',
+    'Perfil':'Profile','Dados da loja e prefer\u00EAncias':'Store data and preferences',
+    'Detalhe do Carro':'Vehicle details','Galeria e ficha t\u00E9cnica':'Gallery and specifications',
+    'Or\u00E7amento':'Quote','Simula\u00E7\u00E3o de entrada e financiamento':'Down payment and financing simulation',
+    'Detalhe e edi\u00E7\u00E3o do or\u00E7amento':'Quote details and editing',
+    'Or\u00E7amentos enviados a este cliente':'Quotes sent to this customer',
+    'Todos':'All','Em curso':'Open','Fechados':'Closed','Novo':'New','Usado':'Used','Semi-usado':'Semi-used',
+    'Pendente':'Pending','Em negocia\u00E7\u00E3o':'Negotiating','Venda conclu\u00EDda':'Sale completed',
+    'Vendido':'Sold','Perdido':'Lost','Cancelado':'Cancelled',
+    'Neg\u00F3cios em curso':'Deals in progress','Estado':'Status','Valor dos neg\u00F3cios em curso':'Value of deals in progress',
+    'Vendas fechadas':'Closed sales','Estado de Vendas':'Sales status','Desde o in\u00EDcio':'Since the beginning',
+    'Convers\u00E3o global':'Overall conversion','Contactos captados':'Captured contacts','Or\u00E7amentos enviados':'Quotes sent',
+    'Vendas conclu\u00EDdas':'Completed sales','Valor em negocia\u00E7\u00E3o':'Value in negotiation',
+    'Marcar pendente':'Mark pending','Enviar novamente por WhatsApp':'Resend via WhatsApp',
+    'Enviar por WhatsApp':'Send via WhatsApp','Criar Or\u00E7amento':'Create Quote','Guardar Modelo':'Save Vehicle',
+    'Guardar Altera\u00E7\u00F5es':'Save Changes','Guardar Dados':'Save Data','Cancelar':'Cancel',
+    'Eliminar':'Delete','Editar':'Edit','Ver':'View','Remover':'Remove','Fechar':'Close','Voltar':'Back',
+    'Clientes':'Customers','Cliente':'Customer','Telefone':'Phone','Data':'Date','Valor':'Value','Total':'Total',
+    'Total c/ IVA':'Total incl. VAT','IVA 14%':'VAT 14%','Modelo':'Model','Carro':'Vehicle','Or\u00E7.':'Quotes',
+    '\u00DAltimo contacto':'Last contact','Or\u00E7amentos':'Quotes',
+    'Pesquisar cliente ou telefone...':'Search customer or phone...',
+    'Apagar cliente':'Delete customer','Apagar or\u00E7amento':'Delete quote',
+    'Detalhe do Carro':'Vehicle details','Escolher foto':'Choose photo','Imagens do Carro':'Vehicle photos',
+    'V\u00EDdeos do Carro':'Vehicle videos','Adicionar Carro':'Add Vehicle','Dados da Loja':'Store data',
+    'Encerrar a aplica\u00E7\u00E3o':'Close the app','Liga\u00E7\u00E3o':'Connection','Online':'Online',
+    'Vers\u00E3o':'Version','Proposta':'Proposal','Idioma':'Language','do anterior':'vs previous'
+    ,'Carros no estoque':'Vehicles in stock','Or\u00E7amentos criados':'Quotes created'
+    ,'Pre\u00E7os de refer\u00EAncia':'Reference prices','\u2014 n\u00E3o preenchido \u2014':'\u2014 not filled \u2014'
+    ,'Loja':'Store','Dados da loja':'Store data','Nome da loja':'Store name'
+    ,'entrada do Estado de Vendas':'new in Sales status','mais or\u00E7amentos que contactos':'more quotes than contacts'
+    ,'or\u00E7amentos ficaram sem resposta ap\u00F3s o envio':'quotes went unanswered after sending'
+    ,'de convers\u00E3o global':'overall conversion','enviado':'sent','a':'to','e':'and'
+  },
+  fr:{
+    'Autom\u00F3vel':'V\u00E9hicules','Gest\u00E3o de estoque de ve\u00EDculos':'Gestion du stock de v\u00E9hicules',
+    'Or\u00E7amentos':'Devis','Hist\u00F3rico de simula\u00E7\u00F5es':'Historique des simulations',
+    'Vendas':'Ventes','Funil comercial e neg\u00F3cios em curso':'Entonnoir commercial et affaires en cours',
+    'Clientes':'Clients','Clientes que receberam or\u00E7amentos':'Clients ayant re\u00E7u des devis',
+    'Perfil':'Profil','Dados da loja e prefer\u00EAncias':'Donn\u00E9es du magasin et pr\u00E9f\u00E9rences',
+    'Detalhe do Carro':'D\u00E9tails du v\u00E9hicule','Galeria e ficha t\u00E9cnica':'Galerie et fiche technique',
+    'Or\u00E7amento':'Devis','Simula\u00E7\u00E3o de entrada e financiamento':'Simulation d\u2019apport et de financement',
+    'Detalhe e edi\u00E7\u00E3o do or\u00E7amento':'D\u00E9tails et modification du devis',
+    'Or\u00E7amentos enviados a este cliente':'Devis envoy\u00E9s \u00E0 ce client',
+    'Todos':'Tous','Em curso':'En cours','Fechados':'Cl\u00F4tur\u00E9s','Novo':'Neuf','Usado':'Occasion','Semi-usado':'Semi-occasion',
+    'Pendente':'En attente','Em negocia\u00E7\u00E3o':'En n\u00E9gociation','Venda conclu\u00EDda':'Vente conclue',
+    'Vendido':'Vendu','Perdido':'Perdu','Cancelado':'Annul\u00E9',
+    'Neg\u00F3cios em curso':'Affaires en cours','Estado':'\u00C9tat','Valor dos neg\u00F3cios em curso':'Valeur des affaires en cours',
+    'Vendas fechadas':'Ventes conclues','Estado de Vendas':'\u00C9tat des ventes','Desde o in\u00EDcio':'Depuis le d\u00E9but',
+    'Convers\u00E3o global':'Conversion globale','Contactos captados':'Contacts captur\u00E9s','Or\u00E7amentos enviados':'Devis envoy\u00E9s',
+    'Vendas conclu\u00EDdas':'Ventes conclues','Valor em negocia\u00E7\u00E3o':'Valeur en n\u00E9gociation',
+    'Marcar pendente':'Marquer en attente','Enviar novamente por WhatsApp':'Renvoyer par WhatsApp',
+    'Enviar por WhatsApp':'Envoyer par WhatsApp','Criar Or\u00E7amento':'Cr\u00E9er un devis','Guardar Modelo':'Enregistrer le v\u00E9hicule',
+    'Guardar Altera\u00E7\u00F5es':'Enregistrer','Guardar Dados':'Enregistrer','Cancelar':'Annuler',
+    'Eliminar':'Supprimer','Editar':'Modifier','Ver':'Voir','Remover':'Retirer','Fechar':'Fermer','Voltar':'Retour',
+    'Cliente':'Client','Telefone':'T\u00E9l\u00E9phone','Data':'Date','Valor':'Valeur','Total':'Total',
+    'Total c/ IVA':'Total TVA incl.','IVA 14%':'TVA 14 %','Modelo':'Mod\u00E8le','Carro':'V\u00E9hicule','Or\u00E7.':'Devis',
+    '\u00DAltimo contacto':'Dernier contact',
+    'Pesquisar cliente ou telefone...':'Rechercher un client ou t\u00E9l\u00E9phone...',
+    'Apagar cliente':'Supprimer le client','Apagar or\u00E7amento':'Supprimer le devis',
+    'Escolher foto':'Choisir une photo','Imagens do Carro':'Photos du v\u00E9hicule',
+    'V\u00EDdeos do Carro':'Vid\u00E9os du v\u00E9hicule','Adicionar Carro':'Ajouter un v\u00E9hicule','Dados da Loja':'Donn\u00E9es du magasin',
+    'Encerrar a aplica\u00E7\u00E3o':'Fermer l\u2019application','Liga\u00E7\u00E3o':'Connexion','Online':'En ligne','Vers\u00E3o':'Version'
+    ,'Idioma':'Langue','do anterior':'vs pr\u00E9c\u00E9dent'
+    ,'Carros no estoque':'V\u00E9hicules en stock','Or\u00E7amentos criados':'Devis cr\u00E9\u00E9s'
+    ,'Pre\u00E7os de refer\u00EAncia':'Prix de r\u00E9f\u00E9rence','\u2014 n\u00E3o preenchido \u2014':'\u2014 non renseign\u00E9 \u2014','entrada do Estado de Vendas':'nouveau dans l\u2019\u00E9tat des ventes'
+    ,'mais or\u00E7amentos que contactos':'plus de devis que de contacts'
+    ,'or\u00E7amentos ficaram sem resposta ap\u00F3s o envio':'devis sans r\u00E9ponse apr\u00E8s l\u2019envoi'
+    ,'de convers\u00E3o global':'de conversion globale','enviado':'envoy\u00E9'
+  },
+  de:{
+    'Autom\u00F3vel':'Fahrzeuge','Gest\u00E3o de estoque de ve\u00EDculos':'Fahrzeugbestand verwalten',
+    'Or\u00E7amentos':'Angebote','Hist\u00F3rico de simula\u00E7\u00F5es':'Verlauf der Simulationen',
+    'Vendas':'Verk\u00E4ufe','Funil comercial e neg\u00F3cios em curso':'Vertriebstrichter und laufende Gesch\u00E4fte',
+    'Clientes':'Kunden','Clientes que receberam or\u00E7amentos':'Kunden mit erhaltenen Angeboten',
+    'Perfil':'Profil','Dados da loja e prefer\u00EAncias':'H\u00E4ndlerdaten und Einstellungen',
+    'Detalhe do Carro':'Fahrzeugdetails','Galeria e ficha t\u00E9cnica':'Galerie und Datenblatt',
+    'Or\u00E7amento':'Angebot','Simula\u00E7\u00E3o de entrada e financiamento':'Anzahlung und Finanzierung berechnen',
+    'Detalhe e edi\u00E7\u00E3o do or\u00E7amento':'Angebotsdetails und Bearbeitung',
+    'Or\u00E7amentos enviados a este cliente':'Angebote an diesen Kunden',
+    'Todos':'Alle','Em curso':'Offen','Fechados':'Abgeschlossen','Novo':'Neu','Usado':'Gebraucht','Semi-usado':'Halbneu',
+    'Pendente':'Ausstehend','Em negocia\u00E7\u00E3o':'In Verhandlung','Venda conclu\u00EDda':'Verkauf abgeschlossen',
+    'Vendido':'Verkauft','Perdido':'Verloren','Cancelado':'Storniert',
+    'Neg\u00F3cios em curso':'Laufende Gesch\u00E4fte','Estado':'Status','Valor dos neg\u00F3cios em curso':'Wert laufender Gesch\u00E4fte',
+    'Vendas fechadas':'Abgeschlossene Verk\u00E4ufe','Estado de Vendas':'Verkaufsstatus','Desde o in\u00EDcio':'Seit Beginn',
+    'Convers\u00E3o global':'Gesamtkonversion','Contactos captados':'Erfasste Kontakte','Or\u00E7amentos enviados':'Gesendete Angebote',
+    'Vendas conclu\u00EDdas':'Abgeschlossene Verk\u00E4ufe','Valor em negocia\u00E7\u00E3o':'Wert in Verhandlung',
+    'Marcar pendente':'Als ausstehend markieren','Enviar novamente por WhatsApp':'\u00DCber WhatsApp erneut senden',
+    'Enviar por WhatsApp':'\u00DCber WhatsApp senden','Criar Or\u00E7amento':'Angebot erstellen','Guardar Modelo':'Fahrzeug speichern',
+    'Guardar Altera\u00E7\u00F5es':'\u00C4nderungen speichern','Guardar Dados':'Speichern','Cancelar':'Abbrechen',
+    'Eliminar':'L\u00F6schen','Editar':'Bearbeiten','Ver':'Ansehen','Remover':'Entfernen','Fechar':'Schlie\u00DFen','Voltar':'Zur\u00FCck',
+    'Cliente':'Kunde','Telefone':'Telefon','Data':'Datum','Valor':'Wert','Total':'Gesamt',
+    'Total c/ IVA':'Gesamt inkl. MwSt.','IVA 14%':'MwSt. 14 %','Modelo':'Modell','Carro':'Fahrzeug','Or\u00E7.':'Angebote',
+    '\u00DAltimo contacto':'Letzter Kontakt',
+    'Pesquisar cliente ou telefone...':'Kunde oder Telefon suchen...',
+    'Apagar cliente':'Kunde l\u00F6schen','Apagar or\u00E7amento':'Angebot l\u00F6schen',
+    'Escolher foto':'Foto ausw\u00E4hlen','Imagens do Carro':'Fahrzeugfotos',
+    'V\u00EDdeos do Carro':'Fahrzeugvideos','Adicionar Carro':'Fahrzeug hinzuf\u00FCgen','Dados da Loja':'H\u00E4ndlerdaten',
+    'Encerrar a aplica\u00E7\u00E3o':'App schlie\u00DFen','Liga\u00E7\u00E3o':'Verbindung','Online':'Online','Vers\u00E3o':'Version'
+    ,'Idioma':'Sprache','do anterior':'gg\u00FC. Vorher'
+    ,'Carros no estoque':'Fahrzeuge auf Lager','Or\u00E7amentos criados':'Angebote erstellt'
+    ,'Pre\u00E7os de refer\u00EAncia':'Referenzpreise','\u2014 n\u00E3o preenchido \u2014':'\u2014 nicht ausgef\u00FCllt \u2014','entrada do Estado de Vendas':'neu im Verkaufsstatus'
+    ,'mais or\u00E7amentos que contactos':'mehr Angebote als Kontakte'
+    ,'or\u00E7amentos ficaram sem resposta ap\u00F3s o envio':'Angebote blieben nach dem Versand unbeantwortet'
+    ,'de convers\u00E3o global':'Gesamtkonversion','enviado':'gesendet'
+  },
+  zh:{
+    'Autom\u00F3vel':'\u8F66\u8F86','Gest\u00E3o de estoque de ve\u00EDculos':'\u8F66\u8F86\u5E93\u5B58\u7BA1\u7406',
+    'Or\u00E7amentos':'\u62A5\u4EF7\u5355','Hist\u00F3rico de simula\u00E7\u00F5es':'\u6A21\u62DF\u8BB0\u5F55',
+    'Vendas':'\u9500\u552E','Funil comercial e neg\u00F3cios em curso':'\u9500\u552E\u6F0F\u6597\u4E0E\u8FDB\u884C\u4E2D\u7684\u4EA4\u6613',
+    'Clientes':'\u5BA2\u6237','Clientes que receberam or\u00E7amentos':'\u5DF2\u6536\u5230\u62A5\u4EF7\u7684\u5BA2\u6237',
+    'Perfil':'\u4E2A\u4EBA\u8D44\u6599','Dados da loja e prefer\u00EAncias':'\u5E97\u94FA\u8D44\u6599\u4E0E\u504F\u597D',
+    'Detalhe do Carro':'\u8F66\u8F86\u8BE6\u60C5','Galeria e ficha t\u00E9cnica':'\u56FE\u5E93\u4E0E\u53C2\u6570',
+    'Or\u00E7amento':'\u62A5\u4EF7\u5355','Simula\u00E7\u00E3o de entrada e financiamento':'\u9996\u4ED8\u4E0E\u8D37\u6B3E\u8BA1\u7B97',
+    'Detalhe e edi\u00E7\u00E3o do or\u00E7amento':'\u62A5\u4EF7\u5355\u8BE6\u60C5\u4E0E\u7F16\u8F91',
+    'Or\u00E7amentos enviados a este cliente':'\u53D1\u9001\u7ED9\u6B64\u5BA2\u6237\u7684\u62A5\u4EF7\u5355',
+    'Todos':'\u5168\u90E8','Em curso':'\u8FDB\u884C\u4E2D','Fechados':'\u5DF2\u5173\u95ED','Novo':'\u65B0\u8F66','Usado':'\u4E8C\u624B','Semi-usado':'\u51C6\u65B0',
+    'Pendente':'\u5F85\u5904\u7406','Em negocia\u00E7\u00E3o':'\u8C08\u5224\u4E2D','Venda conclu\u00EDda':'\u6210\u4EA4',
+    'Vendido':'\u5DF2\u552E\u51FA','Perdido':'\u5DF2\u4E22\u5931','Cancelado':'\u5DF2\u53D6\u6D88',
+    'Neg\u00F3cios em curso':'\u8FDB\u884C\u4E2D\u7684\u4EA4\u6613','Estado':'\u72B6\u6001','Valor dos neg\u00F3cios em curso':'\u8FDB\u884C\u4E2D\u4EA4\u6613\u91D1\u989D',
+    'Vendas fechadas':'\u5DF2\u5B8C\u6210\u9500\u552E','Estado de Vendas':'\u9500\u552E\u72B6\u6001','Desde o in\u00EDcio':'\u81EA\u5F00\u59CB',
+    'Convers\u00E3o global':'\u6574\u4F53\u8F6C\u5316\u7387','Contactos captados':'\u83B7\u53D6\u7684\u8054\u7CFB\u4EBA','Or\u00E7amentos enviados':'\u5DF2\u53D1\u9001\u62A5\u4EF7\u5355',
+    'Vendas conclu\u00EDdas':'\u5DF2\u5B8C\u6210\u9500\u552E','Valor em negocia\u00E7\u00E3o':'\u8C08\u5224\u4E2D\u91D1\u989D',
+    'Marcar pendente':'\u6807\u8BB0\u4E3A\u5F85\u5904\u7406','Enviar novamente por WhatsApp':'\u901A\u8FC7 WhatsApp \u91CD\u53D1',
+    'Enviar por WhatsApp':'\u901A\u8FC7 WhatsApp \u53D1\u9001','Criar Or\u00E7amento':'\u521B\u5EFA\u62A5\u4EF7\u5355','Guardar Modelo':'\u4FDD\u5B58\u8F66\u8F86',
+    'Guardar Altera\u00E7\u00F5es':'\u4FDD\u5B58\u4FEE\u6539','Guardar Dados':'\u4FDD\u5B58','Cancelar':'\u53D6\u6D88',
+    'Eliminar':'\u5220\u9664','Editar':'\u7F16\u8F91','Ver':'\u67E5\u770B','Remover':'\u79FB\u9664','Fechar':'\u5173\u95ED','Voltar':'\u8FD4\u56DE',
+    'Cliente':'\u5BA2\u6237','Telefone':'\u7535\u8BDD','Data':'\u65E5\u671F','Valor':'\u91D1\u989D','Total':'\u603B\u8BA1',
+    'Total c/ IVA':'\u542B\u7A0E\u603B\u989D','IVA 14%':'\u589E\u503C\u7A0E 14%','Modelo':'\u578B\u53F7','Carro':'\u8F66\u8F86','Or\u00E7.':'\u62A5\u4EF7',
+    '\u00DAltimo contacto':'\u6700\u540E\u8054\u7CFB',
+    'Pesquisar cliente ou telefone...':'\u641C\u7D22\u5BA2\u6237\u6216\u7535\u8BDD...',
+    'Apagar cliente':'\u5220\u9664\u5BA2\u6237','Apagar or\u00E7amento':'\u5220\u9664\u62A5\u4EF7\u5355',
+    'Escolher foto':'\u9009\u62E9\u7167\u7247','Imagens do Carro':'\u8F66\u8F86\u7167\u7247',
+    'V\u00EDdeos do Carro':'\u8F66\u8F86\u89C6\u9891','Adicionar Carro':'\u6DFB\u52A0\u8F66\u8F86','Dados da Loja':'\u5E97\u94FA\u8D44\u6599',
+    'Encerrar a aplica\u00E7\u00E3o':'\u5173\u95ED\u5E94\u7528','Liga\u00E7\u00E3o':'\u8FDE\u63A5','Online':'\u5728\u7EBF','Vers\u00E3o':'\u7248\u672C'
+    ,'Idioma':'\u8BED\u8A00','do anterior':'\u8F83\u4E0A\u671F'
+    ,'Carros no estoque':'\u5E93\u5B58\u8F66\u8F86','Or\u00E7amentos criados':'\u5DF2\u521B\u5EFA\u62A5\u4EF7\u5355'
+    ,'Pre\u00E7os de refer\u00EAncia':'\u53C2\u8003\u4EF7\u683C','\u2014 n\u00E3o preenchido \u2014':'\u2014 \u672A\u586B\u5199 \u2014','entrada do Estado de Vendas':'\u9500\u552E\u72B6\u6001\u65B0\u589E'
+    ,'mais or\u00E7amentos que contactos':'\u62A5\u4EF7\u591A\u4E8E\u8054\u7CFB\u4EBA'
+    ,'or\u00E7amentos ficaram sem resposta ap\u00F3s o envio':'\u4E2A\u62A5\u4EF7\u53D1\u9001\u540E\u672A\u56DE\u590D'
+    ,'de convers\u00E3o global':'\u6574\u4F53\u8F6C\u5316','enviado':'\u5DF2\u53D1\u9001'
+  }
+};
+
+/* nomes da semana/m\u00EAs para as datas (Hoje / Ontem v\u00EAm da formata\u00E7\u00E3o original) */
+const MESES = {
+  pt:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],
+  en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  fr:['janv','f\u00E9vr','mars','avr','mai','juin','juil','ao\u00FBt','sept','oct','nov','d\u00E9c'],
+  de:['Jan','Feb','M\u00E4r','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
+  zh:['1\u6708','2\u6708','3\u6708','4\u6708','5\u6708','6\u6708','7\u6708','8\u6708','9\u6708','10\u6708','11\u6708','12\u6708']
+};
+
+var IDIOMA = 'pt';
+var NOME_IDIOMA = 'Idioma';   /* usado antes de T existir (renderEstadoRede corre no arranque) */
+
+function normalizar(s){ return s.replace(/\s+/g, ' ').trim(); }
+
+/* frases montadas com n\u00FAmeros: "5 ve\u00EDculos no estoque", "6 or\u00E7amentos criados"... */
+const PADROES = {
+  en:[[/^(\d+) ve\u00EDculos no estoque$/i,'$1 vehicles in stock'],
+      [/^(\d+) ve\u00EDculos$/i,'$1 vehicles'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 quotes created'],
+      [/^(\d+) or\u00E7amentos?$/i,'$1 quotes'],
+      [/^(\d+) clientes receberam or\u00E7amentos$/i,'$1 customers received quotes'],
+      [/^(\d+) cliente recebeu or\u00E7amento$/i,'$1 customer received a quote'],
+      [/^(\d+) carros no estoque$/i,'$1 vehicles in stock'],
+      [/^(\d+) vendas$/i,'$1 sales'],
+      [/^(\d+) or\u00E7\.$/i,'$1 quote'],
+      [/^Hoje, (.*)$/i,'Today, $1'],[/^Ontem, (.*)$/i,'Yesterday, $1'],
+      [/^(\d+) carros no estoque$/i,'$1 vehicles in stock'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 quotes created']],
+  fr:[[/^(\d+) ve\u00EDculos no estoque$/i,'$1 v\u00E9hicules en stock'],
+      [/^(\d+) ve\u00EDculos$/i,'$1 v\u00E9hicules'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 devis cr\u00E9\u00E9s'],
+      [/^(\d+) or\u00E7amentos?$/i,'$1 devis'],
+      [/^(\d+) clientes receberam or\u00E7amentos$/i,'$1 clients ont re\u00E7u des devis'],
+      [/^(\d+) cliente recebeu or\u00E7amento$/i,'$1 client a re\u00E7u un devis'],
+      [/^(\d+) carros no estoque$/i,'$1 v\u00E9hicules en stock'],
+      [/^(\d+) vendas$/i,'$1 ventes'],
+      [/^(\d+) or\u00E7\.$/i,'$1 devis'],[/^(\d+) or\u00E7\.$/i,'$1 devis'],
+      [/^Hoje, (.*)$/i,'Aujourd\u2019hui, $1'],[/^Ontem, (.*)$/i,'Hier, $1'],
+      [/^(\d+) carros no estoque$/i,'$1 v\u00E9hicules en stock'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 devis cr\u00E9\u00E9s']],
+  de:[[/^(\d+) ve\u00EDculos no estoque$/i,'$1 Fahrzeuge auf Lager'],
+      [/^(\d+) ve\u00EDculos$/i,'$1 Fahrzeuge'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 Angebote erstellt'],
+      [/^(\d+) or\u00E7amentos?$/i,'$1 Angebote'],
+      [/^(\d+) clientes receberam or\u00E7amentos$/i,'$1 Kunden erhielten Angebote'],
+      [/^(\d+) cliente recebeu or\u00E7amento$/i,'$1 Kunde erhielt ein Angebot'],
+      [/^(\d+) carros no estoque$/i,'$1 Fahrzeuge auf Lager'],
+      [/^(\d+) vendas$/i,'$1 Verk\u00E4ufe'],
+      [/^(\d+) or\u00E7\.$/i,'$1 Angebote'],
+      [/^Hoje, (.*)$/i,'Heute, $1'],[/^Ontem, (.*)$/i,'Gestern, $1'],
+      [/^(\d+) carros no estoque$/i,'$1 Fahrzeuge auf Lager'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 Angebote erstellt']],
+  zh:[[/^(\d+) ve\u00EDculos no estoque$/i,'$1 \u8F86\u5E93\u5B58'],
+      [/^(\d+) ve\u00EDculos$/i,'$1 \u8F86\u8F66'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 \u4E2A\u62A5\u4EF7\u5355'],
+      [/^(\d+) or\u00E7amentos?$/i,'$1 \u4E2A\u62A5\u4EF7\u5355'],
+      [/^(\d+) clientes receberam or\u00E7amentos$/i,'\u5DF2\u6709 $1 \u4F4D\u5BA2\u6237\u6536\u5230\u62A5\u4EF7'],
+      [/^(\d+) cliente recebeu or\u00E7amento$/i,'$1 \u4F4D\u5BA2\u6237\u6536\u5230\u4E86\u62A5\u4EF7'],
+      [/^(\d+) carros no estoque$/i,'$1 \u8F86\u5E93\u5B58'],
+      [/^(\d+) vendas$/i,'$1 \u7B14\u9500\u552E'],
+      [/^(\d+) or\u00E7\.$/i,'$1 \u4E2A'],
+      [/^Hoje, (.*)$/i,'\u4ECA\u5929 $1'],[/^Ontem, (.*)$/i,'\u6628\u5929 $1'],
+      [/^(\d+) carros no estoque$/i,'$1 \u8F86\u5E93\u5B58'],
+      [/^(\d+) or\u00E7amentos criados$/i,'$1 \u4E2A\u62A5\u4EF7\u5355']]
+};
+
+function traduzirTexto(txt, mapa){
+  const bruto = txt;
+  const chave = normalizar(txt);
+  if (!chave) return null;
+  const pats = PADROES[IDIOMA] || [];
+  for (const par of pats){ const re = par[0], rep = par[1]; if (re.test(chave)) return bruto.replace(chave, chave.replace(re, rep)); }
+  if (mapa[chave]) return bruto.replace(chave, mapa[chave]);
+  /* "Cliente: Renato" \u2192 traduz s\u00F3 a etiqueta antes dos dois pontos */
+  const m = chave.match(/^([^:]{2,28}):\s(.*)$/s);
+  if (m && mapa[m[1]]) return bruto.replace(m[1], mapa[m[1]]);
+  return null;
+}
+
+const ATRIBUTOS = ['placeholder','aria-label','title','data-c','data-ab'];
+
+/* etiquetas vindas de atributos (data-c das tabelas, placeholders, aria-label, title) */
+function traduzirAtributos(raiz, mapa){
+  if (!raiz || !raiz.querySelectorAll) return;
+  raiz.querySelectorAll('*').forEach(el => {
+    ATRIBUTOS.forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      const guardado = '__at_' + a.replace('-', '_');
+      if (!el[guardado]) el[guardado] = el.getAttribute(a);
+      const t = traduzirTexto(el[guardado], mapa);
+      el.setAttribute(a, t || el[guardado]);
+    });
+  });
+}
+
+function aplicarIdioma(lang){
+  IDIOMA = lang;
+  const mapa = T[lang] || {};
+  try{ localStorage.setItem(IDIOMA_KEY, lang); }catch(e){}
+  document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-PT' : lang);
+  document.documentElement.setAttribute('data-idioma', lang);
+
+  /* 1) marcas do estado de rede (o JS volta a escrev\u00EA-las a seguir) */
+  const ORIG = {'Ligado \u00E0 internet':'net_on', 'Sem liga\u00E7\u00E3o \u00E0 internet':'net_off'};
+  const NET = {
+    pt:['Ligado \u00E0 internet','Sem liga\u00E7\u00E3o \u00E0 internet'],
+    en:['Connected to the internet','No internet connection'],
+    fr:['Connect\u00E9 \u00E0 Internet','Pas de connexion Internet'],
+    de:['Mit dem Internet verbunden','Keine Internetverbindung'],
+    zh:['\u5DF2\u8FDE\u63A5\u4E92\u8054\u7F51','\u65E0\u7F51\u7EDC\u8FDE\u63A5']
+  };
+  window.__NET_TXT = NET[lang] || NET.pt;
+
+  const andar = (raiz) => {
+    if (!raiz) return;
+    /* textos */
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null);
+    const alvos = [];
+    let n; while (n = w.nextNode()){
+      if (n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) continue;
+      if (!/[A-Za-z\u00C0-\u024F]/.test(n.nodeValue)) continue;
+      alvos.push(n);
+    }
+    alvos.forEach(n => {
+      /* guarda sempre o original em portugu\u00EAs para poder voltar atr\u00E1s */
+      if (!n.__orig) n.__orig = n.nodeValue;
+      const t = traduzirTexto(n.__orig, mapa);
+      n.nodeValue = t || n.__orig;
+    });
+    traduzirAtributos(raiz, mapa);
+  };
+
+  andar(document.body);
+  /* t\u00EDtulos das p\u00E1ginas (barra) e o que o JS gera */
+  if (typeof TITLES !== 'undefined') traduzirTitulos();
+  try{ if (typeof renderTabelaOrc === 'function') renderTabelaOrc(); }catch(e){}
+  try{ if (typeof renderClientes === 'function') renderClientes(document.getElementById('buscaCliente') ? document.getElementById('buscaCliente').value : ''); }catch(e){}
+  try{ if (typeof renderVendas === 'function' && paginaAtual() === 'vendas') renderVendas(); }catch(e){}
+  try{ if (typeof renderPerfilLoja === 'function') renderPerfilLoja(); }catch(e){}
+  /* o que \u00E9 gerado depois desta passagem (titulos, listas) leva o idioma na mesma */
+  try{ if (typeof ir === 'function') ir(paginaAtual()); }catch(e){}
+  andar(document.body);
+  marcarIdioma();
+}
+
+function traduzirTitulos(){
+  const mapaT = {
+    en:{modelos:['Vehicles','Vehicle inventory management']},
+    fr:{},de:{},zh:{}
+  };
+  /* os t\u00EDtulos j\u00E1 s\u00E3o traduzidos pelo caminho normal (texto do barTitle/barSub) */
+}
+
+function marcarIdioma(){
+  NOME_IDIOMA = (T[IDIOMA] && T[IDIOMA]['Idioma']) || 'Idioma';
+  document.querySelectorAll('.idioma-op').forEach(b => {
+    const on = b.dataset.idioma === IDIOMA;
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    b.querySelector('.nome').textContent = (IDIOMAS.find(i => i.id === b.dataset.idioma) || {}).nome || b.dataset.idioma;
+  });
+  const btn = document.getElementById('btnIdioma');
+  if (btn) btn.setAttribute('aria-label', (T[IDIOMA] && T[IDIOMA]['Idioma']) || 'Idioma');
+}
+
+/* o ir() reescreve o titulo e as listas em portugues: passa-se a traducao a seguir */
+var _irOriginal = ir;
+ir = function(page){
+  _irOriginal(page);
+  if (IDIOMA !== 'pt'){
+    try{
+      const mapa = T[IDIOMA] || {};
+      const andar = (raiz) => {
+        const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null);
+        let n; const alvos = [];
+        while (n = w.nextNode()){ if (!/[A-Za-z\u00C0-\u024F]/.test(n.nodeValue)) continue; alvos.push(n); }
+        alvos.forEach(x => { if (!x.__orig) x.__orig = x.nodeValue; const t = traduzirTexto(x.__orig, mapa); x.nodeValue = t || x.__orig; });
+      };
+      /* as listas s\u00E3o redesenhadas em portugu\u00EAs: primeiro desenham-se, s\u00F3 depois se traduz */
+      if (page === 'clientes') renderClientes(document.getElementById('buscaCliente') ? document.getElementById('buscaCliente').value : '');
+      if (page === 'vendas') renderVendas();
+      if (page === 'listaorc') renderTabelaOrc();
+      andar(document.querySelector('.content'));
+      traduzirAtributos(document.querySelector('.content'), mapa);
+      const bt = document.getElementById('barTitle'), bs = document.getElementById('barSub');
+      if (bt){ if (!bt.__orig) bt.__orig = bt.textContent; bt.textContent = traduzirTexto(bt.__orig, mapa) || bt.__orig; }
+      if (bs){ if (!bs.__orig) bs.__orig = bs.textContent; bs.textContent = traduzirTexto(bs.__orig, mapa) || bs.__orig; }
+    }catch(e){}
+  }
+};
+
+/* ---------- abrir / fechar o menu ---------- */
+function fecharMenuIdioma(){
+  const m = document.getElementById('menuIdioma');
+  const b = document.getElementById('btnIdioma');
+  if (m){ m.hidden = true; m.classList.remove('on'); }
+  if (b) b.setAttribute('aria-expanded', 'false');
+}
+function abrirMenuIdioma(){
+  const m = document.getElementById('menuIdioma');
+  const b = document.getElementById('btnIdioma');
+  if (!m || !b) return;
+  const abrir = m.hidden;
+  if (abrir){ m.hidden = false; m.classList.add('on'); b.setAttribute('aria-expanded','true'); marcarIdioma(); }
+  else fecharMenuIdioma();
+}
+document.addEventListener('click', (ev) => {
+  const btn = ev.target.closest && ev.target.closest('#btnIdioma');
+  const op = ev.target.closest && ev.target.closest('.idioma-op');
+  if (btn){ ev.preventDefault(); ev.stopPropagation(); abrirMenuIdioma(); return; }
+  if (op){
+    ev.preventDefault(); ev.stopPropagation();
+    fecharMenuIdioma();
+    aplicarIdioma(op.dataset.idioma);
+    return;
+  }
+  if (ev.target.closest && ev.target.closest('#menuIdioma')) return;
+  fecharMenuIdioma();
+}, true);
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fecharMenuIdioma(); });
+
+/* idioma guardado no dispositivo (\u00E9 uma prefer\u00EAncia, n\u00E3o um dado da loja) */
+(function iniciarIdioma(){
+  let guardado = 'pt';
+  try{ guardado = localStorage.getItem(IDIOMA_KEY) || 'pt'; }catch(e){}
+  if (!T[guardado]) guardado = 'pt';
+  if (guardado !== 'pt') setTimeout(() => aplicarIdioma(guardado), 900);
+  else { IDIOMA = 'pt'; marcarIdioma(); }
+})();
 
 </script>
 </body>
