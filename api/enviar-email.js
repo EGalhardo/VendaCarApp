@@ -1,14 +1,15 @@
 /* =====================================================================
-   VendaCar - envio do orcamento por email (Gmail SMTP)
+   VendaCar - envio do orcamento por email
    Funcao serverless da Vercel: /api/enviar-email
-   Variaveis de ambiente necessarias (Vercel > Settings > Environment):
-     GMAIL_USER         -> o endereco Gmail que envia
-     GMAIL_APP_PASSWORD -> a palavra-passe de aplicacao de 16 caracteres
-     EMAIL_FROM_NAME    -> (opcional) nome que aparece na caixa de entrada
+
+   Escolhe sozinha o transporte conforme as variaveis de ambiente:
+     1) BREVO_API_KEY  -> Brevo (HTTPS, nao precisa de dominio nem de Gmail)
+     2) GMAIL_USER + GMAIL_APP_PASSWORD -> Gmail SMTP
+   Variaveis opcionais:
+     EMAIL_FROM        -> endereco remetente (Brevo: tem de ser um remetente verificado)
+     EMAIL_FROM_NAME   -> nome que aparece na caixa de entrada (ex.: VendaCar)
    As credenciais NUNCA entram no index.html.
    ===================================================================== */
-const nodemailer = require('nodemailer');
-
 const LIMITE_TOTAL = 3.5 * 1024 * 1024;   /* a Vercel corta pedidos acima de 4,5 MB */
 const LIMITE_ANEXO = 8 * 1024 * 1024;
 const CORS = {
@@ -30,6 +31,59 @@ function nomeSeguro(n, i, tipo) {
   return base;
 }
 
+/* ---------- Brevo (HTTPS): a forma mais simples e sem dominio ---------- */
+async function porBrevo(pedido, anexos) {
+  const nome = process.env.EMAIL_FROM_NAME || 'VendaCar';
+  const de = process.env.EMAIL_FROM || process.env.BREVO_SENDER || '';
+  if (!de) throw new Error('falta EMAIL_FROM (endereco remetente verificado na Brevo)');
+
+  const corpo = {
+    sender: { name: nome, email: de },
+    to: [{ email: pedido.email, name: pedido.nome || undefined }],
+    replyTo: { email: de, name: nome },
+    subject: pedido.assunto,
+    textContent: pedido.texto,
+    attachment: anexos.map(function (a) {
+      return { name: a.filename, content: a.content };
+    })
+  };
+  if (pedido.html) corpo.htmlContent = pedido.html;
+
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': process.env.BREVO_API_KEY,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify(corpo)
+  });
+  const resposta = await r.json().catch(function () { return {}; });
+  if (!r.ok) throw new Error((resposta && (resposta.message || resposta.code)) || ('Brevo HTTP ' + r.status));
+  return { id: resposta.messageId || resposta.messageIds || null, via: 'brevo' };
+}
+
+/* ---------- Gmail SMTP ---------- */
+async function porGmail(pedido, anexos) {
+  const nodemailer = require('nodemailer');
+  const utilizador = process.env.GMAIL_USER;
+  const senha = process.env.GMAIL_APP_PASSWORD;
+  const nome = process.env.EMAIL_FROM_NAME || 'VendaCar';
+  const transporte = nodemailer.createTransport({ service: 'gmail', auth: { user: utilizador, pass: senha } });
+  const info = await transporte.sendMail({
+    from: nome + ' <' + utilizador + '>',
+    to: pedido.email,
+    replyTo: utilizador,
+    subject: pedido.assunto,
+    text: pedido.texto + (anexos.length ? '\n\nEm anexo: ' + anexos.map(a => a.filename).join(', ') : ''),
+    html: pedido.html || undefined,
+    attachments: anexos.map(function (a) {
+      return { filename: a.filename, content: a.content, encoding: 'base64', contentType: a.contentType };
+    })
+  });
+  return { id: info.messageId, via: 'gmail' };
+}
+
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') { Object.keys(CORS).forEach(k => res.setHeader(k, CORS[k])); res.statusCode = 204; return res.end(); }
   if (req.method !== 'POST') return json(res, 405, { ok: false, erro: 'metodo nao permitido' });
@@ -47,9 +101,11 @@ module.exports = async function handler(req, res) {
   if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) return json(res, 400, { ok: false, erro: 'email invalido' });
   if (texto.length < 5 && html.length < 20) return json(res, 400, { ok: false, erro: 'mensagem vazia' });
 
-  const utilizador = process.env.GMAIL_USER;
-  const senha = process.env.GMAIL_APP_PASSWORD;
-  if (!utilizador || !senha) return json(res, 500, { ok: false, erro: 'faltam as credenciais GMAIL_USER / GMAIL_APP_PASSWORD na Vercel' });
+  const temBrevo = !!process.env.BREVO_API_KEY;
+  const temGmail = !!(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
+  if (!temBrevo && !temGmail) {
+    return json(res, 500, { ok: false, erro: 'faltam credenciais: BREVO_API_KEY (recomendado) ou GMAIL_USER + GMAIL_APP_PASSWORD' });
+  }
 
   /* ---------- anexos: so PDF e imagens ---------- */
   const brutos = Array.isArray(d.anexos) ? d.anexos : [];
@@ -66,27 +122,18 @@ module.exports = async function handler(req, res) {
     if (bytes > LIMITE_ANEXO) return json(res, 200, { ok: false, erro: 'anexo demasiado grande' });
     total += bytes;
     if (total > LIMITE_TOTAL) return json(res, 200, { ok: false, erro: 'anexos demasiado grandes para este servidor (max 3,5 MB)' });
-    anexos.push({ filename: nomeSeguro(a.nome, i, tipo), content: b64, encoding: 'base64', contentType: tipo });
+    anexos.push({ filename: nomeSeguro(a.nome, i, tipo), content: b64, contentType: tipo });
   }
 
-  const transporte = nodemailer.createTransport({
-    service: 'gmail',
-    auth: { user: utilizador, pass: senha }
-  });
+  const pedido = {
+    email: email, nome: nome, html: html, texto: texto,
+    assunto: 'Or\u00E7amento \u2014 ' + (process.env.EMAIL_FROM_NAME || 'VendaCar') +
+             (loja ? ' \u00B7 ' + loja : '') + (nome ? ' \u00B7 ' + nome : '')
+  };
 
-  const remetente = (process.env.EMAIL_FROM_NAME || 'VendaCar') + ' <' + utilizador + '>';
   try {
-    const info = await transporte.sendMail({
-      from: remetente,
-      to: email,
-      replyTo: utilizador,
-      subject: 'Or\u00E7amento \u2014 ' + (process.env.EMAIL_FROM_NAME || 'VendaCar') +
-               (loja ? ' \u00B7 ' + loja : '') + (nome ? ' \u00B7 ' + nome : ''),
-      text: texto + (anexos.length ? '\n\nEm anexo: ' + anexos.map(a => a.filename).join(', ') : ''),
-      html: html || undefined,
-      attachments: anexos
-    });
-    return json(res, 200, { ok: true, id: info.messageId, para: email, nome,
+    const r = temBrevo ? await porBrevo(pedido, anexos) : await porGmail(pedido, anexos);
+    return json(res, 200, { ok: true, id: r.id, via: r.via, para: email, nome: nome,
                             anexos: anexos.length, bytes: total });
   } catch (e) {
     const msg = String(e && (e.response || e.message) || e).slice(0, 300);
