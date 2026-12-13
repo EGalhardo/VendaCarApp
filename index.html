@@ -2175,10 +2175,10 @@ setTimeout(function(){
           </div>
           <div class="note" style="margin-top:12px">O <b>IVA 14%</b> &#233; imposto e &#233; sempre apresentado &#224; parte, por fora do pre&#231;o da viatura.</div>
           <button class="btn big" id="btnEnviar" style="margin-top:16px">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.92-4.45 9.92-9.91C21.96 6.45 17.5 2 12.04 2zm4.52 12.65c-.19.53-1.09 1.02-1.5 1.06-.4.05-.87.07-1.4-.12-.32-.11-.74-.25-1.27-.47-2.22-.97-3.67-3.19-3.78-3.34-.11-.15-1.02-1.35-1.02-2.57 0-1.22.65-1.83.88-2.08.23-.25.5-.31.67-.31h.48c.15 0 .36-.06.56.42.21.5.7 1.71.76 1.83s.09.26.01.42c-.09.16-.16.26-.31.41-.15.16-.32.35-.46.47-.15.14-.31.28-.14.54.17.26.75 1.24 1.61 2.01.9.8 1.63 1.05 1.87 1.17.23.12.37.1.51-.06.14-.16.6-.7.76-.94.16-.24.32-.19.54-.11.22.07 1.39.66 1.63.78.24.12.4.18.46.28.06.1.06.59-.13 1.12z"/></svg>
-            Enviar por WhatsApp
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+            Enviar Or&#231;amento
           </button>
-          <div class="note">O or&#231;amento &#233; enviado para o n&#250;mero <b>+244</b> indicado no popup seguinte, com todos os valores no texto da mensagem.</div>
+          <div class="note">Escolha <b>WhatsApp</b> (com os valores no texto) ou <b>email</b> (com o PDF e as fotos da viatura) no popup seguinte.</div>
         </div>
       </div>
     </section>
@@ -2828,9 +2828,9 @@ setTimeout(function(){
   <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="ttEnviar">
     <div class="head">
       <div class="ic" style="background:#e8f7ea">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="#3dbb5a"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.92-4.45 9.92-9.91C21.96 6.45 17.5 2 12.04 2zm4.52 12.65c-.19.53-1.09 1.02-1.5 1.06-.4.05-.87.07-1.4-.12-.32-.11-.74-.25-1.27-.47-2.22-.97-3.67-3.19-3.78-3.34-.11-.15-1.02-1.35-1.02-2.57 0-1.22.65-1.83.88-2.08.23-.25.5-.31.67-.31h.48c.15 0 .36-.06.56.42.21.5.7 1.71.76 1.83s.09.26.01.42c-.09.16-.16.26-.31.41-.15.16-.32.35-.46.47-.15.14-.31.28-.14.54.17.26.75 1.24 1.61 2.01.9.8 1.63 1.05 1.87 1.17.23.12.37.1.51-.06.14-.16.6-.7.76-.94.16-.24.32-.19.54-.11.22.07 1.39.66 1.63.78.24.12.4.18.46.28.06.1.06.59-.13 1.12z"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#3dbb5a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
       </div>
-      <div><h3 id="ttEnviar">Enviar Or&#231;amento</h3><div class="sub">Abrir WhatsApp com todos os valores</div></div>
+      <div><h3 id="ttEnviar">Enviar Or&#231;amento</h3><div class="sub" id="subEnviar">WhatsApp ou email &#183; com todos os valores</div></div>
       <button class="x" data-close="mEnviar" aria-label="Fechar">&#215;</button>
     </div>
 
@@ -2850,17 +2850,23 @@ setTimeout(function(){
     </div>
     <div class="fg"><p class="lbl">Nome do Cliente</p><input class="inp" id="mNome" placeholder="Ex: Renato" autocomplete="off"></div>
     <div class="fg"><p class="lbl">Telefone</p><input class="inp" id="mTel" placeholder="923 456 789" inputmode="numeric"></div>
-    <div class="fg"><p class="lbl">Email <span style="font-weight:400;color:var(--muted-2)">(opcional &#8212; para enviar o or&#231;amento)</span></p><input class="inp" id="mEmail" type="email" placeholder="cliente@exemplo.com" inputmode="email" autocomplete="off"></div>
+    <div class="fg"><p class="lbl">Email do Cliente</p><input class="inp" id="mEmail" type="email" placeholder="cliente@exemplo.com" inputmode="email" autocomplete="off"><div class="hint"><span>Necess&#225;rio apenas para o envio por email (PDF + fotos).</span></div></div>
     <div class="aviso" id="avisoEnvio">Indique o nome do cliente e os 9 d&#237;gitos do telefone (ex.: 923 456 789).</div>
     <p style="font-size:10.5px;color:var(--muted-2);margin:2px 0 0;line-height:1.45">
-      Simula&#231;&#227;o sem juros &#8212; sujeita a aprova&#231;&#227;o de financiamento. O envio abre o WhatsApp; a app n&#227;o envia sozinha.</p>
+      Simula&#231;&#227;o sem juros &#8212; sujeita a aprova&#231;&#227;o de financiamento. <b>WhatsApp:</b> abre a conversa com o texto j&#225; escrito. <b>Email:</b> envia o or&#231;amento em PDF com as fotos da viatura.</p>
 
     </div>
 
     <div class="foot">
       <button class="btn ghost" data-close="mEnviar">Cancelar</button>
-      <button class="btn ghost" id="btnEmail">Enviar por email</button>
-      <button class="btn" id="btnZap">Abrir WhatsApp e Enviar</button>
+      <button class="btn ghost" id="btnEmail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
+        Enviar por email
+      </button>
+      <button class="btn" id="btnZap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.92-4.45 9.92-9.91C21.96 6.45 17.5 2 12.04 2zm4.52 12.65c-.19.53-1.09 1.02-1.5 1.06-.4.05-.87.07-1.4-.12-.32-.11-.74-.25-1.27-.47-2.22-.97-3.67-3.19-3.78-3.34-.11-.15-1.02-1.35-1.02-2.57 0-1.22.65-1.83.88-2.08.23-.25.5-.31.67-.31h.48c.15 0 .36-.06.56.42.21.5.7 1.71.76 1.83s.09.26.01.42c-.09.16-.16.26-.31.41-.15.16-.32.35-.46.47-.15.14-.31.28-.14.54.17.26.75 1.24 1.61 2.01.9.8 1.63 1.05 1.87 1.17.23.12.37.1.51-.06.14-.16.6-.7.76-.94.16-.24.32-.19.54-.11.22.07 1.39.66 1.63.78.24.12.4.18.46.28.06.1.06.59-.13 1.12z"/></svg>
+        Enviar por WhatsApp
+      </button>
     </div>
   </div>
 </div>
@@ -6744,6 +6750,8 @@ const T = {
     'Convers\u00E3o global':'Overall conversion','Contactos captados':'Captured contacts','Or\u00E7amentos enviados':'Quotes sent',
     'Vendas conclu\u00EDdas':'Completed sales','Valor em negocia\u00E7\u00E3o':'Value in negotiation',
     'Marcar pendente':'Mark pending','Enviar novamente por WhatsApp':'Resend via WhatsApp',
+    'Enviar Or\u00E7amento':'Send Quote','Email do Cliente':'Customer email',
+    'Enviar por email':'Send by email','WhatsApp ou email \u00B7 com todos os valores':'WhatsApp or email \u00B7 with all values',
     'Enviar por WhatsApp':'Send via WhatsApp','Criar Or\u00E7amento':'Create Quote','Guardar Modelo':'Save Vehicle',
     'Guardar Altera\u00E7\u00F5es':'Save Changes','Guardar Dados':'Save Data','Cancelar':'Cancel',
     'Eliminar':'Delete','Editar':'Edit','Ver':'View','Remover':'Remove','Fechar':'Close','Voltar':'Back',
