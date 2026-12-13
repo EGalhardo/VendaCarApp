@@ -1,5 +1,21 @@
 # Como publicar a VendaCarApp (site online)
 
+## ✅ ESTÁ ONLINE (R116)
+
+**https://vendacarao.vercel.app**
+
+- Publicado pela Vercel a partir do GitHub (`EGalhardo/VendaCarApp`, branch `main`).
+- Versão em produção: commit `7d607c5` · `sha256 e9b80982a56f27b60cb726b552943c845ce3fcaf3f3fd0b4e32476a4a40aa62e`
+  (igual ao ficheiro local e ao GitHub).
+- Publica sozinho a cada `git push` para `main`.
+- Testado no site real: navegação 5/5, 5 carros + 6 orçamentos, versão R116,
+  cópia na nuvem a gravar no Supabase (`vendacar_registar`/`vendacar_guardar` → 200),
+  idiomas PT/ZH/DE a trocar, 0 erros JS.
+
+O resto deste documento fica como histórico/alternativa.
+
+---
+
 O código está todo no GitHub. O que falta é **ligar a publicação** — o GitHub Pages
 nunca foi ativado e o endereço antigo `vendacar-orpin.vercel.app` já não existe
 (devolve `DEPLOYMENT_NOT_FOUND`).
