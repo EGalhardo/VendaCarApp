@@ -1338,7 +1338,9 @@
       border-top:1px solid var(--line);
       /* R89: respeita a barra de gestos do iPhone e fica sempre visivel */
       padding-bottom:calc(4px + env(safe-area-inset-bottom));
-      min-height:56px;position:relative;z-index:5;
+      min-height:56px;
+      /* R109: fixa no fundo do ecra --- nunca pode ser empurrada para fora dele */
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
     }
     /* R108: alvo de toque com 48 px de altura e etiqueta legivel (10 -> 11.5 px) */
     .nav-item{
@@ -1564,6 +1566,24 @@
   /* tablet em retrato e telemoveis grandes: 3 colunas de cartoes */
   @media (min-width:620px) and (max-width:1180px){
     .cars{grid-template-columns:repeat(3,1fr)}
+  }
+
+  /* R109: rede de seguranca --- em qualquer telemovel a barra tem de existir,
+     mesmo que o browser nao entenda alguma das condicoes da media query grande
+     (WebViews antigos com max-aspect-ratio, por exemplo) */
+  @media (max-width:600px){
+    .app{
+      grid-template-columns:auto 1fr;
+      grid-template-rows:58px 1fr 66px;
+      grid-template-areas:"brand bar" "content content" "navbar navbar";
+    }
+    .navbar{
+      display:flex!important;grid-area:navbar;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      align-items:center;background:#fff;border-top:1px solid var(--line);
+      padding:0 0 calc(4px + env(safe-area-inset-bottom));min-height:56px;
+    }
+    html[data-tema="escuro"] .navbar{background:#040d1f;border-top-color:#17375e}
+    .side{display:none}
   }
 
   /* R106: telemovel deitado --- a barra lateral nao cabe e a navbar tambem nao
