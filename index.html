@@ -2839,6 +2839,7 @@ setTimeout(function(){
     </div>
     <div class="fg"><p class="lbl">Nome do Cliente</p><input class="inp" id="mNome" placeholder="Ex: Renato" autocomplete="off"></div>
     <div class="fg"><p class="lbl">Telefone</p><input class="inp" id="mTel" placeholder="923 456 789" inputmode="numeric"></div>
+    <div class="fg"><p class="lbl">Email <span style="font-weight:400;color:var(--muted-2)">(opcional &#8212; para enviar o or&#231;amento)</span></p><input class="inp" id="mEmail" type="email" placeholder="cliente@exemplo.com" inputmode="email" autocomplete="off"></div>
     <div class="aviso" id="avisoEnvio">Indique o nome do cliente e os 9 d&#237;gitos do telefone (ex.: 923 456 789).</div>
     <p style="font-size:10.5px;color:var(--muted-2);margin:2px 0 0;line-height:1.45">
       Simula&#231;&#227;o sem juros &#8212; sujeita a aprova&#231;&#227;o de financiamento. O envio abre o WhatsApp; a app n&#227;o envia sozinha.</p>
@@ -2847,6 +2848,7 @@ setTimeout(function(){
 
     <div class="foot">
       <button class="btn ghost" data-close="mEnviar">Cancelar</button>
+      <button class="btn ghost" id="btnEmail">Enviar por email</button>
       <button class="btn" id="btnZap">Abrir WhatsApp e Enviar</button>
     </div>
   </div>
@@ -3149,6 +3151,7 @@ const ivaOrc     = o => ivaDe(valorOrc(o));
 const totalOrc   = o => totalComIva(valorOrc(o));
 /* R64: o desconto a vista pertence ao ORCAMENTO (negociado com o cliente), nao ao catalogo */
 let DESCONTO_ORC = 0;
+let ENTRADA_ORC  = 0;   /* R118: faltava a declaracao --- rebentava ao simular */
 
 /* presta\u00E7\u00E3o redonda: nenhum vendedor envia \u201C858,333.33 Kz\u201D.
    Arredonda a 1.000 Kz e a \u00FAltima presta\u00E7\u00E3o absorve o resto (soma sempre exacta). */
@@ -5297,17 +5300,18 @@ function abrirWhatsApp(nome, telDigits, texto){
 }
 
 /* ---- enviar or\u00E7amento (novo ou reenvio) ---- */
-document.getElementById('btnZap').addEventListener('click', () => {
-  if (!exigeRede()) return;   /* R97: o envio exige internet */
+/* R118: prepara (valida + regista) o orcamento --- usado pelo WhatsApp e pelo email */
+function prepararEnvio(){
+  if (!exigeRede()) return null;   /* R97: o envio exige internet */
   const nome = document.getElementById('mNome').value.trim();
   const digitos = document.getElementById('mTel').value.replace(/\D/g, '');
 
   if (!nome){
-    mostrarAviso('avisoEnvio', 'Indique o nome do cliente.', document.getElementById('mNome')); return;
+    mostrarAviso('avisoEnvio', 'Indique o nome do cliente.', document.getElementById('mNome')); return null;
   }
   if (digitos.length < 9){
     mostrarAviso('avisoEnvio', 'Telefone incompleto \u2014 precisa dos 9 d\u00EDgitos (ex.: 923 456 789).',
-                 document.getElementById('mTel')); return;
+                 document.getElementById('mTel')); return null;
   }
 
   let carro, preco, entrada, desc, texto;
@@ -5316,7 +5320,7 @@ document.getElementById('btnZap').addEventListener('click', () => {
   if (enviarPendente){
     /* ---- REENVIO: usa exatamente os valores do or\u00E7amento guardado ---- */
     const orc = ORCAMENTOS.find(o => o.id === enviarPendente);
-    if (!orc){ enviarPendente = null; return; }
+    if (!orc){ enviarPendente = null; return null; }
 
     carro   = CARROS.find(c => c.id === orc.carro) || CARROS[0];
     preco   = orc.preco;
@@ -5325,6 +5329,8 @@ document.getElementById('btnZap').addEventListener('click', () => {
 
     orc.nome = nome;                 // permite corrigir o nome no reenvio
     orc.tel  = digitos;
+    var emR = (document.getElementById('mEmail').value || '').trim();
+    if (emR) orc.email = emR;
     orc.data = Date.now();
     orc.enviado = temRede();
     orc.reenvios = (orc.reenvios || 0) + 1;
@@ -5353,7 +5359,8 @@ document.getElementById('btnZap').addEventListener('click', () => {
       data: Date.now(),
       estado: 'Pendente',
       enviado: temRede(),
-      reenvios: 0
+      reenvios: 0,
+      email: ((document.getElementById('mEmail').value || '').trim() || null)
     });
 
     texto = mensagem();
@@ -5364,11 +5371,65 @@ document.getElementById('btnZap').addEventListener('click', () => {
   renderClientes();
   if (clienteAtual) abrirCliente(clienteAtual.nome, clienteAtual.tel, true);
 
-  const enviadoAgora = despachar(nome, digitos, texto, orcIdRegistado);
+  return { nome: nome, digitos: digitos, texto: texto, orcId: orcIdRegistado };
+}
+
+document.getElementById('btnZap').addEventListener('click', () => {
+  const p = prepararEnvio();
+  if (!p) return;
+  const enviadoAgora = despachar(p.nome, p.digitos, p.texto, p.orcId);
   document.getElementById('mEnviar').classList.remove('open');
   toast(enviadoAgora
     ? 'Or\u00E7amento registado e aberto no WhatsApp'
     : 'Sem liga\u00E7\u00E3o \u2014 or\u00E7amento guardado no dispositivo');
+});
+
+/* ---- R118: enviar o orcamento por email (Resend, pela funcao do servidor) ---- */
+var EMAIL_OK = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
+function enviarEmailOrcamento(nome, email, texto, orcId){
+  var disp = nuvemDispositivo();
+  return fetch(NUVEM.url + '/functions/v1/enviar-orcamento', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + NUVEM.chave, 'apikey': NUVEM.chave },
+    body: JSON.stringify({ device: disp, email: email, nome: nome, texto: texto,
+                           loja: (typeof LOJA !== 'undefined' ? LOJA.dados || '' : '') })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if (!r.ok || !j.ok) throw new Error((j && j.erro) || ('HTTP ' + r.status));
+      return j;
+    });
+  }).then(function(j){
+    var o = ORCAMENTOS.find(function(x){ return x.id === orcId; });
+    if (o){ o.email = email; o.emailEm = Date.now(); o.emailEstado = 'enviado'; guardarOrc(); renderTabelaOrc(); }
+    return j;
+  }).catch(function(e){
+    var o = ORCAMENTOS.find(function(x){ return x.id === orcId; });
+    if (o){ o.email = email; o.emailEstado = 'erro'; guardarOrc(); }
+    throw e;
+  });
+}
+
+document.getElementById('btnEmail').addEventListener('click', () => {
+  var campoE = document.getElementById('mEmail');
+  var email = (campoE.value || '').trim();
+  if (!EMAIL_OK.test(email)){
+    mostrarAviso('avisoEnvio', 'Indique um email v\u00E1lido (ex.: cliente@exemplo.com).', campoE); return;
+  }
+  if (!exigeRede()) return;
+  var p = prepararEnvio();
+  if (!p) return;
+  var btn = document.getElementById('btnEmail');
+  var antes = btn.textContent;
+  btn.disabled = true; btn.textContent = 'A enviar\u2026';
+  enviarEmailOrcamento(p.nome, email, p.texto, p.orcId).then(function(){
+    toast('Or\u00E7amento enviado para ' + email);
+    document.getElementById('mEnviar').classList.remove('open');
+  }).catch(function(e){
+    toast('N\u00E3o foi poss\u00EDvel enviar o email \u2014 o or\u00E7amento ficou guardado.');
+    console.warn('[email]', e && e.message);
+  }).then(function(){
+    btn.disabled = false; btn.textContent = antes;
+  });
 });
 
 /* ---- reenviar or\u00E7amento do hist\u00F3rico ---- */
@@ -5385,6 +5446,7 @@ document.getElementById('pg-cliente').addEventListener('click', e => {
 
   document.getElementById('mNome').value = orc.nome;
   document.getElementById('mTel').value  = orc.tel.replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
+  document.getElementById('mEmail').value = orc.email || '';
 
   enviarPendente = orc.id;   // permite saber que se trata de um reenvio
   /* R92: a simulacao e o resumo passam a refletir o orcamento reenviado (preco com
@@ -6193,6 +6255,9 @@ var NUVEM = {
   versao: 0,
   erro: ''
 };
+/* R118: email (Resend). A chave da Resend NUNCA entra neste ficheiro --- vive
+   como segredo da funcao no Supabase (RESEND_API_KEY). */
+var EMAIL = { funcao: 'enviar-orcamento', de: 'VendaCar <onboarding@resend.dev>' };
 var NUVEM_DISP_KEY = 'vendacar_dispositivo_v1';
 var NUVEM_ON_KEY   = 'vendacar_nuvem_ligada_v1';
 var nuvemTimer = null, nuvemOcupado = false, nuvemPendente = false;
