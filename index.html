@@ -2429,6 +2429,11 @@ setTimeout(function(){
               <td id="perfilLojaZap">&#8212;</td>
               <td style="text-align:right"><button class="edit-mini" data-abrir-loja="whatsapp" aria-label="Editar n&#250;mero do WhatsApp">Editar</button></td>
             </tr>
+            <tr id="linhaNuvem" class="editavel" data-estado="inativo" title="C&#243;pia autom&#225;tica dos dados na nuvem">
+              <td class="b">C&#243;pia na nuvem</td>
+              <td id="nuvemEstado">&#8212;</td>
+              <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
+            </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
             <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R101</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
@@ -3425,6 +3430,7 @@ function guardarLoja(){
       lsSet(LOJA_KEY, txt); marcarAlteracao();
     }
   }catch(e){/* quota */}
+  try{ nuvemAgendar(); }catch(e){}
 }
 /* WhatsApp da loja com indicativo +244 */
 function zapLoja(){
@@ -3863,6 +3869,7 @@ function guardar(){
   /* R98: a copia do cofre mantem a midia toda; os registos do ficheiro, sem ela,
      sao reidratados ao abrir a app (curarCatalogo) */
   cofreGravar(COFRE_CHAVE_CARROS, CARROS, agora);
+  try{ nuvemAgendar(); }catch(e){}
   if (!caberam){
     try{ toast('Guardado no armazenamento do dispositivo (o cache do navegador esta cheio).'); }catch(x){}
   }
@@ -3881,6 +3888,7 @@ function guardarOrc(){
     caberam = false;
   }
   cofreGravar(COFRE_CHAVE_ORCS, ORCAMENTOS, agora);
+  try{ nuvemAgendar(); }catch(e){}
   if (!caberam){
     try{ toast('Or\u00E7amento guardado no armazenamento do dispositivo (o cache do navegador esta cheio).'); }catch(x){}
   }
@@ -6167,6 +6175,124 @@ setTimeout(medirEcra, 1200);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') medirEcra(); });
 
 /* ==========================================================
+   R116 \u00B7 SISTEMA H\u00CDBRIDO (dispositivo + nuvem)
+   ----------------------------------------------------------
+   O aparelho continua a ser a fonte principal: tudo funciona sem
+   internet, tal como at\u00E9 aqui. A nuvem (Supabase) recebe uma c\u00F3pia
+   completa 2,5 s depois da \u00FAltima altera\u00E7\u00E3o. Se falhar, volta a tentar.
+   O acesso \u00E9 feito s\u00F3 pelas fun\u00E7\u00F5es vendacar_* (nenhuma tabela
+   est\u00E1 exposta). A chave usada \u00E9 a p\u00FAblica \u2014 a secreta NUNCA entra
+   no ficheiro.
+   ========================================================== */
+var NUVEM = {
+  url: 'https://txipjvwwmmgzvxdqjewy.supabase.co',
+  chave: 'sb_publishable_hmpwBD1XJrcTATnf0FVGEw_20GwkQQg',
+  ativa: true,
+  estado: 'inativo',    /* inativo | a-guardar | guardado | sem-rede | erro */
+  quando: 0,
+  versao: 0,
+  erro: ''
+};
+var NUVEM_DISP_KEY = 'vendacar_dispositivo_v1';
+var NUVEM_ON_KEY   = 'vendacar_nuvem_ligada_v1';
+var nuvemTimer = null, nuvemOcupado = false, nuvemPendente = false;
+
+function nuvemDispositivo(){
+  var id = lsGet(NUVEM_DISP_KEY);
+  if (id && id.length >= 20) return id;
+  id = 'vc-' + Date.now().toString(36) + '-' +
+       Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+  try{ lsSet(NUVEM_DISP_KEY, id); }catch(e){}
+  return id;
+}
+function nuvemLigada(){
+  try{ return localStorage.getItem(NUVEM_ON_KEY) !== '0'; }catch(e){ return true; }
+}
+function nuvemPedir(fn, corpo){
+  return fetch(NUVEM.url + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: {
+      'apikey': NUVEM.chave,
+      'Authorization': 'Bearer ' + NUVEM.chave,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(corpo || {})
+  }).then(function(r){
+    if (!r.ok) return r.text().then(function(t){ throw new Error(r.status + ' ' + t.slice(0, 120)); });
+    return r.json();
+  });
+}
+function nuvemPintar(){
+  var l = document.getElementById('nuvemEstado');
+  var d = document.getElementById('nuvemDetalhe');
+  var txt = { 'inativo':'Desligada', 'a-guardar':'A enviar\u2026', 'guardado':'Guardado na nuvem',
+              'sem-rede':'Sem internet \u2014 fica \u00E0 espera', 'erro':'Erro ao enviar' }[NUVEM.estado] || '\u2014';
+  if (l) l.textContent = txt;
+  if (d){
+    if (NUVEM.estado === 'guardado' && NUVEM.quando){
+      var dt = new Date(NUVEM.quando);
+      d.textContent = dt.toLocaleDateString('pt-PT') + ' \u00E0s ' +
+        String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0') +
+        ' \u00B7 v' + NUVEM.versao;
+    } else d.textContent = NUVEM.erro || (nuvemLigada() ? 'Autom\u00E1tica' : 'Desligada');
+  }
+  var tr = document.getElementById('linhaNuvem');
+  if (tr) tr.dataset.estado = NUVEM.estado;
+  var b = document.getElementById('btnNuvem');
+  if (b) b.textContent = nuvemLigada() ? 'Desligar' : 'Ligar';
+}
+function nuvemAgendar(ms){
+  if (!nuvemLigada()) return;
+  clearTimeout(nuvemTimer);
+  nuvemTimer = setTimeout(function(){ nuvemEnviar(); }, ms === undefined ? 2500 : ms);
+}
+function nuvemEnviar(forcar){
+  if (!nuvemLigada() && !forcar) return Promise.resolve(false);
+  if (nuvemOcupado){ nuvemPendente = true; return Promise.resolve(false); }
+  if (!navigator.onLine){ NUVEM.estado = 'sem-rede'; nuvemPintar(); return Promise.resolve(false); }
+  nuvemOcupado = true; NUVEM.estado = 'a-guardar'; nuvemPintar();
+  var disp = nuvemDispositivo();
+  var corpo = {
+    p_device: disp,
+    p_carros: typeof CARROS !== 'undefined' ? JSON.parse(JSON.stringify(semMidiaCurada(CARROS))) : [],
+    p_orcamentos: typeof ORCAMENTOS !== 'undefined' ? JSON.parse(JSON.stringify(ORCAMENTOS)) : [],
+    p_loja: (function(){
+      if (typeof LOJA !== 'undefined' && LOJA) return JSON.parse(JSON.stringify(LOJA));
+      try{ return JSON.parse(lsGet(LOJA_KEY) || '{}'); }catch(e){ return {}; }
+    })()
+  };
+  return nuvemPedir('vendacar_registar', { p_device: disp, p_nome: (corpo.p_loja && corpo.p_loja.nome) || null,
+                                            p_plataforma: navigator.platform || null })
+    .then(function(){ return nuvemPedir('vendacar_guardar', corpo); })
+    .then(function(r){
+      NUVEM.estado = 'guardado'; NUVEM.versao = (r && r.versao) || 0;
+      NUVEM.quando = Date.now(); NUVEM.erro = ''; nuvemPintar();
+      return true;
+    })
+    .catch(function(e){
+      NUVEM.estado = navigator.onLine ? 'erro' : 'sem-rede';
+      NUVEM.erro = String(e.message || e).slice(0, 120);
+      nuvemPintar();
+      clearTimeout(nuvemTimer);
+      nuvemTimer = setTimeout(function(){ if (nuvemLigada()) nuvemEnviar(); }, 20000);
+      return false;
+    })
+    .then(function(v){ nuvemOcupado = false; if (nuvemPendente){ nuvemPendente = false; nuvemAgendar(800); } return v; });
+}
+function nuvemLer(){
+  return nuvemPedir('vendacar_ler', { p_device: nuvemDispositivo() }).catch(function(){ return null; });
+}
+function alternarNuvem(){
+  var ligar = !nuvemLigada();
+  try{ lsSet(NUVEM_ON_KEY, ligar ? '1' : '0'); }catch(e){}
+  if (ligar){ toast('C\u00F3pia autom\u00E1tica na nuvem ligada.'); nuvemEnviar(true); }
+  else { clearTimeout(nuvemTimer); NUVEM.estado = 'inativo'; NUVEM.erro = ''; toast('C\u00F3pia autom\u00E1tica na nuvem desligada. Os dados ficam no aparelho.'); }
+  nuvemPintar();
+}
+window.addEventListener('online', function(){ if (nuvemLigada()){ nuvemPintar(); nuvemEnviar(); } });
+window.addEventListener('offline', function(){ NUVEM.estado = 'sem-rede'; nuvemPintar(); });
+
+/* ==========================================================
    R113 \u00B7 IDIOMAS (globo da appbar)
    Traduz a interface: textos vis\u00EDveis, atributos (placeholder,
    aria-label, title), etiquetas das tabelas e os textos das p\u00E1ginas
@@ -6190,6 +6316,9 @@ const T = {
     'Vendas':'Sales','Funil comercial e neg\u00F3cios em curso':'Sales funnel and deals in progress',
     'Clientes':'Customers','Clientes que receberam or\u00E7amentos':'Customers who received quotes',
     'Perfil':'Profile','Dados da loja e prefer\u00EAncias':'Store data and preferences',
+    'C\u00F3pia na nuvem':'Cloud backup','Desligada':'Off','Autom\u00E1tica':'Automatic',
+    'Guardado na nuvem':'Saved to cloud','A enviar\u2026':'Sending\u2026','Erro ao enviar':'Upload error',
+    'Sem internet \u2014 fica \u00E0 espera':'No internet \u2014 waiting','Ligar':'Turn on','Desligar':'Turn off',
     'Detalhe do Carro':'Vehicle details','Galeria e ficha t\u00E9cnica':'Gallery and specifications',
     'Or\u00E7amento':'Quote','Simula\u00E7\u00E3o de entrada e financiamento':'Down payment and financing simulation',
     'Detalhe e edi\u00E7\u00E3o do or\u00E7amento':'Quote details and editing',
@@ -6578,6 +6707,18 @@ document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fecharMe
   if (!T[guardado]) guardado = 'pt';
   if (guardado !== 'pt') setTimeout(() => aplicarIdioma(guardado), 900);
   else { IDIOMA = 'pt'; marcarIdioma(); }
+})();
+
+/* R116: ligar/desligar a c\u00F3pia na nuvem e arranque */
+document.addEventListener('click', function(ev){
+  if (ev.target.closest && ev.target.closest('#btnNuvem')){ ev.preventDefault(); alternarNuvem(); }
+});
+(function iniciarNuvem(){
+  NUVEM.ativa = nuvemLigada();
+  if (!NUVEM.ativa){ NUVEM.estado = 'inativo'; nuvemPintar(); return; }
+  nuvemDispositivo();
+  nuvemPintar();
+  setTimeout(function(){ nuvemEnviar(); }, 6000);
 })();
 
 </script>
