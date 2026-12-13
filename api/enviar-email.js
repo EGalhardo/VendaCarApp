@@ -3,8 +3,9 @@
    Funcao serverless da Vercel: /api/enviar-email
 
    Escolhe sozinha o transporte conforme as variaveis de ambiente:
-     1) BREVO_API_KEY  -> Brevo (HTTPS, nao precisa de dominio nem de Gmail)
-     2) GMAIL_USER + GMAIL_APP_PASSWORD -> Gmail SMTP
+     1) BREVO_SMTP_KEY  -> Brevo por SMTP (chave xsmtpsib-..., a mais facil de obter)
+     2) BREVO_API_KEY   -> Brevo por HTTPS (chave xkeysib-...)
+     3) GMAIL_USER + GMAIL_APP_PASSWORD -> Gmail SMTP
    Variaveis opcionais:
      EMAIL_FROM        -> endereco remetente (Brevo: tem de ser um remetente verificado)
      EMAIL_FROM_NAME   -> nome que aparece na caixa de entrada (ex.: VendaCar)
@@ -63,6 +64,36 @@ async function porBrevo(pedido, anexos) {
   return { id: resposta.messageId || resposta.messageIds || null, via: 'brevo' };
 }
 
+/* ---------- Brevo por SMTP (chave xsmtpsib-) ---------- */
+async function porBrevoSmtp(pedido, anexos) {
+  const nodemailer = require('nodemailer');
+  const nome = process.env.EMAIL_FROM_NAME || 'VendaCar';
+  const de = process.env.EMAIL_FROM || '';
+  if (!de) throw new Error('falta EMAIL_FROM (endereco remetente verificado na Brevo)');
+  const utilizador = process.env.BREVO_SMTP_USER || de;
+
+  const transporte = nodemailer.createTransport({
+    host: process.env.BREVO_SMTP_HOST || 'smtp-relay.brevo.com',
+    port: Number(process.env.BREVO_SMTP_PORT || 587),
+    secure: Number(process.env.BREVO_SMTP_PORT) === 465,
+    requireTLS: true,
+    auth: { user: utilizador, pass: process.env.BREVO_SMTP_KEY }
+  });
+
+  const info = await transporte.sendMail({
+    from: nome + ' <' + de + '>',
+    to: pedido.email,
+    replyTo: pedido.resposta || de,
+    subject: pedido.assunto,
+    text: pedido.texto,
+    html: pedido.html || undefined,
+    attachments: anexos.map(function (a) {
+      return { filename: a.filename, content: a.content, encoding: 'base64', contentType: a.contentType };
+    })
+  });
+  return { id: info.messageId, via: 'brevo-smtp' };
+}
+
 /* ---------- Gmail SMTP ---------- */
 async function porGmail(pedido, anexos) {
   const nodemailer = require('nodemailer');
@@ -103,10 +134,12 @@ module.exports = async function handler(req, res) {
   if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) return json(res, 400, { ok: false, erro: 'email invalido' });
   if (texto.length < 5 && html.length < 20) return json(res, 400, { ok: false, erro: 'mensagem vazia' });
 
-  const temBrevo = !!process.env.BREVO_API_KEY;
+  const temBrevoSmtp = !!process.env.BREVO_SMTP_KEY;
+  const temBrevoApi = !!process.env.BREVO_API_KEY;
   const temGmail = !!(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
-  if (!temBrevo && !temGmail) {
-    return json(res, 500, { ok: false, erro: 'faltam credenciais: BREVO_API_KEY (recomendado) ou GMAIL_USER + GMAIL_APP_PASSWORD' });
+  if (!temBrevoSmtp && !temBrevoApi && !temGmail) {
+    return json(res, 500, { ok: false,
+      erro: 'faltam credenciais: BREVO_SMTP_KEY (ou BREVO_API_KEY), ou GMAIL_USER + GMAIL_APP_PASSWORD' });
   }
 
   /* ---------- anexos: so PDF e imagens ---------- */
@@ -138,7 +171,10 @@ module.exports = async function handler(req, res) {
   };
 
   try {
-    const r = temBrevo ? await porBrevo(pedido, anexos) : await porGmail(pedido, anexos);
+    let r;
+    if (temBrevoSmtp)      r = await porBrevoSmtp(pedido, anexos);
+    else if (temBrevoApi)  r = await porBrevo(pedido, anexos);
+    else                   r = await porGmail(pedido, anexos);
     return json(res, 200, { ok: true, id: r.id, via: r.via, para: email, nome: nome,
                             anexos: anexos.length, bytes: total });
   } catch (e) {
