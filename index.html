@@ -1117,6 +1117,11 @@
     color:var(--ink-2);width:100%;
   }
   .search-inline input::placeholder{color:#a9b5b0}
+  .catalog-search{
+    width:100%;max-width:520px;margin:0 0 14px;padding:11px 14px;
+    border-bottom:1px solid var(--gray-line);border-radius:var(--radius);
+  }
+  .catalog-search input{min-width:0}
   .search-inline + .tbl-wrap{border-top-left-radius:0;border-top-right-radius:0;border-top:0}
 
   /* linha de cliente clicavel */
@@ -1943,7 +1948,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R134</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R135</p>
   </div>
 </div>
 
@@ -1977,7 +1982,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R134</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R135</p>
   </div>
 </div>
 
@@ -2003,7 +2008,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R134</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R135</p>
   </div>
 </div>
 
@@ -2037,7 +2042,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R134';
+window.__VERSAO_APP = 'R135';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2260,7 +2265,12 @@ setTimeout(function(){
           <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
         </button>
       </div>
-
+      <div class="search-inline catalog-search" role="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="buscaModelo" placeholder="Pesquisar marca, modelo ou ano..."
+               aria-label="Pesquisar marca, modelo ou ano" autocomplete="off">
+      </div>
       <div class="cars" id="grid"></div>
     </section>
 
@@ -2291,6 +2301,11 @@ setTimeout(function(){
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
               <path d="M12 5v14M5 12h14"/></svg>
             Criar Or&#231;amento
+          </button>
+          <button class="btn ghost big" id="btnEditarModelo" type="button" style="margin-top:10px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            <span id="txtEditarModelo">Editar Modelo</span>
           </button>
         </div>
       </div>
@@ -2618,7 +2633,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R134</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R135</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -2710,7 +2725,7 @@ setTimeout(function(){
           <circle cx="17" cy="16" r="1.4" fill="#4caf50" stroke="none"/>
         </svg>
       </div>
-      <div><h3 id="ttNovo">Novo Modelo de Carro</h3><div class="sub">Registe o ve&#237;culo no estoque da loja</div></div>
+      <div><h3 id="ttNovo">Novo Modelo de Carro</h3><div class="sub" id="ttNovoSub">Registe o ve&#237;culo no estoque da loja</div></div>
       <button class="x" data-close="mNovoModelo" aria-label="Fechar">&#215;</button>
     </div>
     <div class="body">
@@ -2797,7 +2812,7 @@ setTimeout(function(){
       <div class="aviso" id="avisoModelo">Preencha marca, modelo, ano, tipo e um pre&#231;o maior que 0.</div>
       <button class="btn" id="btnGuardarModelo">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
-        Guardar Modelo
+        <span id="txtGuardarModelo">Guardar Modelo</span>
       </button>
     </div>
   </div>
@@ -3158,6 +3173,11 @@ function SEED_ORCAMENTOS(){
 }
 let atual = null;
 let filtro = 'Todos';
+let modeloEmEdicaoId = null;
+let mediaOriginaisModelo = null;
+let sessaoModalModelo = 0;
+let uploadsMediaPendentes = 0;
+const buscaModeloEl = document.getElementById('buscaModelo');
 let enviarPendente = null;   // id do or\u00E7amento em reenvio
 let AVISO_OFFLINE = false;   // R97: aviso de falta de rede mostrado uma vez
 let fotos = [];
@@ -4394,13 +4414,12 @@ document.addEventListener('click', e => {
   if (g) { ir(g.dataset.go); return; }
   const c = e.target.closest('[data-close]');
   if (c){
+    if (c.dataset.close === 'mNovoModelo'){
+      cancelarModalModelo();
+      return;
+    }
     const ov = document.getElementById(c.dataset.close);
     if (ov) ov.classList.remove('open');
-    /* R94: fotos ja escritas no IndexedDB de um modelo que nao chegou a ser criado */
-    if (c.dataset.close === 'mNovoModelo'){
-      fotos = []; renderFotos();
-      setTimeout(() => { limparFotosOrfas(); }, 400);
-    }
   }
   const criar = e.target.closest('[data-criar]');
   if (criar) abrirNovoModelo();
@@ -4448,8 +4467,16 @@ document.getElementById('btnBack').addEventListener('click', () => {
 });
 
 /* ==========================================================
-   GRELHA + FILTROS + BUSCA
+   GRELHA + FILTROS + PESQUISA DO CATÁLOGO
    ========================================================== */
+function textoUI(original){
+  try{ return (T[IDIOMA] && T[IDIOMA][original]) || original; }
+  catch(e){ return original; }
+}
+function normalizarPesquisaCatalogo(valor){
+  return String(valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
 function renderFiltros(){
   const tipos = ['Todos','Novo','Usado','Semi-usado'];
   document.getElementById('filtros').innerHTML = tipos.map(t =>
@@ -4457,7 +4484,14 @@ function renderFiltros(){
 }
 
 function renderGrid(){
-  const lista = CARROS.filter(c => filtro === 'Todos' || c.cat === filtro);
+  const consulta = normalizarPesquisaCatalogo(buscaModeloEl ? buscaModeloEl.value : '');
+  const termos = consulta ? consulta.split(/\s+/).filter(Boolean) : [];
+  const lista = CARROS.filter(c => {
+    if (filtro !== 'Todos' && c.cat !== filtro) return false;
+    if (!termos.length) return true;
+    const texto = normalizarPesquisaCatalogo([c.nome, c.marca, c.modelo, c.ano].filter(Boolean).join(' '));
+    return termos.every(t => texto.includes(t));
+  });
 
   document.querySelectorAll('[data-cnt="carros"]').forEach(el => el.textContent = CARROS.length);
   document.getElementById('stCarros').textContent = CARROS.length;
@@ -4465,15 +4499,22 @@ function renderGrid(){
   document.getElementById('subModelos').textContent =
     CARROS.length + (CARROS.length === 1 ? ' ve\u00EDculo no estoque' : ' ve\u00EDculos no estoque');
   const sec = document.getElementById('secContagem');
-  if (sec) sec.textContent = filtro === 'Todos'
-    ? (lista.length + (lista.length === 1 ? ' ve\u00EDculo' : ' ve\u00EDculos'))
-    : (lista.length + ' de ' + CARROS.length);
+  if (sec) sec.textContent = consulta
+    ? lista.length + ' ' + textoUI(lista.length === 1 ? 'resultado' : 'resultados')
+    : filtro === 'Todos'
+      ? (lista.length + (lista.length === 1 ? ' ve\u00EDculo' : ' ve\u00EDculos'))
+      : (lista.length + ' de ' + CARROS.length);
   sincronizarSub();
 
   const grid = document.getElementById('grid');
 
   if (!lista.length){
-    grid.innerHTML = `<div class="empty">Nenhum modelo encontrado.<br>Use o bot\u00E3o <b>Criar</b> para adicionar.</div>`;
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = consulta
+      ? textoUI('Nenhum veículo corresponde à pesquisa.')
+      : textoUI('Nenhum modelo encontrado.');
+    grid.replaceChildren(empty);
     return;
   }
 
@@ -4528,6 +4569,11 @@ document.getElementById('filtros').addEventListener('click', e => {
   filtro = b.dataset.filtro;
   renderFiltros(); renderGrid();
 });
+
+if (buscaModeloEl){
+  buscaModeloEl.addEventListener('input', renderGrid);
+  buscaModeloEl.addEventListener('search', renderGrid);
+}
 
 document.getElementById('filtrosOrc').addEventListener('click', e => {
   const b = e.target.closest('[data-forc]');
@@ -4628,6 +4674,10 @@ document.getElementById('pg-detalhe').addEventListener('click', e => {
   mostrarMidia(Number(t.dataset.foto));
 });
 
+document.getElementById('btnEditarModelo').addEventListener('click', () => {
+  if (atual) abrirEdicaoModelo(atual.id);
+});
+
 /* ==========================================================
    MODAL: NOVO MODELO
    ========================================================== */
@@ -4658,34 +4708,58 @@ function renderFotos(){
     ? fotos.length + ' de ' + MAX_FOTOS + ' imagens \u00B7 a primeira \u00E9 a capa' : '';
 }
 
-/* R94: cada foto e reduzida e guardada no IndexedDB --- nunca mais "memoria cheia"
-   por causa de uma foto de telemovel. Se o IndexedDB nao existir, aceita-se
-   a foto comprimida em base64 desde que caiba no localStorage. */
+/* R94: cada foto e reduzida e guardada no IndexedDB; se este nao existir,
+   aceita-se a foto comprimida em base64 desde que caiba no localStorage. */
+function modalModeloAtivo(sessao){
+  return sessao === sessaoModalModelo && mNovoModelo.classList.contains('open');
+}
+function blobComoDataURL(blob){
+  return new Promise((ok, falha) => {
+    const fr = new FileReader();
+    fr.onload = ev => ok(ev.target.result);
+    fr.onerror = () => falha(fr.error || new Error('leitura da foto falhou'));
+    fr.readAsDataURL(blob);
+  });
+}
 function addFotos(lista){
   const vagas = MAX_FOTOS - fotos.length;
   const aceites = Array.from(lista)
     .filter(f => f && f.type && f.type.indexOf('image/') === 0)
     .slice(0, Math.max(0, vagas));
   aceites.forEach(f => {
-    comprimirFoto(f).then(blob =>
-      fotoGuardar('f' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), blob)
-        .then(chave => ({ idb: true, chave, blob }))
-        .catch(() => ({ idb: false, blob }))
-    ).then(r => {
-      if (r.idb){
-        FOTO_CACHE.set(r.chave, URL.createObjectURL(r.blob));
-        fotos.push('foto:' + r.chave);
+    const sessao = sessaoModalModelo;
+    const chave = 'f' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+    if (modalModeloAtivo(sessao)) uploadsMediaPendentes++;
+    (async () => {
+      let chaveIDB = '';
+      try{
+        const blob = await comprimirFoto(f);
+        try{ await fotoGuardar(chave, blob); chaveIDB = chave; }catch(e){}
+        if (!modalModeloAtivo(sessao)){
+          if (chaveIDB) fotoApagar(chaveIDB);
+          return;
+        }
+        let valor;
+        if (chaveIDB){
+          FOTO_CACHE.set(chaveIDB, URL.createObjectURL(blob));
+          valor = 'foto:' + chaveIDB;
+        } else {
+          if (blob.size > FOTO_FALLBACK_MAX){
+            toast('Esta foto ficou grande demais para este dispositivo');
+            return;
+          }
+          valor = await blobComoDataURL(blob);
+          if (!modalModeloAtivo(sessao)) return;
+        }
+        fotos.push(valor);
         renderFotos();
-        return;
+      }catch(e){
+        if (modalModeloAtivo(sessao)) toast('N\u00E3o foi poss\u00EDvel preparar esta foto');
+      }finally{
+        if (sessao === sessaoModalModelo)
+          uploadsMediaPendentes = Math.max(0, uploadsMediaPendentes - 1);
       }
-      if (r.blob.size > FOTO_FALLBACK_MAX){
-        toast('Esta foto ficou grande demais para este dispositivo');
-        return;
-      }
-      const fr = new FileReader();
-      fr.onload = ev => { fotos.push(ev.target.result); renderFotos(); };
-      fr.readAsDataURL(r.blob);
-    }).catch(() => { toast('N\u00E3o foi poss\u00EDvel preparar esta foto'); });
+    })();
   });
 }
 
@@ -4703,11 +4777,15 @@ function renderVideos(){
   previewVid.className = 'ups videos';
   previewVid.innerHTML = videos.map((v, i) => `
     <div class="up video">
-      <video src="${v.mostra || ''}" muted preload="metadata" playsinline></video>
+      <video data-video-preview="${i}" muted preload="metadata" playsinline></video>
       <div class="play">${ICONE_PLAY}</div>
       <span class="nm">${esc(v.nome || 'v\u00EDdeo')}</span>
       <button type="button" class="del" data-delvid="${i}" aria-label="Remover v\u00EDdeo">\u00D7</button>
     </div>`).join('');
+  videos.forEach((v, i) => {
+    const el = previewVid.querySelector(`[data-video-preview="${i}"]`);
+    if (el && v.mostra) el.src = v.mostra;
+  });
   contadorVid.textContent = videos.length
     ? videos.length + ' de ' + MAX_VIDEOS + ' v\u00EDdeos' : '';
 }
@@ -4727,16 +4805,32 @@ function addVideos(lista){
       toast('V\u00EDdeo demasiado grande \u2014 m\u00E1ximo ' + (VIDEO_MAX_BYTES / 1024 / 1024) + ' MB');
       return;
     }
+    const sessao = sessaoModalModelo;
     const chave = 'v' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
     const blob  = f.slice(0, f.size, VIDEO_FORMATO);   /* MP4 garantido no tipo */
-    videoGuardar(chave, blob).then(() => {
-      videos.push({ nome: f.name, src: 'idb:' + chave, bytes: f.size, mostra: URL.createObjectURL(blob) });
-      VIDEO_CACHE.set(chave, videos[videos.length - 1].mostra);
-      renderVideos();
-      toast('V\u00EDdeo guardado \u2014 MP4 \u00B7 ' + (f.size / 1024 / 1024).toFixed(1) + ' MB');
-    }).catch(e => {
-      toast('N\u00E3o foi poss\u00EDvel guardar o v\u00EDdeo neste dispositivo');
-    });
+    if (modalModeloAtivo(sessao)) uploadsMediaPendentes++;
+    (async () => {
+      let mostra = '';
+      try{
+        await videoGuardar(chave, blob);
+        mostra = URL.createObjectURL(blob);
+        if (!modalModeloAtivo(sessao)){
+          URL.revokeObjectURL(mostra);
+          videoApagar(chave);
+          return;
+        }
+        VIDEO_CACHE.set(chave, mostra);
+        videos.push({ nome: f.name, src: 'idb:' + chave, bytes: f.size, mostra });
+        renderVideos();
+        toast('V\u00EDdeo guardado \u2014 MP4 \u00B7 ' + (f.size / 1024 / 1024).toFixed(1) + ' MB');
+      }catch(e){
+        if (mostra) URL.revokeObjectURL(mostra);
+        if (modalModeloAtivo(sessao)) toast('N\u00E3o foi poss\u00EDvel guardar o v\u00EDdeo neste dispositivo');
+      }finally{
+        if (sessao === sessaoModalModelo)
+          uploadsMediaPendentes = Math.max(0, uploadsMediaPendentes - 1);
+      }
+    })();
   });
 }
 
@@ -4756,7 +4850,9 @@ previewVid.addEventListener('click', e => {
   if (!b) return;
   e.preventDefault();
   const fora = videos.splice(Number(b.dataset.delvid), 1)[0];
-  if (fora && fora.src && fora.src.startsWith('idb:')) videoApagar(fora.src.replace(/^idb:/, ''));
+  const originais = mediaOriginaisModelo ? mediaOriginaisModelo.videos : [];
+  if (fora && fora.src && fora.src.startsWith('idb:') && !originais.includes(fora.src))
+    videoApagar(fora.src.replace(/^idb:/, ''));
   renderVideos();
 });
 
@@ -4773,24 +4869,146 @@ preview.addEventListener('click', e => {
   const b = e.target.closest('[data-del]');
   if (!b) return;
   e.preventDefault();
-  fotos.splice(Number(b.dataset.del), 1);
+  const removida = fotos.splice(Number(b.dataset.del), 1)[0];
+  const originais = mediaOriginaisModelo ? mediaOriginaisModelo.fotos : [];
+  if (typeof removida === 'string' && removida.indexOf('foto:') === 0 && !originais.includes(removida))
+    fotoApagar(removida.slice(5));
   renderFotos();
 });
 
+function atualizarTextosModalModelo(){
+  const editar = modeloEmEdicaoId !== null;
+  const titulo = document.getElementById('ttNovo');
+  const subtitulo = document.getElementById('ttNovoSub');
+  const guardar = document.getElementById('txtGuardarModelo');
+  if (titulo) titulo.textContent = textoUI(editar ? 'Editar Modelo de Carro' : 'Novo Modelo de Carro');
+  if (subtitulo) subtitulo.textContent = textoUI(editar
+    ? 'Atualize os dados do veículo; as fotos e os vídeos serão mantidos.'
+    : 'Registe o veículo no estoque da loja');
+  if (guardar) guardar.textContent = textoUI(editar ? 'Guardar Alterações' : 'Guardar Modelo');
+}
+
+function referenciasFotosModelo(c){
+  const lista = Array.isArray(c && c.fotos) ? c.fotos.filter(x => typeof x === 'string' && x) : [];
+  if (c && c.img && c.img !== FOTO_VAZIA && !lista.includes(c.img)) lista.unshift(c.img);
+  return lista;
+}
+function referenciasVideosModelo(c){
+  const lista = Array.isArray(c && c.videos) ? c.videos : [];
+  return lista.map(v => typeof v === 'string' ? v : (v && typeof v.src === 'string' ? v.src : ''))
+    .filter(Boolean);
+}
+function recursoFotoEmUso(valor){
+  return CARROS.some(c => c && (c.img === valor || (Array.isArray(c.fotos) && c.fotos.includes(valor))));
+}
+function recursoVideoEmUso(valor){
+  return CARROS.some(c => c && referenciasVideosModelo(c).includes(valor));
+}
+function apagarMediaSemUso(fotosLista, videosLista){
+  (fotosLista || []).forEach(valor => {
+    if (typeof valor === 'string' && valor.indexOf('foto:') === 0 && !recursoFotoEmUso(valor))
+      fotoApagar(valor.slice(5));
+  });
+  (videosLista || []).forEach(valor => {
+    if (typeof valor === 'string' && valor.indexOf('idb:') === 0 && !recursoVideoEmUso(valor))
+      videoApagar(valor.replace(/^idb:/, ''));
+  });
+}
+function parseDadosModelo(c){
+  const nome = String(c && c.nome || '').trim();
+  const tipoParts = String(c && c.tipo || '').split(/\s*\u00B7\s*/);
+  const matchAno = nome.match(/\b((?:19|20)\d{2})\s*$/);
+  const ano = String(c && c.ano || (matchAno && matchAno[1]) || tipoParts[1] || '');
+  const nomeSemAno = nome.replace(/\s+(?:19|20)\d{2}\s*$/, '').trim();
+  let marca = String(c && c.marca || '').trim();
+  let modelo = String(c && c.modelo || '').trim();
+  if (!marca){
+    const marcas = Array.from(document.querySelectorAll('#marcasSugestoes option'))
+      .map(o => String(o.value || o.textContent).trim()).filter(Boolean)
+      .sort((a,b) => b.length - a.length);
+    marca = marcas.find(m => nomeSemAno.toLocaleLowerCase().startsWith(m.toLocaleLowerCase() + ' ')) ||
+      nomeSemAno.split(/\s+/)[0] || '';
+  }
+  if (!modelo) modelo = nomeSemAno.slice(marca.length).trim();
+  let cor = String(c && c.cor || tipoParts[2] || '').trim();
+  if (cor === '\u2014') cor = '';
+  const tipo = String(c && c.cat || tipoParts[0] || '');
+  return { marca, modelo, ano, tipo, cor };
+}
+function preencherVideosModelo(registos, sessao){
+  videos = registos.map((src, i) => ({ nome:'V\u00EDdeo ' + (i + 1), src, mostra:'' }));
+  renderVideos();
+  const alvos = videos.slice();
+  Promise.all(alvos.map(v => videoURL(v.src).then(url => {
+    if (modalModeloAtivo(sessao) && videos.includes(v)) v.mostra = url;
+  }).catch(() => {}))).then(() => {
+    if (modalModeloAtivo(sessao)) renderVideos();
+  });
+}
+function iniciarSessaoModelo(id, media){
+  sessaoModalModelo++;
+  uploadsMediaPendentes = 0;
+  modeloEmEdicaoId = id;
+  mediaOriginaisModelo = { fotos: media.fotos.slice(), videos: media.videos.slice() };
+  return sessaoModalModelo;
+}
+function cancelarModalModelo(){
+  const orig = mediaOriginaisModelo || { fotos:[], videos:[] };
+  const novasFotos = fotos.filter(x => !orig.fotos.includes(x));
+  const novosVideos = videos.map(v => v && v.src).filter(x => x && !orig.videos.includes(x));
+  apagarMediaSemUso(novasFotos, novosVideos);
+  sessaoModalModelo++;
+  uploadsMediaPendentes = 0;
+  modeloEmEdicaoId = null;
+  mediaOriginaisModelo = null;
+  fotos = []; videos = [];
+  renderFotos(); renderVideos();
+  mNovoModelo.classList.remove('open');
+  setTimeout(() => { limparFotosOrfas(); }, 400);
+}
+
 function abrirNovoModelo(){
   if (!exigeRede()) return;   /* R97: criar registos exige internet */
+  iniciarSessaoModelo(null, { fotos:[], videos:[] });
   document.getElementById('fMarca').value = '';
   document.getElementById('fModelo').value = '';
   document.getElementById('fAno').value = '';
   document.getElementById('fTipo').value = filtro === 'Todos' ? '' : filtro;
   document.getElementById('fCor').value = '';
   document.getElementById('fPreco').value = '';
-  /* dados da loja: refletem o Perfil (vazio se o Perfil estiver vazio) */
   carregarLoja();
   document.getElementById('fLojaDados').value = LOJA.dados;
   document.getElementById('fLojaZap').value   = mascaraZap(LOJA.zap);
-  fotos = []; renderFotos();
-  videos = []; renderVideos();
+  fotos = []; videos = [];
+  renderFotos(); renderVideos(); atualizarTextosModalModelo();
+  const av = document.getElementById('avisoModelo');
+  if (av) av.classList.remove('on');
+  mNovoModelo.classList.add('open'); reiniciarScroll(mNovoModelo);
+  setTimeout(() => document.getElementById('fMarca').focus(), 120);
+}
+
+function abrirEdicaoModelo(id){
+  if (!exigeRede()) return;
+  const c = CARROS.find(x => x && String(x.id) === String(id));
+  if (!c){ toast('Este modelo j\u00E1 n\u00E3o existe no cat\u00E1logo.'); return; }
+  const dados = parseDadosModelo(c);
+  const origFotos = referenciasFotosModelo(c);
+  const origVideos = referenciasVideosModelo(c);
+  const sessao = iniciarSessaoModelo(c.id, { fotos:origFotos, videos:origVideos });
+  document.getElementById('fMarca').value = dados.marca;
+  document.getElementById('fModelo').value = dados.modelo;
+  if (dados.ano && !Array.from(document.getElementById('fAno').options).some(o => o.value === dados.ano))
+    document.getElementById('fAno').add(new Option(dados.ano, dados.ano));
+  document.getElementById('fAno').value = dados.ano;
+  document.getElementById('fTipo').value = ['Novo','Usado','Semi-usado'].includes(dados.tipo) ? dados.tipo : '';
+  document.getElementById('fCor').value = dados.cor;
+  document.getElementById('fPreco').value = fmt(c.preco);
+  carregarLoja();
+  document.getElementById('fLojaDados').value = LOJA.dados;
+  document.getElementById('fLojaZap').value = mascaraZap(LOJA.zap);
+  fotos = origFotos.slice();
+  preencherVideosModelo(origVideos, sessao);
+  renderFotos(); atualizarTextosModalModelo();
   const av = document.getElementById('avisoModelo');
   if (av) av.classList.remove('on');
   mNovoModelo.classList.add('open'); reiniciarScroll(mNovoModelo);
@@ -4821,17 +5039,17 @@ function mascaraZap(valor){
 
 document.getElementById('btnGuardarModelo').addEventListener('click', () => {
   if (!exigeRede()) return;   /* R97: sem internet nao se guarda nada */
-  // marca agora \u00E9 texto livre; normaliza espa\u00E7os e aplica capitaliza\u00E7\u00E3o
+  if (uploadsMediaPendentes){ toast('Aguarde que as fotos e os v\u00EDdeos terminem de carregar.'); return; }
+  const idEdicao = modeloEmEdicaoId;
+  const originais = mediaOriginaisModelo || { fotos:[], videos:[] };
   const marcaEl = document.getElementById('fMarca');
   const marcaRaw = marcaEl.value.trim().replace(/\s+/g, ' ');
-  if (marcaRaw) {
-    marcaEl.value = marcaRaw.replace(/\S+/g, w => w[0].toUpperCase() + w.slice(1));
-  }
+  if (marcaRaw) marcaEl.value = marcaRaw.replace(/\S+/g, w => w[0].toUpperCase() + w.slice(1));
   const marca  = marcaEl.value.trim();
-  const modelo = document.getElementById('fModelo').value.trim();
+  const modelo = document.getElementById('fModelo').value.trim().replace(/\s+/g, ' ');
   const ano    = document.getElementById('fAno').value;
   const tipo   = document.getElementById('fTipo').value;
-  const cor    = document.getElementById('fCor').value.trim() || '\u2014';
+  const cor    = document.getElementById('fCor').value.trim().replace(/\s+/g, ' ') || '\u2014';
   const preco  = num(document.getElementById('fPreco').value);
   const desc   = 0;   /* R64: o desconto a vista vive no orcamento, nunca no catalogo */
 
@@ -4842,36 +5060,75 @@ document.getElementById('btnGuardarModelo').addEventListener('click', () => {
   if (preco < 3000000)
     return mostrarAviso('avisoModelo', 'O pre\u00E7o tem de ser pelo menos 3,000,000 Kz (m\u00EDnimo da app).',
                         document.getElementById('fPreco'));
-  const carro = {
-    id: 'c' + Date.now(),
+
+  const carroExistente = idEdicao !== null ? CARROS.find(c => c && c.id === idEdicao) : null;
+  if (idEdicao !== null && !carroExistente){
+    toast('Este modelo j\u00E1 n\u00E3o existe no cat\u00E1logo.');
+    return;
+  }
+  const referenciasVideoNovas = videos.map(v => v && v.src).filter(Boolean);
+  const fotosSemAlteracao = !!carroExistente && originais.fotos.length === fotos.length &&
+    originais.fotos.every((f, i) => f === fotos[i]);
+  const videosSemAlteracao = !!carroExistente && originais.videos.length === referenciasVideoNovas.length &&
+    originais.videos.every((v, i) => v === referenciasVideoNovas[i]);
+  const dadosCarro = {
+    marca, modelo, ano, cor,
     nome: marca + ' ' + modelo + ' ' + ano,
     tipo: tipo + ' \u00B7 ' + ano + ' \u00B7 ' + cor,
-    cat: tipo,
-    preco, desc,
-    img: fotos[0] || CARROS[0].img,
-    fotos: fotos.slice(),
-    videos: videos.map(v => v.src)
+    cat: tipo, preco, desc
   };
+  if (fotosSemAlteracao){
+    dadosCarro.img = carroExistente.img;
+  } else {
+    dadosCarro.img = fotos[0] || (carroExistente ? FOTO_VAZIA : (CARROS[0] && CARROS[0].img) || FOTO_VAZIA);
+    dadosCarro.fotos = fotos.slice();
+  }
+  if (!videosSemAlteracao) dadosCarro.videos = referenciasVideoNovas;
+  let carro;
+  if (carroExistente){
+    Object.assign(carroExistente, dadosCarro);
+    carro = carroExistente;
+  } else {
+    let id = 'c' + Date.now();
+    while (CARROS.some(c => c && c.id === id)) id += 'x';
+    carro = Object.assign({ id }, dadosCarro);
+    CARROS.push(carro);
+  }
 
   /* dados da loja escritos no popup passam a ser os do Perfil */
   const lojaDados = document.getElementById('fLojaDados').value.trim().replace(/\s+/g,' ');
   const lojaZap   = document.getElementById('fLojaZap').value.replace(/\D/g,'').slice(0,9);
-  LOJA = { dados: lojaDados, zap: lojaZap };
+  LOJA = Object.assign({}, LOJA || {}, { dados: lojaDados, zap: lojaZap });
   guardarLoja();
   renderPerfilLoja();
 
-  CARROS.push(carro);
-  /* R94: o registo novo fica sempre guardado --- se o localStorage encher,
-     o catalogo vai para o IndexedDB e volta a ser lido ao abrir a app */
+  /* atualiza o registo existente ou grava o novo sem criar duplicados */
   guardar();
+  if (carroExistente){
+    const fotosGuardadas = referenciasFotosModelo(carroExistente);
+    const videosGuardados = referenciasVideosModelo(carroExistente);
+    const fotosRemovidas = originais.fotos.filter(f => !fotosGuardadas.includes(f));
+    const videosRemovidos = originais.videos.filter(v => !videosGuardados.includes(v));
+    apagarMediaSemUso(fotosRemovidas, videosRemovidos);
+  }
 
   document.getElementById('avisoModelo').classList.remove('on');
+  sessaoModalModelo++;
+  uploadsMediaPendentes = 0;
+  modeloEmEdicaoId = null;
+  mediaOriginaisModelo = null;
+  fotos = []; videos = [];
+  renderFotos(); renderVideos();
   mNovoModelo.classList.remove('open');
-  filtro = 'Todos';
-  renderFiltros(); renderGrid();
 
+  if (!carroExistente){
+    filtro = 'Todos';
+    if (buscaModeloEl) buscaModeloEl.value = '';
+  }
+  renderFiltros(); renderGrid();
   atual = carro;
   abrirDetalhe();
+  if (carroExistente) toast('Modelo atualizado sem criar um duplicado.');
 });
 
 /* ==========================================================
@@ -7067,6 +7324,14 @@ const T = {
     'Total c/ IVA':'Total incl. VAT','IVA 14%':'VAT 14%','Modelo':'Model','Carro':'Vehicle','Or\u00E7.':'Quotes',
     '\u00DAltimo contacto':'Last contact','Or\u00E7amentos':'Quotes',
     'Pesquisar cliente ou telefone...':'Search customer or phone...',
+    'Pesquisar marca, modelo ou ano...':'Search make, model or year...',
+    'Pesquisar marca, modelo ou ano':'Search by make, model or year',
+    'Editar Modelo':'Edit Vehicle','Editar Modelo de Carro':'Edit Vehicle Details','Novo Modelo de Carro':'New Vehicle',
+    'Registe o ve\u00EDculo no estoque da loja':'Add a vehicle to the store inventory.',
+    'Atualize os dados do ve\u00EDculo; as fotos e os v\u00EDdeos ser\u00E3o mantidos.':'Update vehicle details; photos and videos will be kept.',
+    'resultado':'result','resultados':'results','Nenhum ve\u00EDculo corresponde \u00E0 pesquisa.':'No vehicle matches this search.',
+    'Nenhum modelo encontrado.':'No vehicles found.','Modelo atualizado sem criar um duplicado.':'Vehicle updated without creating a duplicate.',
+    'Aguarde que as fotos e os v\u00EDdeos terminem de carregar.':'Wait for photos and videos to finish uploading.',
     'Apagar cliente':'Delete customer','Apagar or\u00E7amento':'Delete quote',
     'Detalhe do Carro':'Vehicle details','Escolher foto':'Choose photo','Imagens do Carro':'Vehicle photos',
     'V\u00EDdeos do Carro':'Vehicle videos','Adicionar Carro':'Add Vehicle','Dados da Loja':'Store data',
@@ -7104,6 +7369,14 @@ const T = {
     'Total c/ IVA':'Total TVA incl.','IVA 14%':'TVA 14 %','Modelo':'Mod\u00E8le','Carro':'V\u00E9hicule','Or\u00E7.':'Devis',
     '\u00DAltimo contacto':'Dernier contact',
     'Pesquisar cliente ou telefone...':'Rechercher un client ou t\u00E9l\u00E9phone...',
+    'Pesquisar marca, modelo ou ano...':'Rechercher par marque, mod\u00E8le ou ann\u00E9e...',
+    'Pesquisar marca, modelo ou ano':'Rechercher par marque, mod\u00E8le ou ann\u00E9e',
+    'Editar Modelo':'Modifier le v\u00E9hicule','Editar Modelo de Carro':'Modifier le v\u00E9hicule',
+    'Novo Modelo de Carro':'Nouveau v\u00E9hicule','Registe o ve\u00EDculo no estoque da loja':'Ajouter un v\u00E9hicule au stock du magasin.',
+    'Atualize os dados do ve\u00EDculo; as fotos e os v\u00EDdeos ser\u00E3o mantidos.':'Modifiez les donn\u00E9es ; les photos et vid\u00E9os seront conserv\u00E9s.',
+    'resultado':'r\u00E9sultat','resultados':'r\u00E9sultats','Nenhum ve\u00EDculo corresponde \u00E0 pesquisa.':'Aucun v\u00E9hicule ne correspond \u00E0 cette recherche.',
+    'Nenhum modelo encontrado.':'Aucun v\u00E9hicule trouv\u00E9.','Modelo atualizado sem criar um duplicado.':'V\u00E9hicule modifi\u00E9 sans cr\u00E9er de doublon.',
+    'Aguarde que as fotos e os v\u00EDdeos terminem de carregar.':'Attendez la fin du chargement des photos et des vid\u00E9os.',
     'Apagar cliente':'Supprimer le client','Apagar or\u00E7amento':'Supprimer le devis',
     'Escolher foto':'Choisir une photo','Imagens do Carro':'Photos du v\u00E9hicule',
     'V\u00EDdeos do Carro':'Vid\u00E9os du v\u00E9hicule','Adicionar Carro':'Ajouter un v\u00E9hicule','Dados da Loja':'Donn\u00E9es du magasin',
@@ -7140,6 +7413,14 @@ const T = {
     'Total c/ IVA':'Gesamt inkl. MwSt.','IVA 14%':'MwSt. 14 %','Modelo':'Modell','Carro':'Fahrzeug','Or\u00E7.':'Angebote',
     '\u00DAltimo contacto':'Letzter Kontakt',
     'Pesquisar cliente ou telefone...':'Kunde oder Telefon suchen...',
+    'Pesquisar marca, modelo ou ano...':'Marke, Modell oder Jahr suchen...',
+    'Pesquisar marca, modelo ou ano':'Suche nach Marke, Modell oder Jahr',
+    'Editar Modelo':'Fahrzeug bearbeiten','Editar Modelo de Carro':'Fahrzeug bearbeiten',
+    'Novo Modelo de Carro':'Neues Fahrzeug','Registe o ve\u00EDculo no estoque da loja':'Fahrzeug zum Bestand hinzuf\u00FCgen.',
+    'Atualize os dados do ve\u00EDculo; as fotos e os v\u00EDdeos ser\u00E3o mantidos.':'Fahrzeugdaten bearbeiten; Fotos und Videos bleiben erhalten.',
+    'resultado':'Ergebnis','resultados':'Ergebnisse','Nenhum ve\u00EDculo corresponde \u00E0 pesquisa.':'Kein Fahrzeug entspricht dieser Suche.',
+    'Nenhum modelo encontrado.':'Keine Fahrzeuge gefunden.','Modelo atualizado sem criar um duplicado.':'Fahrzeug aktualisiert, ohne ein Duplikat zu erstellen.',
+    'Aguarde que as fotos e os v\u00EDdeos terminem de carregar.':'Warten Sie, bis Fotos und Videos hochgeladen sind.',
     'Apagar cliente':'Kunde l\u00F6schen','Apagar or\u00E7amento':'Angebot l\u00F6schen',
     'Escolher foto':'Foto ausw\u00E4hlen','Imagens do Carro':'Fahrzeugfotos',
     'V\u00EDdeos do Carro':'Fahrzeugvideos','Adicionar Carro':'Fahrzeug hinzuf\u00FCgen','Dados da Loja':'H\u00E4ndlerdaten',
@@ -7176,6 +7457,14 @@ const T = {
     'Total c/ IVA':'\u542B\u7A0E\u603B\u989D','IVA 14%':'\u589E\u503C\u7A0E 14%','Modelo':'\u578B\u53F7','Carro':'\u8F66\u8F86','Or\u00E7.':'\u62A5\u4EF7',
     '\u00DAltimo contacto':'\u6700\u540E\u8054\u7CFB',
     'Pesquisar cliente ou telefone...':'\u641C\u7D22\u5BA2\u6237\u6216\u7535\u8BDD...',
+    'Pesquisar marca, modelo ou ano...':'\u641C\u7D22\u54C1\u724C\u3001\u578B\u53F7\u6216\u5E74\u4EFD...',
+    'Pesquisar marca, modelo ou ano':'\u6309\u54C1\u724C\u3001\u578B\u53F7\u6216\u5E74\u4EFD\u641C\u7D22',
+    'Editar Modelo':'\u7F16\u8F91\u8F66\u8F86','Editar Modelo de Carro':'\u7F16\u8F91\u8F66\u8F86',
+    'Novo Modelo de Carro':'\u65B0\u8F66\u8F86','Registe o ve\u00EDculo no estoque da loja':'\u5C06\u8F66\u8F86\u6DFB\u52A0\u5230\u5E93\u5B58\u4E2D\u3002',
+    'Atualize os dados do ve\u00EDculo; as fotos e os v\u00EDdeos ser\u00E3o mantidos.':'\u66F4\u65B0\u8F66\u8F86\u4FE1\u606F\uFF1B\u7167\u7247\u548C\u89C6\u9891\u5C06\u4FDD\u7559\u3002',
+    'resultado':'\u4E2A\u7ED3\u679C','resultados':'\u4E2A\u7ED3\u679C','Nenhum ve\u00EDculo corresponde \u00E0 pesquisa.':'\u6CA1\u6709\u627E\u5230\u5339\u914D\u7684\u8F66\u8F86\u3002',
+    'Nenhum modelo encontrado.':'\u6CA1\u6709\u627E\u5230\u8F66\u8F86\u3002','Modelo atualizado sem criar um duplicado.':'\u8F66\u8F86\u5DF2\u66F4\u65B0\uFF0C\u672A\u521B\u5EFA\u91CD\u590D\u9879\u3002',
+    'Aguarde que as fotos e os v\u00EDdeos terminem de carregar.':'\u8BF7\u7B49\u5F85\u7167\u7247\u548C\u89C6\u9891\u4E0A\u4F20\u5B8C\u6210\u3002',
     'Apagar cliente':'\u5220\u9664\u5BA2\u6237','Apagar or\u00E7amento':'\u5220\u9664\u62A5\u4EF7\u5355',
     'Escolher foto':'\u9009\u62E9\u7167\u7247','Imagens do Carro':'\u8F66\u8F86\u7167\u7247',
     'V\u00EDdeos do Carro':'\u8F66\u8F86\u89C6\u9891','Adicionar Carro':'\u6DFB\u52A0\u8F66\u8F86','Dados da Loja':'\u5E97\u94FA\u8D44\u6599',
@@ -7344,6 +7633,7 @@ function aplicarIdioma(lang){
   /* o que \u00E9 gerado depois desta passagem (titulos, listas) leva o idioma na mesma */
   try{ if (typeof ir === 'function') ir(paginaAtual()); }catch(e){}
   andar(document.body);
+  try{ atualizarTextosModalModelo(); }catch(e){}
   marcarIdioma();
 }
 
