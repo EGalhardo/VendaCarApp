@@ -918,7 +918,7 @@
     display:flex;align-items:center;justify-content:center;margin-bottom:10px;
   }
 
-  /* R140 · planos demonstrativos no Perfil */
+  /* R141 · opção Planos em página autónoma dentro do Perfil */
   .plano-board{margin:20px 0 0;padding:20px;background:#fff;border:1px solid var(--gray-line);border-radius:14px}
   .plano-head{display:flex;align-items:stretch;justify-content:space-between;gap:18px;margin:0 0 18px}
   .plano-heading{display:flex;align-items:flex-start;gap:12px;min-width:0;padding-top:3px}
@@ -965,6 +965,16 @@
   .plano-confirm-copy{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--ink-3)}
   .plano-confirm-demo{display:flex;align-items:center;gap:7px;margin-top:12px;padding:10px 11px;border:1px solid #d8ebda;border-radius:10px;background:#f4fbf5;color:var(--green-ink);font-size:11px;font-weight:750;line-height:1.4}
   .plano-confirm-demo svg{flex:0 0 auto}
+  .perfil-planos-link{width:100%;margin:0 0 18px;padding:13px 15px;display:grid;grid-template-columns:38px minmax(0,1fr) auto 16px;align-items:center;gap:12px;border:1px solid var(--gray-line);border-radius:13px;background:#fff;color:var(--ink-2);font-family:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .perfil-planos-link:hover{border-color:#b8d8bd;box-shadow:0 4px 14px rgba(38,72,48,.06);transform:translateY(-1px)}
+  .perfil-planos-link:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
+  .perfil-planos-ico{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--green-soft);color:var(--green-ink)}
+  .perfil-planos-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .perfil-planos-copy strong{font-size:14px;font-weight:800;color:var(--ink)}
+  .perfil-planos-copy span{font-size:11px;line-height:1.4;color:var(--muted)}
+  .perfil-planos-estado{max-width:220px;padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#f8faf9;color:var(--muted);font-size:10.5px;font-weight:750;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+  .perfil-planos-estado[data-ativo="true"]{border-color:#c8e3cb;background:#f4fbf5;color:var(--green-ink)}
+  .perfil-planos-seta{color:var(--muted-2)}
   html[data-tema="escuro"] .plano-board,html[data-tema="escuro"] .plano-card{background:#040d1f;border-color:#17375e}
   html[data-tema="escuro"] .plano-heading h3,html[data-tema="escuro"] .plano-status strong,html[data-tema="escuro"] .plano-card h4,html[data-tema="escuro"] .plano-preco,html[data-tema="escuro"] .plano-preco strong,html[data-tema="escuro"] .plano-confirm-nome strong,html[data-tema="escuro"] .plano-confirm-valor strong{color:#eaf1fb}
   html[data-tema="escuro"] .plano-heading p,html[data-tema="escuro"] .plano-status-meta,html[data-tema="escuro"] .plano-card-desc,html[data-tema="escuro"] .plano-periodo,html[data-tema="escuro"] .plano-note,html[data-tema="escuro"] .plano-confirm-copy,html[data-tema="escuro"] .plano-confirm-valor span{color:#93a7c4}
@@ -978,6 +988,14 @@
   html[data-tema="escuro"] .plano-card[data-plano-card="premium"] .plano-select:hover{background:#071528}
   html[data-tema="escuro"] .plano-select:disabled,html[data-tema="escuro"] .plano-card[data-plano-card="premium"] .plano-select:disabled{background:#042b25;border-color:#0a3b30;color:#63dc92}
   html[data-tema="escuro"] .plano-confirm-demo{background:#062a24;border-color:#0a3b30;color:#63dc92}
+  html[data-tema="escuro"] .perfil-planos-link{background:#040d1f;border-color:#17375e;color:#c6d6ec}
+  html[data-tema="escuro"] .perfil-planos-link:hover{background:#071528;border-color:#24507f;box-shadow:none}
+  html[data-tema="escuro"] .perfil-planos-copy strong{color:#eaf1fb}
+  html[data-tema="escuro"] .perfil-planos-copy span{color:#93a7c4}
+  html[data-tema="escuro"] .perfil-planos-ico{background:#071a2e;color:#63dc92}
+  html[data-tema="escuro"] .perfil-planos-estado{background:#071528;border-color:#17375e;color:#93a7c4}
+  html[data-tema="escuro"] .perfil-planos-estado[data-ativo="true"]{background:#062a24;border-color:#0a3b30;color:#63dc92}
+  html[data-tema="escuro"] .perfil-planos-seta{color:#93a7c4}
   @media (max-width:820px){
     .plano-board{padding:16px}
     .plano-head{flex-direction:column;gap:12px}
@@ -998,6 +1016,11 @@
     .plano-confirm-summary{align-items:flex-start;padding:12px}
     .plano-confirm-nome strong{font-size:15px}
     .plano-confirm-valor strong{font-size:15px}
+    .perfil-planos-link{grid-template-columns:38px minmax(0,1fr) 16px;gap:8px 11px;padding:12px}
+    .perfil-planos-ico{grid-column:1;grid-row:1 / span 2}
+    .perfil-planos-copy{grid-column:2;grid-row:1}
+    .perfil-planos-estado{grid-column:2;grid-row:2;justify-self:start;max-width:100%;text-align:left}
+    .perfil-planos-seta{grid-column:3;grid-row:1 / span 2;align-self:center}
   }
 
   /* ==========================================================
@@ -2092,7 +2115,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R140</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R141</p>
   </div>
 </div>
 
@@ -2126,7 +2149,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R140</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R141</p>
   </div>
 </div>
 
@@ -2152,7 +2175,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R140</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R141</p>
   </div>
 </div>
 
@@ -2186,7 +2209,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R140';
+window.__VERSAO_APP = 'R141';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2800,7 +2823,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R140</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R141</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -2818,6 +2841,30 @@ setTimeout(function(){
         </table>
       </div>
 
+      <button type="button" class="perfil-planos-link" data-go="planos" aria-controls="pg-planos">
+        <span class="perfil-planos-ico" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16v13H4zM8 7.5V5a4 4 0 0 1 8 0v2.5"/><path d="M9 13h6"/></svg>
+        </span>
+        <span class="perfil-planos-copy">
+          <strong>Planos</strong>
+          <span>Consulte os planos dispon&#237;veis e veja o plano activo da loja.</span>
+        </span>
+        <span class="perfil-planos-estado" id="perfilPlanoAtalho" data-ativo="false" aria-live="polite">Sem plano activo</span>
+        <svg class="perfil-planos-seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </section>
+
+    <!-- ---------- PLANOS (submenu de Perfil) ---------- -->
+    <section id="pg-planos" class="hidden" aria-labelledby="ttPlanos">
+      <div class="page-head">
+        <div><p class="sub">Compare os planos e escolha o mais adequado &#224; sua loja.</p></div>
+        <div class="right">
+          <button type="button" class="btn ghost" data-go="perfil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar ao Perfil
+          </button>
+        </div>
+      </div>
       <div class="plano-board" aria-labelledby="ttPlanos">
         <div class="plano-head">
           <div class="plano-heading">
@@ -2827,8 +2874,7 @@ setTimeout(function(){
               </svg>
             </div>
             <div>
-              <h3 id="ttPlanos">Plano</h3>
-              <p>Escolha o plano adequado &#224; opera&#231;&#227;o da sua loja.</p>
+              <h3 id="ttPlanos">Escolha o seu plano</h3>
             </div>
           </div>
           <div class="plano-status" id="perfilPlanoStatus" data-ativo="false" aria-live="polite">
@@ -3645,7 +3691,7 @@ function definirValores(mapa, recomecar){
 
 /* p\u00E1gina vis\u00EDvel neste momento */
 function paginaAtual(){
-  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil']
+  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos']
     .find(x => { const el = document.getElementById('pg-' + x); return el && !el.classList.contains('hidden'); });
   return p || 'modelos';
 }
@@ -4076,8 +4122,13 @@ function renderPerfilPlano(){
   const nome = document.getElementById('perfilPlanoNome');
   const detalhe = document.getElementById('perfilPlanoMeta');
   const badge = document.getElementById('perfilPlanoBadge');
+  const atalho = document.getElementById('perfilPlanoAtalho');
   if (status) status.dataset.ativo = plano ? 'true' : 'false';
   if (nome) nome.textContent = plano ? plano.nome : textoPlano('Sem plano activo');
+  if (atalho){
+    atalho.dataset.ativo = plano ? 'true' : 'false';
+    atalho.textContent = plano ? textoPlano('Plano activo') + ': ' + plano.nome : textoPlano('Sem plano activo');
+  }
   if (detalhe) detalhe.textContent = plano
     ? precoPlano(plano.preco) + ' ' + textoPlano('/ mês')
     : textoPlano('Seleccione um dos planos abaixo para activar a demonstração.');
@@ -4139,7 +4190,7 @@ function confirmarActivacaoPlano(){
 }
 
 PLANO_ATUAL = lerPlanoGuardado();
-document.getElementById('pg-perfil').addEventListener('click', e => {
+document.getElementById('pg-planos').addEventListener('click', e => {
   const botao = e.target.closest('[data-selecionar-plano]');
   if (!botao) return;
   e.preventDefault();
@@ -4606,9 +4657,10 @@ const TITLES = {
   clientes:['Clientes','Acompanhe clientes e pr\u00F3ximos contactos'],
   cliente:['Cliente','Or\u00E7amentos enviados a este cliente'],
   vendas:['Vendas','Funil comercial e neg\u00F3cios em curso'],
-  perfil:['Perfil','Dados da loja e prefer\u00EAncias']
+  perfil:['Perfil','Dados da loja e prefer\u00EAncias'],
+  planos:['Planos','Compare os planos e escolha o mais adequado à sua loja.']
 };
-const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil'];
+const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos'];
 
 /* cabecalhos de p\u00E1gina sem bot\u00F5es ficam vazios no desktop (o t\u00EDtulo j\u00E1 est\u00E1 na appbar) */
 function marcarCabecalhosVazios(){
@@ -4632,7 +4684,7 @@ function ir(page){
   const barSub = document.getElementById('barSub');
   if (barSub) barSub.textContent = TITLES[page][1];
   setTimeout(sincronizarSub, 0);
-  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe');
+  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos');
   document.getElementById('btnBack').style.visibility = voltar ? 'visible' : 'hidden';
   document.querySelector('.brand').classList.toggle('com-voltar', voltar);
 
@@ -4644,7 +4696,8 @@ function ir(page){
   }catch(e){}
   const raiz = (page === 'detalhe' || page === 'orcamento') ? 'modelos'
              : (page === 'cliente') ? 'clientes'
-             : (page === 'orcdetalhe') ? 'listaorc' : page;
+             : (page === 'orcdetalhe') ? 'listaorc'
+             : (page === 'planos') ? 'perfil' : page;
   document.querySelectorAll('.nav, .nav-item').forEach(n => {
     const ativo = n.dataset.go === raiz;
     if (ativo && !n.classList.contains('on')) tocarIcone(n);
@@ -4931,6 +4984,7 @@ __btnEncerrar.addEventListener('click', () => {
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
+  if (paginaAtual() === 'planos'){ ir('perfil'); return; }
   const novaVolta = document.getElementById('pg-cliente').classList.contains('hidden')
     ? 'modelos' : 'clientes';
   ir(novaVolta);
@@ -8587,6 +8641,36 @@ Object.assign(T.zh, {
   "/ mês":"/ 月",
   "Plano activado demonstrativamente · sem cobrança.":"演示套餐已激活 · 不收费。",
   "Plano activado nesta sessão, mas não foi possível guardá-lo no dispositivo.":"套餐已在本次会话中激活，但无法保存在此设备上。"
+});
+
+/* R141: tradução da nova página autónoma de planos e do atalho no Perfil. */
+Object.assign(T.en, {
+  "Planos":"Plans",
+  "Compare os planos e escolha o mais adequado à sua loja.":"Compare the plans and choose the best fit for your dealership.",
+  "Escolha o seu plano":"Choose your plan",
+  "Consulte os planos disponíveis e veja o plano activo da loja.":"Browse available plans and check the dealership's active plan.",
+  "Voltar ao Perfil":"Back to Profile"
+});
+Object.assign(T.fr, {
+  "Planos":"Forfaits",
+  "Compare os planos e escolha o mais adequado à sua loja.":"Comparez les forfaits et choisissez celui qui convient le mieux à votre concession.",
+  "Escolha o seu plano":"Choisissez votre forfait",
+  "Consulte os planos disponíveis e veja o plano activo da loja.":"Consultez les forfaits disponibles et le forfait actif de votre concession.",
+  "Voltar ao Perfil":"Retour au profil"
+});
+Object.assign(T.de, {
+  "Planos":"Tarife",
+  "Compare os planos e escolha o mais adequado à sua loja.":"Vergleichen Sie die Tarife und wählen Sie den passenden für Ihr Autohaus.",
+  "Escolha o seu plano":"Wählen Sie Ihren Tarif",
+  "Consulte os planos disponíveis e veja o plano activo da loja.":"Verfügbare Tarife ansehen und den aktiven Tarif Ihres Autohauses prüfen.",
+  "Voltar ao Perfil":"Zurück zum Profil"
+});
+Object.assign(T.zh, {
+  "Planos":"套餐",
+  "Compare os planos e escolha o mais adequado à sua loja.":"比较套餐并选择最适合您车行的套餐。",
+  "Escolha o seu plano":"选择您的套餐",
+  "Consulte os planos disponíveis e veja o plano activo da loja.":"查看可用套餐及车行当前启用的套餐。",
+  "Voltar ao Perfil":"返回个人资料"
 });
 
 /* R137: tradução do título, do indicador e do popup de lembretes. */
