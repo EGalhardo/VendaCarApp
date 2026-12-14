@@ -880,6 +880,12 @@
     border-radius:0 0 15px 15px;
   }
   .modal.narrow{max-width:520px}
+  /* R128: no popup de envio os tres botoes ficam empilhados e iguais em todos os
+     ecras (WhatsApp em cima, email, cancelar) -- nada sai da caixa nem fica cortado */
+  #mEnviar .foot{flex-direction:column-reverse;gap:9px}
+  #mEnviar .foot .btn{flex:0 0 auto;width:100%;height:48px;font-size:15px;border-radius:11px;
+                      justify-content:center;padding:0 14px;white-space:nowrap;overflow:visible;text-overflow:clip}
+  #mEnviar .foot .btn.ghost{width:100%;flex:0 0 auto;height:46px;font-size:14.5px}
   .modal .head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
   .modal .head .ic{
     width:42px;height:42px;border-radius:11px;background:var(--green-soft);
@@ -1025,8 +1031,11 @@
     float:right;font-size:11px;font-weight:800;color:var(--green-ink);opacity:.75;
   }
   .foot{display:flex;gap:10px;margin-top:20px}
-  .foot .btn{flex:1;height:44px;font-size:13.5px;border-radius:10px}
-  .foot .btn.ghost{flex:0 0 130px}
+  /* R128: nenhum botao do rodape pode sair da caixa -- deixa encolher e cortar o texto */
+  .foot .btn{flex:1 1 0;min-width:0;height:44px;font-size:13.5px;border-radius:10px;
+             gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .foot .btn svg{flex:0 0 auto}
+  .foot .btn.ghost{flex:0 1 130px;min-width:0}
 
   /* busca inline (clientes) */
   .search-inline{
@@ -1583,9 +1592,11 @@
     .ov{padding:12px 10px}
     .modal{padding:20px 18px 18px;border-radius:14px;max-height:calc(100dvh - 24px)}
     .modal .body{margin:0 -4px;padding:0 4px}
+    /* R128: o rodape acompanha o padding real do modal (18px em cima/baixo,
+       14px nos lados) para os botoes nunca sairem fora da caixa */
     .modal .foot{
-      margin:14px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
-      gap:10px;
+      margin:14px -14px -18px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+      gap:9px;border-radius:0 0 14px 14px;
     }
     .modal h3{font-size:17px}
     /* botoes iguais, empilhados: acao principal por cima, largura total */
@@ -1698,6 +1709,10 @@
 
   /* telemovel estreito (ate 400 px) */
   @media (max-width:400px){
+    /* R128: icone + texto dos botoes de envio sempre dentro do botao */
+    .modal .foot .btn{padding:0 10px;font-size:14px;gap:7px}
+    .modal .foot .btn svg{flex:0 0 auto}
+    .modal .foot .btn span,.modal .foot .btn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .bar{padding:0 8px;gap:4px}
     .brand{padding:0 6px 0 10px}
     .bar-tit h1{font-size:13px}
@@ -1780,6 +1795,9 @@
     .bar{height:46px}
     .content{padding:10px 12px 16px}
     .modal{padding:14px 14px 13px}
+    /* R128: em ecras baixos o rodape passa a ser uma barra colada a base, sem margens negativas */
+    .modal .foot{margin:12px 0 0;padding:10px 0 0;border-radius:0;background:transparent;border-top:1px solid #eef2f0}
+    .modal .body{overflow-y:auto}
     .card .ph{height:112px}
   }
 
@@ -1862,7 +1880,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R127';
+window.__VERSAO_APP = 'R128';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2443,7 +2461,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R127</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R128</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
