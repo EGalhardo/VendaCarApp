@@ -1947,12 +1947,10 @@
   #btnLembretesAtivos[hidden],#menuLembretesAtivos[hidden]{display:none!important}
   .lembrete-alerta{position:absolute;top:-4px;left:calc(50% + 2px);z-index:2;min-width:20px;height:20px;padding:0 4px;border:2px solid #fff;border-radius:999px;background:#d64545;color:#fff;box-shadow:0 2px 6px rgba(35,20,20,.28);display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:10px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .15s,box-shadow .15s}
   .lembrete-alerta:hover,.lembrete-alerta:focus-visible{transform:scale(1.08);box-shadow:0 0 0 3px rgba(214,69,69,.2),0 2px 6px rgba(35,20,20,.28);outline:none}
-  .lembrete-menu{position:absolute;top:calc(100% + 9px);right:-6px;z-index:120;width:320px;max-width:calc(100vw - 20px);max-height:56vh;max-height:min(56dvh,420px);overflow-y:auto;overscroll-behavior:contain;padding:8px;background:#fff;border:1px solid #dfe8e2;border-radius:13px;box-shadow:0 14px 34px rgba(15,35,25,.2);text-align:left}
-  .lembrete-menu-profile{width:100%;display:flex;align-items:center;gap:8px;padding:10px 9px;margin:0 0 5px;border:0;border-bottom:1px solid var(--line-2);border-radius:8px 8px 0 0;background:#f5faf6;color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;text-align:left;cursor:pointer}
-  .lembrete-menu-profile svg{width:15px;height:15px;flex:0 0 auto}
-  .lembrete-menu-profile:hover,.lembrete-menu-profile:focus-visible{background:#eaf6ed;outline:none}
-  .lembrete-menu-head{padding:5px 8px 9px;color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.02em}
+  /* R139: dropdown plano, com contorno cinzento e apenas notificações. */
+  .lembrete-menu{position:absolute;top:calc(100% + 9px);right:-6px;z-index:120;width:320px;max-width:calc(100vw - 20px);max-height:56vh;max-height:min(56dvh,420px);overflow-y:auto;overscroll-behavior:contain;padding:8px;background:#fff;border:1px solid #aeb4bb;border-radius:13px;box-shadow:none;text-align:left}
   .lembrete-menu-item{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:10px 9px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+  .lembrete-menu-vazio{padding:14px 10px;color:var(--muted-2);font-size:12px;font-weight:650;text-align:center}
   .lembrete-menu-item+.lembrete-menu-item{border-top:1px solid var(--line-2)}
   .lembrete-menu-item:hover,.lembrete-menu-item:focus-visible{background:#f2f8f3;outline:none}
   .lembrete-menu-title{font-size:12.5px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
@@ -1965,10 +1963,9 @@
   .lembrete-mensagem-label{margin:0 0 7px;color:var(--ink-3);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.045em}
   .lembrete-popup-mensagem{min-height:54px;padding:14px 15px;border:1px solid #f0d9d6;border-left:3px solid #d64545;border-radius:11px;background:#fffafa;color:var(--ink-2);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
   html[data-tema="escuro"] #btnLembretesAtivos{border-color:#040d1f}
-  html[data-tema="escuro"] #menuLembretesAtivos{background:#040d1f;border-color:#17375e;box-shadow:0 16px 38px rgba(0,0,0,.55)}
-  html[data-tema="escuro"] .lembrete-menu-head,html[data-tema="escuro"] .lembrete-menu-title{color:#eaf1fb}
-  html[data-tema="escuro"] .lembrete-menu-profile{background:#071528;border-bottom-color:#17375e;color:#eaf1fb}
-  html[data-tema="escuro"] .lembrete-menu-profile:hover,html[data-tema="escuro"] .lembrete-menu-profile:focus-visible{background:#0b2b2a}
+  html[data-tema="escuro"] #menuLembretesAtivos{background:#040d1f;border-color:#6b7280;box-shadow:none}
+  html[data-tema="escuro"] .lembrete-menu-title{color:#eaf1fb}
+  html[data-tema="escuro"] .lembrete-menu-vazio{color:#93a7c4}
   html[data-tema="escuro"] .lembrete-menu-item+.lembrete-menu-item{border-top-color:#17375e}
   html[data-tema="escuro"] .lembrete-menu-item:hover,html[data-tema="escuro"] .lembrete-menu-item:focus-visible{background:#07182c}
   html[data-tema="escuro"] .lembrete-menu-meta{color:#93a7c4}
@@ -2013,7 +2010,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R138</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R139</p>
   </div>
 </div>
 
@@ -2047,7 +2044,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R138</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R139</p>
   </div>
 </div>
 
@@ -2073,7 +2070,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R138</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R139</p>
   </div>
 </div>
 
@@ -2107,7 +2104,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R138';
+window.__VERSAO_APP = 'R139';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2209,7 +2206,7 @@ setTimeout(function(){
       </button>
       <span class="bar-sep" aria-hidden="true"></span>
       <div class="who-wrap" id="whoWrap">
-        <button class="who" id="whoBtn" title="Perfil" aria-label="Menu do perfil" aria-haspopup="true" aria-expanded="false" aria-controls="menuLembretesAtivos">
+        <button class="who" id="whoBtn" title="Notificações" aria-label="Notificações" aria-haspopup="true" aria-expanded="false" aria-controls="menuLembretesAtivos">
           <span class="av">AS</span>
           <span class="oi"><b id="whoNome">ABC Seminovos</b></span>
         </button>
@@ -2217,7 +2214,7 @@ setTimeout(function(){
                 aria-label="Lembretes ativos" title="Lembretes ativos" aria-expanded="false" aria-controls="menuLembretesAtivos">
           <span id="lembreteAtivoQtd">0</span>
         </button>
-        <div class="lembrete-menu" id="menuLembretesAtivos" role="region" aria-label="Lembretes ativos" hidden></div>
+        <div class="lembrete-menu" id="menuLembretesAtivos" role="region" aria-label="Notificações" hidden></div>
       </div>
     </div>
   </div>
@@ -2721,7 +2718,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R138</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R139</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -3612,6 +3609,7 @@ function normalizarLembretes(lista){
     out.push({id,clienteTel:tel,clienteNome:String(r.clienteNome||r.nome||'Cliente').slice(0,120),
       titulo:String(r.titulo==null?(r.title||''):r.titulo).trim().slice(0,80),data,hora,
       nota:String(r.nota||'').slice(0,240),estado:concluido?'concluido':'pendente',
+      notificacaoLida:r.notificacaoLida===true,
       criadoEm:String(r.criadoEm||new Date().toISOString()),
       atualizadoEm:String(r.atualizadoEm||r.concluidoEm||r.criadoEm||new Date().toISOString()),
       concluidoEm:String(r.concluidoEm||'')});
@@ -6644,24 +6642,26 @@ function fecharDropdownLembretes(restaurarFoco){
 function renderIndicadorLembretesAtivos(){
   const btn=document.getElementById('btnLembretesAtivos'),qtd=document.getElementById('lembreteAtivoQtd'),menu=document.getElementById('menuLembretesAtivos'),avatar=document.getElementById('whoBtn');
   if(!btn||!qtd||!menu)return;
-  const appAberta=!document.querySelector('.acesso.on'),ativos=appAberta?lembretesAtivosAgora():[];
+  const appAberta=!document.querySelector('.acesso.on'),ativos=appAberta?lembretesAtivosAgora().filter(r=>!r.notificacaoLida):[];
   btn.hidden=!ativos.length;
   qtd.textContent=ativos.length>9?'9+':String(ativos.length);
-  const rotulo=ativos.length?lembreteTexto('Lembretes ativos: '+ativos.length):lembreteTexto('Lembretes ativos');
+  const nomeMenu=lembreteTexto('Notificações');
+  const rotulo=ativos.length?nomeMenu+': '+ativos.length:nomeMenu;
   btn.title=rotulo;btn.setAttribute('aria-label',rotulo);
-  if(avatar)avatar.setAttribute('aria-label',lembreteTexto('Menu do perfil'));
-  menu.setAttribute('aria-label',lembreteTexto('Menu do perfil'));
-  const linhas=['<button type="button" class="lembrete-menu-profile" data-menu-perfil><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>'+esc(lembreteTexto('Abrir perfil'))+'</span></button>'];
+  if(avatar){avatar.title=nomeMenu;avatar.setAttribute('aria-label',nomeMenu);}
+  menu.setAttribute('aria-label',nomeMenu);
+  let html='';
   if(ativos.length){
     const hoje=chaveDataLocal(new Date());
-    linhas.push('<div class="lembrete-menu-head">'+esc(lembreteTexto('Lembretes ativos'))+'</div>');
-    ativos.forEach(r=>{
+    html=ativos.map(r=>{
       const nome=nomeClienteDoTel(r.clienteTel)||r.clienteNome||lembreteTexto('Cliente');
       const meta=nome+' · '+dataHoraLembreteTexto(r,hoje);
-      linhas.push('<button type="button" class="lembrete-menu-item" data-abrir-lembrete-ativo="'+esc(r.id)+'"><span class="lembrete-menu-title">'+esc(tituloLembrete(r))+'</span><span class="lembrete-menu-meta">'+esc(meta)+'</span></button>');
-    });
+      return '<button type="button" class="lembrete-menu-item" data-abrir-lembrete-ativo="'+esc(r.id)+'"><span class="lembrete-menu-title">'+esc(tituloLembrete(r))+'</span><span class="lembrete-menu-meta">'+esc(meta)+'</span></button>';
+    }).join('');
+  }else{
+    html='<div class="lembrete-menu-vazio" role="status">'+esc(lembreteTexto('Vazio'))+'</div>';
   }
-  const html=linhas.join('');if(menu.innerHTML!==html)menu.innerHTML=html;
+  if(menu.innerHTML!==html)menu.innerHTML=html;
 }
 function alternarDropdownLembretes(origem){
   const btn=document.getElementById('btnLembretesAtivos'),avatar=document.getElementById('whoBtn'),menu=document.getElementById('menuLembretesAtivos');
@@ -6672,12 +6672,20 @@ function alternarDropdownLembretes(origem){
   else{fecharDropdownLembretes(false);return;}
   if(btn)btn.setAttribute('aria-expanded','true');
   if(avatar)avatar.setAttribute('aria-expanded','true');
-  const primeiro=menu.querySelector('.lembrete-menu-profile')||menu.querySelector('.lembrete-menu-item');if(primeiro)primeiro.focus();
+  const primeiro=menu.querySelector('.lembrete-menu-item');if(primeiro)primeiro.focus();
 }
 function abrirPopupLembreteAtivo(id){
   const r=LEMBRETES.find(x=>String(x.id)===String(id));
   const instante=instanteLembrete(r);
   if(!r||r.estado==='concluido'||!instante||instante.getTime()>Date.now()){renderIndicadorLembretesAtivos();return;}
+  if(!r.notificacaoLida){
+    r.notificacaoLida=true;
+    if(!guardarLembretes()){
+      r.notificacaoLida=false;
+      toast(lembreteTexto('Não foi possível guardar o lembrete neste navegador.'));
+    }
+    renderIndicadorLembretesAtivos();
+  }
   const nome=nomeClienteDoTel(r.clienteTel)||r.clienteNome||lembreteTexto('Cliente');
   const hoje=chaveDataLocal(new Date()),meta=document.getElementById('metaLembreteDetalhe');
   document.getElementById('ttLembreteDetalhe').textContent=tituloLembrete(r);
@@ -6776,8 +6784,8 @@ function salvarFormularioLembrete(ev){
   if(!instanteLembrete({data,hora})){toast(lembreteTexto('Indique uma data e uma hora válidas.'));return;}
   const nome=nomeClienteDoTel(tel)||String((document.getElementById('lembreteCliente').selectedOptions[0]||{}).textContent||'Cliente').split(' — ')[0],antes=LEMBRETES.map(r=>Object.assign({},r));
   let r=id?LEMBRETES.find(x=>String(x.id)===String(id)):null;if(id&&!r){toast(lembreteTexto('Este lembrete já não está disponível.'));return;}
-  if(r){Object.assign(r,{clienteTel:tel,clienteNome:nome,titulo,data,hora,nota,atualizadoEm:agora.toISOString(),estado:'pendente',concluidoEm:''});}
-  else{r={id:novoIdLembrete(),clienteTel:tel,clienteNome:nome,titulo,data,hora,nota,estado:'pendente',criadoEm:agora.toISOString(),atualizadoEm:agora.toISOString(),concluidoEm:''};LEMBRETES.push(r);}
+  if(r){const mudouAgendamento=r.data!==data||r.hora!==hora;Object.assign(r,{clienteTel:tel,clienteNome:nome,titulo,data,hora,nota,atualizadoEm:agora.toISOString(),estado:'pendente',notificacaoLida:mudouAgendamento?false:!!r.notificacaoLida,concluidoEm:''});}
+  else{r={id:novoIdLembrete(),clienteTel:tel,clienteNome:nome,titulo,data,hora,nota,estado:'pendente',notificacaoLida:false,criadoEm:agora.toISOString(),atualizadoEm:agora.toISOString(),concluidoEm:''};LEMBRETES.push(r);}
   if(!guardarLembretes()){LEMBRETES=antes;toast(lembreteTexto('Não foi possível guardar o lembrete neste navegador.'));return;}
   lembretesNotificados.delete(String(r.id));lembretesFiltro=categoriaLembrete(r,chaveDataLocal(new Date()));document.getElementById('mLembrete').classList.remove('open');renderClientes(document.getElementById('buscaCliente').value);toast(lembreteTexto(id?'Lembrete atualizado.':'Lembrete guardado.'));setTimeout(avisarLembretesPendentes,80);
 }
@@ -6785,14 +6793,14 @@ function acionarLembrete(acao,id){
   const i=LEMBRETES.findIndex(r=>String(r.id)===String(id));if(i<0)return;if(acao==='editar'){editarLembrete(id);return;}const antes=LEMBRETES.map(r=>Object.assign({},r)),r=LEMBRETES[i];
   if(acao==='apagar'){if(!confirm(lembreteTexto('Apagar este lembrete? Esta ação não pode ser desfeita.')))return;LEMBRETES.splice(i,1);lembretesNotificados.delete(String(id));}
   else if(acao==='concluir'){r.estado='concluido';r.concluidoEm=new Date().toISOString();r.atualizadoEm=r.concluidoEm;lembretesNotificados.delete(String(id));}
-  else if(acao==='adiar'){const d=instanteLembrete(r);if(!d)return;if(r.data<chaveDataLocal(new Date())){const a=new Date();a.setHours(0,0,0,0);a.setDate(a.getDate()+1);r.data=chaveDataLocal(a);}else{d.setDate(d.getDate()+1);r.data=chaveDataLocal(d);}r.atualizadoEm=new Date().toISOString();lembretesNotificados.delete(String(id));lembretesFiltro='proximos';}
-  else if(acao==='reabrir'){r.estado='pendente';r.concluidoEm='';r.atualizadoEm=new Date().toISOString();lembretesFiltro=categoriaLembrete(r,chaveDataLocal(new Date()));}else return;
+  else if(acao==='adiar'){const d=instanteLembrete(r);if(!d)return;if(r.data<chaveDataLocal(new Date())){const a=new Date();a.setHours(0,0,0,0);a.setDate(a.getDate()+1);r.data=chaveDataLocal(a);}else{d.setDate(d.getDate()+1);r.data=chaveDataLocal(d);}r.notificacaoLida=false;r.atualizadoEm=new Date().toISOString();lembretesNotificados.delete(String(id));lembretesFiltro='proximos';}
+  else if(acao==='reabrir'){r.estado='pendente';r.concluidoEm='';r.notificacaoLida=false;r.atualizadoEm=new Date().toISOString();lembretesNotificados.delete(String(id));lembretesFiltro=categoriaLembrete(r,chaveDataLocal(new Date()));}else return;
   if(!guardarLembretes()){LEMBRETES=antes;toast(lembreteTexto('Não foi possível atualizar os lembretes neste navegador.'));}
   else toast(lembreteTexto(({apagar:'Lembrete apagado.',concluir:'Lembrete concluído.',adiar:'Lembrete adiado por um dia.',reabrir:'Lembrete reaberto.'})[acao]));
   renderClientes(document.getElementById('buscaCliente').value);
 }
 function avisarLembretesPendentes(){
-  if(document.visibilityState==='hidden'||document.querySelector('.acesso.on'))return;const now=Date.now(),due=LEMBRETES.filter(r=>r.estado!=='concluido'&&!lembretesNotificados.has(String(r.id))&&instanteLembrete(r)&&instanteLembrete(r).getTime()<=now);if(!due.length)return;
+  if(document.visibilityState==='hidden'||document.querySelector('.acesso.on'))return;const now=Date.now(),due=LEMBRETES.filter(r=>r.estado!=='concluido'&&!r.notificacaoLida&&!lembretesNotificados.has(String(r.id))&&instanteLembrete(r)&&instanteLembrete(r).getTime()<=now);if(!due.length)return;
   due.forEach(r=>lembretesNotificados.add(String(r.id)));const r=due[0],nome=nomeClienteDoTel(r.clienteTel)||r.clienteNome||lembreteTexto('Cliente'),note=r.nota?' — '+r.nota.slice(0,64)+(r.nota.length>64?'…':''):'';
   const fraseQtd=due.length+' '+(due.length===1?'lembrete por fazer':'lembretes por fazer');
   toast(due.length>1?lembreteTexto(fraseQtd)+' · '+nome+note:lembreteTexto('Lembrete para')+' '+nome+note);
@@ -6807,7 +6815,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#btnLogin')){setTimeout(avisarLembretesPendentes,250);return;}
   const avatar=e.target.closest('#whoBtn');if(avatar){e.preventDefault();alternarDropdownLembretes(avatar);return;}
   const alerta=e.target.closest('#btnLembretesAtivos');if(alerta){e.preventDefault();alternarDropdownLembretes(alerta);return;}
-  const perfilMenu=e.target.closest('[data-menu-perfil]');if(perfilMenu){e.preventDefault();fecharDropdownLembretes(false);ir('perfil');return;}
   const lembreteAtivo=e.target.closest('[data-abrir-lembrete-ativo]');if(lembreteAtivo){e.preventDefault();abrirPopupLembreteAtivo(lembreteAtivo.dataset.abrirLembreteAtivo);return;}
   const f=e.target.closest('[data-filtro-lembrete]');if(f){lembretesFiltro=f.dataset.filtroLembrete;renderLembretes();return;}
   const a=e.target.closest('[data-acao-lembrete]');if(a){e.preventDefault();e.stopPropagation();acionarLembrete(a.dataset.acaoLembrete,a.dataset.id);return;}
@@ -8178,11 +8185,11 @@ const PADROES = {
       [/^(\d+) or\u00E7amentos criados$/i,'$1 \u4E2A\u62A5\u4EF7\u5355']]
 };
 
-/* R138: menu aberto pela foto de perfil e escalas visuais. */
-Object.assign(T.en, {"Menu do perfil":"Profile menu","Abrir perfil":"Open profile"});
-Object.assign(T.fr, {"Menu do perfil":"Menu du profil","Abrir perfil":"Ouvrir le profil"});
-Object.assign(T.de, {"Menu do perfil":"Profilmenü","Abrir perfil":"Profil öffnen"});
-Object.assign(T.zh, {"Menu do perfil":"个人资料菜单","Abrir perfil":"打开个人资料"});
+/* R139: rótulos do dropdown de notificações. */
+Object.assign(T.en, {"Notificações":"Notifications","Vazio":"Empty"});
+Object.assign(T.fr, {"Notificações":"Notifications","Vazio":"Vide"});
+Object.assign(T.de, {"Notificações":"Benachrichtigungen","Vazio":"Leer"});
+Object.assign(T.zh, {"Notificações":"通知","Vazio":"空"});
 
 /* R137: tradução do título, do indicador e do popup de lembretes. */
 Object.assign(T.en, {
