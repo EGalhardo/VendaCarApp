@@ -125,6 +125,9 @@
   }
   #ecraLogin .btnEntrar:active{transform:translateY(1px)}
   #ecraLogin .nota{font-size:11px;color:var(--muted-2);text-align:center;margin:14px 0 0;line-height:1.6}
+  /* R129b: versao visivel logo no primeiro ecra, para confirmar de imediato que atualizou */
+  #ecraLogin .versao{font-size:10.5px;color:#b3c0ba;text-align:center;margin:10px 0 0;letter-spacing:.2px}
+  html[data-tema="escuro"] #ecraLogin .versao{color:#5f7791}
   html[data-tema="escuro"] #ecraLogin{background:linear-gradient(160deg,#040d1f 0%,#0a1c33 100%)}
   html[data-tema="escuro"] #ecraLogin .cartao{background:#0a1c33;border-color:#17375e}
   html[data-tema="escuro"] #ecraLogin h2{color:#eaf1fb}
@@ -1917,6 +1920,7 @@
       Login
     </button>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R129</p>
   </div>
 </div>
 
