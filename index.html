@@ -97,12 +97,12 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   .acesso.on{display:flex}
-  /* R131: registration can scroll vertically on short screens. */
-  #ecraRegistar{
+  /* R132: registration and password reset can scroll on short screens. */
+  #ecraRegistar,#ecraRedefinir{
     overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
     align-items:flex-start;
   }
-  #ecraRegistar .bloco{margin:auto 0}
+  #ecraRegistar .bloco,#ecraRedefinir .bloco{margin:auto 0}
   .acesso .bloco{width:100%;max-width:356px;display:flex;flex-direction:column;align-items:stretch}
   .acesso .lgBox{display:flex;justify-content:center}
   .acesso .lgBox img{width:196px;height:auto;display:block}
@@ -1943,7 +1943,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R131</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R132</p>
   </div>
 </div>
 
@@ -1977,7 +1977,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R131</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R132</p>
   </div>
 </div>
 
@@ -2003,7 +2003,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R131</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R132</p>
   </div>
 </div>
 
@@ -2037,7 +2037,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R131';
+window.__VERSAO_APP = 'R132';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2618,7 +2618,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R131</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R132</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
