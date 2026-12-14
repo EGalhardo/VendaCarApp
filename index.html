@@ -93,7 +93,7 @@
      pagina Automovel.
      ========================================================== */
   #ecraLogin{
-    position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#f4f6f5 0%,#e8f2e9 100%);
+    position:fixed;inset:0;z-index:99999;background:#fff;   /* R129c: fundo branco */
     display:none;align-items:center;justify-content:center;padding:24px;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
@@ -128,7 +128,7 @@
   /* R129b: versao visivel logo no primeiro ecra, para confirmar de imediato que atualizou */
   #ecraLogin .versao{font-size:10.5px;color:#b3c0ba;text-align:center;margin:10px 0 0;letter-spacing:.2px}
   html[data-tema="escuro"] #ecraLogin .versao{color:#5f7791}
-  html[data-tema="escuro"] #ecraLogin{background:linear-gradient(160deg,#040d1f 0%,#0a1c33 100%)}
+  html[data-tema="escuro"] #ecraLogin{background:#fff}   /* R129c: fundo branco tambem no tema escuro */
   html[data-tema="escuro"] #ecraLogin .cartao{background:#0a1c33;border-color:#17375e}
   html[data-tema="escuro"] #ecraLogin h2{color:#eaf1fb}
   html[data-tema="escuro"] #ecraLogin .lbl{color:#b8c7dc}
@@ -1920,7 +1920,7 @@
       Login
     </button>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R129</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R129c</p>
   </div>
 </div>
 
@@ -1954,7 +1954,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R129';
+window.__VERSAO_APP = 'R129c';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2535,7 +2535,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R129</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R129c</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
