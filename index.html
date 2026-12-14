@@ -87,47 +87,49 @@
   html[data-tema="escuro"] #ecraCarregando .txtC{color:#7c90ae}
   html[data-tema="escuro"] #ecraCarregando .txtC b{color:#63dc92}
   /* ==========================================================
-     R129: ECR\u00C3 DE LOGIN (entra depois do carregamento)
-     Nenhuma pagina tem autenticacao: este ecra e apenas a porta de
-     entrada. As credenciais estao pre-preenchidas e o botao abre a
-     pagina Automovel.
+     R129d: ECR\u00C3 DE LOGIN -- superficie lisa, sem sombras
+     Sem cartao, sem sombra e sem brilho: o conteudo vive directo no
+     branco, centrado, com uma respiracao vertical regular entre
+     logotipo, titulo, campos, botao e notas de rodape.
      ========================================================== */
   #ecraLogin{
-    position:fixed;inset:0;z-index:99999;background:#fff;   /* R129c: fundo branco */
-    display:none;align-items:center;justify-content:center;padding:24px;
+    position:fixed;inset:0;z-index:99999;background:#fff;
+    display:none;align-items:center;justify-content:center;padding:28px 22px 24px;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   #ecraLogin.on{display:flex}
   #ecraLogin .cartao{
-    width:100%;max-width:392px;background:#fff;border:1px solid var(--line);
-    border-radius:20px;padding:26px 22px 24px;
-    box-shadow:0 20px 50px rgba(15,35,25,.12);
+    width:100%;max-width:356px;background:transparent;border:0;border-radius:0;
+    padding:0;box-shadow:none;display:flex;flex-direction:column;align-items:stretch;
   }
-  #ecraLogin .lgBox{display:flex;justify-content:center;margin-bottom:6px}
+  #ecraLogin .lgBox{display:flex;justify-content:center}
   #ecraLogin .lgBox img{width:196px;height:auto;display:block}
   #ecraLogin h2{font-size:20px;font-weight:800;letter-spacing:-.3px;color:var(--ink);
-                text-align:center;margin:14px 0 0}
-  #ecraLogin p.sub{font-size:12.5px;color:var(--ink-3);text-align:center;margin:6px 0 0;line-height:1.55}
-  #ecraLogin .fg{margin-top:16px}
-  #ecraLogin .lbl{font-size:11.5px;font-weight:700;color:var(--ink-2);margin:0 0 6px}
+                text-align:center;margin:22px 0 0}
+  #ecraLogin p.sub{font-size:12.5px;color:var(--ink-3);text-align:center;margin:8px 0 0;line-height:1.55}
+  #ecraLogin .fg{margin-top:18px}
+  #ecraLogin .fg:first-of-type{margin-top:26px}
+  #ecraLogin .lbl{font-size:11.5px;font-weight:700;color:var(--ink-2);margin:0 0 7px}
   #ecraLogin .inp{
     width:100%;height:48px;border:1px solid var(--gray-line);border-radius:11px;padding:0 13px;
     font-size:16px;color:var(--ink);background:#fff;outline:none;font-family:inherit;
   }
-  #ecraLogin .inp:focus{border-color:#43a047;box-shadow:0 0 0 3px rgba(76,175,80,.16)}
-  #ecraLogin .aviso{display:none;font-size:12px;color:#c0503c;margin:12px 0 0}
+  #ecraLogin .inp:focus{border-color:#43a047}
+  #ecraLogin .aviso{display:none;font-size:12px;color:#c0503c;margin:14px 0 0;text-align:center}
   #ecraLogin .aviso.on{display:block}
   #ecraLogin .btnEntrar{
-    width:100%;height:50px;margin-top:20px;border:0;border-radius:12px;background:#43a047;color:#fff;
-    font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
-    box-shadow:0 3px 12px rgba(67,160,71,.28);
+    width:100%;height:50px;margin-top:26px;border:0;border-radius:12px;background:#43a047;color:#fff;
+    font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:none;
     display:flex;align-items:center;justify-content:center;gap:9px;
   }
   #ecraLogin .btnEntrar:active{transform:translateY(1px)}
-  #ecraLogin .nota{font-size:11px;color:var(--muted-2);text-align:center;margin:14px 0 0;line-height:1.6}
-  /* R129b: versao visivel logo no primeiro ecra, para confirmar de imediato que atualizou */
-  #ecraLogin .versao{font-size:10.5px;color:#b3c0ba;text-align:center;margin:10px 0 0;letter-spacing:.2px}
-  html[data-tema="escuro"] #ecraLogin .versao{color:#5f7791}
+  #ecraLogin .nota{font-size:11px;color:var(--muted-2);text-align:center;margin:22px 0 0;line-height:1.6}
+  #ecraLogin .versao{font-size:10.5px;color:#b3c0ba;text-align:center;margin:12px 0 0;letter-spacing:.2px}
+  html[data-tema="escuro"] #ecraLogin{background:#fff}
+  html[data-tema="escuro"] #ecraLogin .cartao{background:transparent;border:0}
+  html[data-tema="escuro"] #ecraLogin h2{color:#2b3532}
+  html[data-tema="escuro"] #ecraLogin .lbl{color:#3d4744}
+  html[data-tema="escuro"] #ecraLogin .inp{background:#fff;border-color:#d8dedb;color:#2b3532}
   html[data-tema="escuro"] #ecraLogin{background:#fff}   /* R129c: fundo branco tambem no tema escuro */
   html[data-tema="escuro"] #ecraLogin .cartao{background:#0a1c33;border-color:#17375e}
   html[data-tema="escuro"] #ecraLogin h2{color:#eaf1fb}
@@ -1920,7 +1922,7 @@
       Login
     </button>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R129c</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R129d</p>
   </div>
 </div>
 
@@ -1954,7 +1956,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R129c';
+window.__VERSAO_APP = 'R129d';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2535,7 +2537,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R129c</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R129d</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
