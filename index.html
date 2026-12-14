@@ -1862,7 +1862,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R125';
+window.__VERSAO_APP = 'R127';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2272,8 +2272,10 @@ setTimeout(function(){
                 <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
               Guardar Altera&#231;&#245;es
             </button>
-            <button class="btn ghost" id="odReenviar">Enviar novamente por WhatsApp</button>
-            <button class="btn ghost" id="odEmail">Or&#231;amento por email</button>
+            <button class="btn ghost" id="odReenviar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+              Enviar Or&#231;amento
+            </button>
             <button class="btn danger" id="odApagar">Apagar or&#231;amento</button>
           </div>
           <div class="od-save" id="odSaveMsg"></div>
@@ -2441,7 +2443,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R125</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R127</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -5847,45 +5849,29 @@ document.getElementById('odGuardar').addEventListener('click', () => {
   toast('Or\u00E7amento atualizado');
 });
 
-/* ---- ENVIAR NOVAMENTE ---- */
+/* ---- R127: o detalhe do orcamento usa o mesmo caminho de envio do resto da app ---- */
+function abrirEnvioDoOrcamento(id){
+  const orc = ORCAMENTOS.find(o => o.id === id);
+  if (!orc) return;
+  const carro = CARROS.find(c => c.id === orc.carro) || { id:'', nome: nomeDoCarro(orc), tipo:'', preco:orc.preco };
+  atual = carro;
+  document.getElementById('mNome').value = orc.nome;
+  document.getElementById('mTel').value  = String(orc.tel).replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
+  document.getElementById('mEmail').value = orc.email || '';
+  enviarPendente = orc.id;
+  const desc = Math.min(orc.desc || 0, orc.preco || 0);
+  const vista = valorAVista(orc.preco, desc);
+  DESCONTO_ORC = desc;
+  ENTRADA_ORC  = Math.min(orc.entrada || 0, vista);
+  if (typeof preencherResumoEnvio === 'function') preencherResumoEnvio(vista, orc.preco, desc);
+  const avE = document.getElementById('avisoEnvio');
+  if (avE) avE.classList.remove('on');
+  document.getElementById('mEnviar').classList.add('open');
+  reiniciarScroll(document.getElementById('mEnviar'));
+  setTimeout(function(){ try{ document.getElementById('mNome').focus(); }catch(e){} }, 150);
+}
 document.getElementById('odReenviar').addEventListener('click', () => {
-  const orc = ORCAMENTOS.find(o => o.id === orcAberto);
-  if (!orc) return;
-  const carro = CARROS.find(c => c.id === orc.carro) || { id:'', nome: nomeDoCarro(orc), tipo:'', preco:orc.preco };
-  atual = carro;
-  document.getElementById('mNome').value = orc.nome;
-  document.getElementById('mTel').value  = String(orc.tel).replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
-  enviarPendente = orc.id;
-  /* R96: o resumo do popup tem de mostrar os valores deste orcamento
-     (preco de catalogo, desconto, valor com desconto, entrada, saldo e prestacoes) */
-  const desc = Math.min(orc.desc || 0, orc.preco || 0);
-  const vista = valorAVista(orc.preco, desc);
-  DESCONTO_ORC = desc;
-  ENTRADA_ORC  = Math.min(orc.entrada || 0, vista);
-  if (typeof preencherResumoEnvio === 'function') preencherResumoEnvio(vista, orc.preco, desc);
-  document.getElementById('mEnviar').classList.add('open');
-  reiniciarScroll(document.getElementById('mEnviar'));
-});
-
-/* ---- R122: "Orcamento por email" --- abre o popup com o email em foco ---- */
-document.getElementById('odEmail').addEventListener('click', () => {
-  const orc = ORCAMENTOS.find(o => o.id === orcAberto);
-  if (!orc) return;
-  const carro = CARROS.find(c => c.id === orc.carro) || { id:'', nome: nomeDoCarro(orc), tipo:'', preco:orc.preco };
-  atual = carro;
-  document.getElementById('mNome').value = orc.nome;
-  document.getElementById('mTel').value  = String(orc.tel).replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
-  const campoEmail = document.getElementById('mEmail');
-  campoEmail.value = orc.email || '';
-  enviarPendente = orc.id;
-  const desc = Math.min(orc.desc || 0, orc.preco || 0);
-  const vista = valorAVista(orc.preco, desc);
-  DESCONTO_ORC = desc;
-  ENTRADA_ORC  = Math.min(orc.entrada || 0, vista);
-  if (typeof preencherResumoEnvio === 'function') preencherResumoEnvio(vista, orc.preco, desc);
-  document.getElementById('mEnviar').classList.add('open');
-  reiniciarScroll(document.getElementById('mEnviar'));
-  setTimeout(function(){ try{ campoEmail.focus(); }catch(e){} }, 180);
+  abrirEnvioDoOrcamento(orcAberto);
 });
 
 /* ---- APAGAR ---- */
@@ -6052,8 +6038,8 @@ function abrirCliente(nome, tel, semNavegar){
 
       <div class="orc-actions">
         <button class="btn wide" data-reenviar="${o.id}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.92-4.45 9.92-9.91C21.96 6.45 17.5 2 12.04 2zm4.52 12.65c-.19.53-1.09 1.02-1.5 1.06-.4.05-.87.07-1.4-.12-.32-.11-.74-.25-1.27-.47-2.22-.97-3.67-3.19-3.78-3.34-.11-.15-1.02-1.35-1.02-2.57 0-1.22.65-1.83.88-2.08.23-.25.5-.31.67-.31h.48c.15 0 .36-.06.56.42.21.5.7 1.71.76 1.83s.09.26.01.42c-.09.16-.16.26-.31.41-.15.16-.32.35-.46.47-.15.14-.31.28-.14.54.17.26.75 1.24 1.61 2.01.9.8 1.63 1.05 1.87 1.17.23.12.37.1.51-.06.14-.16.6-.7.76-.94.16-.24.32-.19.54-.11.22.07 1.39.66 1.63.78.24.12.4.18.46.28.06.1.06.59-.13 1.12z"/></svg>
-          Enviar novamente
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+          Enviar Or&#231;amento
         </button>
         <button class="btn ghost" data-go="modelos" data-car="${c.id}">Ver carro</button>
       </div>
@@ -6749,7 +6735,7 @@ const T = {
     'Vendas fechadas':'Closed sales','Estado de Vendas':'Sales status','Desde o in\u00EDcio':'Since the beginning',
     'Convers\u00E3o global':'Overall conversion','Contactos captados':'Captured contacts','Or\u00E7amentos enviados':'Quotes sent',
     'Vendas conclu\u00EDdas':'Completed sales','Valor em negocia\u00E7\u00E3o':'Value in negotiation',
-    'Marcar pendente':'Mark pending','Enviar novamente por WhatsApp':'Resend via WhatsApp',
+    'Marcar pendente':'Mark pending',
     'Enviar Or\u00E7amento':'Send Quote','Email do Cliente':'Customer email',
     'Enviar por email':'Send by email','WhatsApp ou email \u00B7 com todos os valores':'WhatsApp or email \u00B7 with all values',
     'Enviar por WhatsApp':'Send via WhatsApp','Criar Or\u00E7amento':'Create Quote','Guardar Modelo':'Save Vehicle',
@@ -6788,7 +6774,7 @@ const T = {
     'Vendas fechadas':'Ventes conclues','Estado de Vendas':'\u00C9tat des ventes','Desde o in\u00EDcio':'Depuis le d\u00E9but',
     'Convers\u00E3o global':'Conversion globale','Contactos captados':'Contacts captur\u00E9s','Or\u00E7amentos enviados':'Devis envoy\u00E9s',
     'Vendas conclu\u00EDdas':'Ventes conclues','Valor em negocia\u00E7\u00E3o':'Valeur en n\u00E9gociation',
-    'Marcar pendente':'Marquer en attente','Enviar novamente por WhatsApp':'Renvoyer par WhatsApp',
+    'Marcar pendente':'Marquer en attente',
     'Enviar por WhatsApp':'Envoyer par WhatsApp','Criar Or\u00E7amento':'Cr\u00E9er un devis','Guardar Modelo':'Enregistrer le v\u00E9hicule',
     'Guardar Altera\u00E7\u00F5es':'Enregistrer','Guardar Dados':'Enregistrer','Cancelar':'Annuler',
     'Eliminar':'Supprimer','Editar':'Modifier','Ver':'Voir','Remover':'Retirer','Fechar':'Fermer','Voltar':'Retour',
@@ -6824,7 +6810,7 @@ const T = {
     'Vendas fechadas':'Abgeschlossene Verk\u00E4ufe','Estado de Vendas':'Verkaufsstatus','Desde o in\u00EDcio':'Seit Beginn',
     'Convers\u00E3o global':'Gesamtkonversion','Contactos captados':'Erfasste Kontakte','Or\u00E7amentos enviados':'Gesendete Angebote',
     'Vendas conclu\u00EDdas':'Abgeschlossene Verk\u00E4ufe','Valor em negocia\u00E7\u00E3o':'Wert in Verhandlung',
-    'Marcar pendente':'Als ausstehend markieren','Enviar novamente por WhatsApp':'\u00DCber WhatsApp erneut senden',
+    'Marcar pendente':'Als ausstehend markieren',
     'Enviar por WhatsApp':'\u00DCber WhatsApp senden','Criar Or\u00E7amento':'Angebot erstellen','Guardar Modelo':'Fahrzeug speichern',
     'Guardar Altera\u00E7\u00F5es':'\u00C4nderungen speichern','Guardar Dados':'Speichern','Cancelar':'Abbrechen',
     'Eliminar':'L\u00F6schen','Editar':'Bearbeiten','Ver':'Ansehen','Remover':'Entfernen','Fechar':'Schlie\u00DFen','Voltar':'Zur\u00FCck',
@@ -6860,7 +6846,7 @@ const T = {
     'Vendas fechadas':'\u5DF2\u5B8C\u6210\u9500\u552E','Estado de Vendas':'\u9500\u552E\u72B6\u6001','Desde o in\u00EDcio':'\u81EA\u5F00\u59CB',
     'Convers\u00E3o global':'\u6574\u4F53\u8F6C\u5316\u7387','Contactos captados':'\u83B7\u53D6\u7684\u8054\u7CFB\u4EBA','Or\u00E7amentos enviados':'\u5DF2\u53D1\u9001\u62A5\u4EF7\u5355',
     'Vendas conclu\u00EDdas':'\u5DF2\u5B8C\u6210\u9500\u552E','Valor em negocia\u00E7\u00E3o':'\u8C08\u5224\u4E2D\u91D1\u989D',
-    'Marcar pendente':'\u6807\u8BB0\u4E3A\u5F85\u5904\u7406','Enviar novamente por WhatsApp':'\u901A\u8FC7 WhatsApp \u91CD\u53D1',
+    'Marcar pendente':'\u6807\u8BB0\u4E3A\u5F85\u5904\u7406',
     'Enviar por WhatsApp':'\u901A\u8FC7 WhatsApp \u53D1\u9001','Criar Or\u00E7amento':'\u521B\u5EFA\u62A5\u4EF7\u5355','Guardar Modelo':'\u4FDD\u5B58\u8F66\u8F86',
     'Guardar Altera\u00E7\u00F5es':'\u4FDD\u5B58\u4FEE\u6539','Guardar Dados':'\u4FDD\u5B58','Cancelar':'\u53D6\u6D88',
     'Eliminar':'\u5220\u9664','Editar':'\u7F16\u8F91','Ver':'\u67E5\u770B','Remover':'\u79FB\u9664','Fechar':'\u5173\u95ED','Voltar':'\u8FD4\u56DE',
