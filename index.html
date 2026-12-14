@@ -918,14 +918,14 @@
     display:flex;align-items:center;justify-content:center;margin-bottom:10px;
   }
 
-  /* R144 · atalho do Perfil alinhado e estado activo dos planos visível */
+  /* R145 · cartões de plano clicáveis e activação acessível */
   .plano-board{margin:20px 0 0;padding:20px;background:#fff;border:1px solid var(--gray-line);border-radius:14px}
   .plano-head{display:flex;align-items:center;justify-content:flex-start;gap:18px;margin:0 0 18px}
   .plano-heading{display:flex;align-items:center;gap:12px;min-width:0}
   .plano-heading-ico{width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--green-soft);color:var(--green-ink);display:flex;align-items:center;justify-content:center}
   .plano-heading h3{margin:0;color:var(--ink);font-size:17px;font-weight:800;line-height:1.25}
   .plano-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .plano-card{min-width:0;display:flex;flex-direction:column;padding:16px;border:1px solid var(--gray-line);border-radius:13px;background:transparent;transition:border-color .16s,box-shadow .16s,transform .16s}
+  .plano-card{min-width:0;display:flex;flex-direction:column;padding:16px;border:1px solid var(--gray-line);border-radius:13px;background:transparent;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}
   .plano-card:hover{border-color:#b8d8bd;transform:translateY(-1px)}
   .plano-card.recomendado{border-color:#b7d9bd;background:transparent}
   .plano-card.activo{border-color:#258848;box-shadow:0 0 0 2px rgba(76,175,80,.16)}
@@ -2107,7 +2107,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R144</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R145</p>
   </div>
 </div>
 
@@ -2141,7 +2141,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R144</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R145</p>
   </div>
 </div>
 
@@ -2167,7 +2167,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R144</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R145</p>
   </div>
 </div>
 
@@ -2201,7 +2201,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R144';
+window.__VERSAO_APP = 'R145';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2815,7 +2815,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R144</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R145</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -4133,19 +4133,19 @@ function renderPerfilPlano(){
     }
     const boton = card.querySelector('[data-selecionar-plano]');
     if (boton){
-      boton.disabled = activo;
+      boton.disabled = false;
       boton.setAttribute('aria-pressed', activo ? 'true' : 'false');
       boton.textContent = textoPlano('Activar');
-      boton.setAttribute('aria-label', activo
-        ? textoPlano('Plano activo') + ': ' + (item ? item.nome : '')
-        : textoPlano('Activar plano') + ' ' + (item ? item.nome : ''));
+      const nomeBotao = (item ? item.nome : '');
+      boton.setAttribute('aria-label', textoPlano('Activar plano') + ' ' + nomeBotao +
+        (activo ? ' · ' + textoPlano('Plano activo') : ''));
     }
   });
 }
 
 function abrirConfirmacaoPlano(id){
   const plano = PLANOS.find(p => p.id === id);
-  if (!plano || (PLANO_ATUAL && PLANO_ATUAL.id === id)) return;
+  if (!plano) return;
   planoPendente = id;
   document.getElementById('confirmPlanoNome').textContent = plano.nome;
   document.getElementById('confirmPlanoPreco').textContent = precoPlano(plano.preco);
@@ -4176,9 +4176,16 @@ function confirmarActivacaoPlano(){
 PLANO_ATUAL = lerPlanoGuardado();
 document.getElementById('pg-planos').addEventListener('click', e => {
   const botao = e.target.closest('[data-selecionar-plano]');
-  if (!botao) return;
+  if (botao){
+    e.preventDefault();
+    abrirConfirmacaoPlano(botao.dataset.selecionarPlano);
+    return;
+  }
+  if (e.target.closest('button,a,input,select,textarea,[contenteditable="true"]')) return;
+  const cartao = e.target.closest('[data-plano-card]');
+  if (!cartao) return;
   e.preventDefault();
-  abrirConfirmacaoPlano(botao.dataset.selecionarPlano);
+  abrirConfirmacaoPlano(cartao.dataset.planoCard);
 });
 document.getElementById('btnConfirmarPlano').addEventListener('click', confirmarActivacaoPlano);
 document.addEventListener('click', e => {
