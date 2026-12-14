@@ -1943,7 +1943,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R133</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R134</p>
   </div>
 </div>
 
@@ -1977,7 +1977,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R133</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R134</p>
   </div>
 </div>
 
@@ -2003,7 +2003,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R133</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R134</p>
   </div>
 </div>
 
@@ -2037,7 +2037,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R133';
+window.__VERSAO_APP = 'R134';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2618,7 +2618,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R133</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R134</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -3311,7 +3311,7 @@ function definirValores(mapa, recomecar){
 
 /* p\u00E1gina vis\u00EDvel neste momento */
 function paginaAtual(){
-  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','perfil']
+  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil']
     .find(x => { const el = document.getElementById('pg-' + x); return el && !el.classList.contains('hidden'); });
   return p || 'modelos';
 }
@@ -5225,8 +5225,15 @@ function calc(){
 }
 
 document.getElementById('oEntrada').addEventListener('input', e => {
-  const d = e.target.value.replace(/\D/g, '').slice(0, 12);
-  e.target.value = d ? Number(d).toLocaleString('en-US') + ' Kz' : '';
+  let d = Number(e.target.value.replace(/\D/g, '').slice(0, 12)) || 0;
+  const preco = (atual && Number(atual.preco)) || 0;
+  const desc = Math.min(num(document.getElementById('oDesc').value), preco);
+  const limite = Math.max(preco - desc, 0);
+  if (d > limite){
+    d = limite;
+    toast('A entrada n\u00E3o pode ultrapassar o valor da viatura com desconto.');
+  }
+  e.target.value = d ? d.toLocaleString('en-US') + ' Kz' : '';
   calc();
 });
 
@@ -5238,6 +5245,14 @@ document.getElementById('oDesc').addEventListener('input', e => {
     toast('O desconto n\u00E3o pode passar o pre\u00E7o da viatura');
   }
   e.target.value = d ? d.toLocaleString('en-US') + ' Kz' : '';
+  const entradaEl = document.getElementById('oEntrada');
+  const preco = (atual && Number(atual.preco)) || 0;
+  const entradaAtual = num(entradaEl.value);
+  const limiteEntrada = Math.max(preco - d, 0);
+  if (entradaAtual > limiteEntrada){
+    entradaEl.value = limiteEntrada ? limiteEntrada.toLocaleString('en-US') + ' Kz' : '';
+    toast('A entrada foi ajustada ao valor com desconto.');
+  }
   calc();
 });
 
@@ -5915,7 +5930,13 @@ function valoresOrcForm(){
      maior do que a viatura) e a entrada e limitada ao preco com desconto */
   const preco = num(document.getElementById('odPrecoInp').value);
   const desc  = Math.min(num(document.getElementById('odDescInp').value), preco);
-  const entrada = Math.min(num(document.getElementById('odEntradaInp').value), Math.max(preco - desc, 0));
+  const campoEntrada = document.getElementById('odEntradaInp');
+  const entradaInformada = num(campoEntrada.value);
+  const limiteEntrada = Math.max(preco - desc, 0);
+  const entrada = Math.min(entradaInformada, limiteEntrada);
+  if (entrada !== entradaInformada){
+    campoEntrada.value = entrada ? Number(entrada).toLocaleString('en-US') + ' Kz' : '';
+  }
   return { preco, entrada, desc };
 }
 
