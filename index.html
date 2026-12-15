@@ -456,7 +456,8 @@
   .vneg-timer-head{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted-2);line-height:1.25}
   .vneg-timer-dot{width:6px;height:6px;border-radius:50%;background:#1e8e4e;flex:0 0 auto}
   .vneg-timer-grid{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .vneg-tbox{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 8px;border-radius:7px;background:#f6f8f7;border:1px solid #e3e9e5;font-size:11.5px;font-weight:800;color:#2b3532;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";line-height:1.1;letter-spacing:.2px}
+  .vneg-tbox{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:46px;padding:4px 8px;border-radius:7px;background:#f6f8f7;border:1px solid #e3e9e5;font-size:11.5px;font-weight:400;color:#2b3532;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";line-height:1.1;letter-spacing:.2px}
+  .vneg-tbox strong{font-weight:800}
 
   /* vendas  modo escuro */
   html[data-tema="escuro"] .funil{background:#040d1f;border-color:#17375e}
@@ -4917,10 +4918,10 @@ function partesContadorVendas(msBase, agora){
   const segundos = diff % 60;
   const pad2 = valor => String(valor).padStart(2, '0');
   return {
-    d: dias + 'D',
-    h: pad2(horas) + 'H',
-    m: pad2(minutos) + 'M',
-    s: pad2(segundos) + 'S'
+    d: String(dias),
+    h: pad2(horas),
+    m: pad2(minutos),
+    s: pad2(segundos)
   };
 }
 function pararContadoresVendas(){
@@ -5010,10 +5011,10 @@ function renderVendas(){
       <div class="vneg-timer" data-desde="${desde}">
         <div class="vneg-timer-head"><span class="vneg-timer-dot" aria-hidden="true"></span><span>Tempo desde &#250;ltima actualiza&#231;&#227;o</span></div>
         <div class="vneg-timer-grid" aria-live="off">
-          <span class="vneg-tbox" data-part="d">${tempo.d}</span>
-          <span class="vneg-tbox" data-part="h">${tempo.h}</span>
-          <span class="vneg-tbox" data-part="m">${tempo.m}</span>
-          <span class="vneg-tbox" data-part="s">${tempo.s}</span>
+          <span class="vneg-tbox"><span data-part="d">${tempo.d}</span><strong>D</strong></span>
+          <span class="vneg-tbox"><span data-part="h">${tempo.h}</span><strong>H</strong></span>
+          <span class="vneg-tbox"><span data-part="m">${tempo.m}</span><strong>M</strong></span>
+          <span class="vneg-tbox"><span data-part="s">${tempo.s}</span><strong>S</strong></span>
         </div>
       </div>` : '';
     return `<article class="vneg${fechado ? ' fechado' : ''}" data-orc="${o.id}">
