@@ -918,7 +918,7 @@
     display:flex;align-items:center;justify-content:center;margin-bottom:10px;
   }
 
-  /* R145 · cartões de plano clicáveis e activação acessível */
+  /* R146 · cartões de plano clicáveis e activação acessível */
   .plano-board{margin:20px 0 0;padding:20px;background:#fff;border:1px solid var(--gray-line);border-radius:14px}
   .plano-head{display:flex;align-items:center;justify-content:flex-start;gap:18px;margin:0 0 18px}
   .plano-heading{display:flex;align-items:center;gap:12px;min-width:0}
@@ -943,6 +943,8 @@
   #pg-planos .plano-select{width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;border:1px solid #c7d1cc;border-radius:9px;background:#fff;color:#246b3c;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
   #pg-planos .page-head .btn.ghost{background:#fff;border-color:#c7d1cc;color:#246b3c}
   #pg-planos .plano-select:hover,#pg-planos .page-head .btn.ghost:hover{background:#fff;border-color:#9eaca5;color:#246b3c}
+  #pg-planos .plano-select.activo{background:var(--green);border-color:var(--green);color:#fff}
+  #pg-planos .plano-select.activo:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
   #pg-planos .plano-select:active{transform:translateY(1px)}
   #pg-planos .plano-select:disabled{border-color:#c7d1cc;background:#fff;color:#246b3c;cursor:default;opacity:1}
   #pg-planos .plano-select:focus-visible,#pg-planos .page-head .btn.ghost:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
@@ -982,6 +984,8 @@
   html[data-tema="escuro"] .plano-confirm-demo{background:#062a24;border-color:#0a3b30;color:#63dc92}
   html[data-tema="escuro"] #pg-planos .plano-select,html[data-tema="escuro"] #pg-planos .page-head .btn.ghost{background:#fff;border-color:#c7d1cc;color:#246b3c}
   html[data-tema="escuro"] #pg-planos .plano-select:hover,html[data-tema="escuro"] #pg-planos .page-head .btn.ghost:hover{background:#fff;border-color:#9eaca5;color:#246b3c}
+  html[data-tema="escuro"] #pg-planos .plano-select.activo{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-tema="escuro"] #pg-planos .plano-select.activo:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
   html[data-tema="escuro"] .perfil-planos-link{background:transparent;color:#c6d6ec}
   html[data-tema="escuro"] .perfil-planos-link:hover{background:#071528}
   html[data-tema="escuro"] .perfil-planos-copy strong{color:#eaf1fb}
@@ -2107,7 +2111,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R145</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R146</p>
   </div>
 </div>
 
@@ -2141,7 +2145,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R145</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R146</p>
   </div>
 </div>
 
@@ -2167,7 +2171,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R145</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R146</p>
   </div>
 </div>
 
@@ -2201,7 +2205,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R145';
+window.__VERSAO_APP = 'R146';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2815,7 +2819,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R145</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R146</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -2837,7 +2841,7 @@ setTimeout(function(){
             <strong>Planos</strong>
             <span>Consulte os planos dispon&#237;veis e veja o plano activo da loja.</span>
           </span>
-          <span class="perfil-planos-estado" id="perfilPlanoAtalho" data-ativo="false" aria-live="polite">Sem plano activo</span>
+          <span class="perfil-planos-estado" id="perfilPlanoAtalho" data-ativo="false" aria-live="polite">Actual Plano: N&#227;o definido</span>
           <svg class="perfil-planos-seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
@@ -4108,7 +4112,7 @@ function renderPerfilPlano(){
   const atalho = document.getElementById('perfilPlanoAtalho');
   if (atalho){
     atalho.dataset.ativo = plano ? 'true' : 'false';
-    atalho.textContent = plano ? textoPlano('Plano activo') + ': ' + plano.nome : textoPlano('Sem plano activo');
+    atalho.textContent = textoPlano('Actual Plano') + ': ' + (plano ? plano.nome : textoPlano('Não definido'));
   }
   const periodoConfirmacao = document.getElementById('confirmPlanoPeriodo');
   if (periodoConfirmacao) periodoConfirmacao.textContent = textoPlano('/ mês');
@@ -4135,7 +4139,8 @@ function renderPerfilPlano(){
     if (boton){
       boton.disabled = false;
       boton.setAttribute('aria-pressed', activo ? 'true' : 'false');
-      boton.textContent = textoPlano('Activar');
+      boton.classList.toggle('activo', activo);
+      boton.textContent = textoPlano(activo ? 'Activado' : 'Activar');
       const nomeBotao = (item ? item.nome : '');
       boton.setAttribute('aria-label', textoPlano('Activar plano') + ' ' + nomeBotao +
         (activo ? ' · ' + textoPlano('Plano activo') : ''));
@@ -8550,6 +8555,9 @@ Object.assign(T.en, {
   "Sem plano activo":"No active plan",
   "Seleccione um dos planos abaixo para activar a demonstração.":"Select one of the plans below to activate the demo.",
   "Plano activo":"Active plan",
+  "Actual Plano":"Current plan",
+  "Não definido":"Not set",
+  "Activado":"Activated",
   "Recomendado":"Recommended",
   "Seleccionar":"Select",
   "Seleccionar plano":"Select plan",
@@ -8575,6 +8583,9 @@ Object.assign(T.fr, {
   "Sem plano activo":"Aucun forfait actif",
   "Seleccione um dos planos abaixo para activar a demonstração.":"Sélectionnez un forfait ci-dessous pour activer la démonstration.",
   "Plano activo":"Forfait actif",
+  "Actual Plano":"Forfait actuel",
+  "Não definido":"Non défini",
+  "Activado":"Activé",
   "Recomendado":"Recommandé",
   "Seleccionar":"Sélectionner",
   "Seleccionar plano":"Sélectionner le forfait",
@@ -8600,6 +8611,9 @@ Object.assign(T.de, {
   "Sem plano activo":"Kein aktiver Tarif",
   "Seleccione um dos planos abaixo para activar a demonstração.":"Wählen Sie unten einen Tarif, um die Demo zu aktivieren.",
   "Plano activo":"Aktiver Tarif",
+  "Actual Plano":"Aktueller Tarif",
+  "Não definido":"Nicht festgelegt",
+  "Activado":"Aktiviert",
   "Recomendado":"Empfohlen",
   "Seleccionar":"Auswählen",
   "Seleccionar plano":"Tarif auswählen",
@@ -8625,6 +8639,9 @@ Object.assign(T.zh, {
   "Sem plano activo":"暂无有效套餐",
   "Seleccione um dos planos abaixo para activar a demonstração.":"选择下方套餐以启用演示。",
   "Plano activo":"已启用套餐",
+  "Actual Plano":"当前套餐",
+  "Não definido":"未设置",
+  "Activado":"已激活",
   "Recomendado":"推荐",
   "Seleccionar":"选择",
   "Seleccionar plano":"选择套餐",
