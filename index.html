@@ -346,21 +346,6 @@
   /* botao de confirmacao do encerramento (mesma linguagem dos outros botoes) */
   .btn-sair-conf{background:#4caf50}
   .btn-sair-conf:hover{background:var(--green-dark)}
-  /* ecra mostrado depois de encerrar */
-  .ecra-fim{
-    position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;
-    padding:24px;opacity:0;transition:opacity .25s;
-  }
-  .ecra-fim.on{opacity:1}
-  .ecra-caixa{max-width:340px;text-align:center}
-  .ecra-ico{
-    width:56px;height:56px;border-radius:50%;background:#e8f5e9;margin:0 auto 16px;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .ecra-fim h2{font-size:19px;margin:0 0 7px;color:var(--ink)}
-  .ecra-fim p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 auto 20px;max-width:290px}
-  html[data-tema="escuro"] .ecra-fim{background:#040d1f}
-  html[data-tema="escuro"] .ecra-fim h2{color:#e6eef8}
   .side .lbl{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#b6c2bc;margin:10px 10px 6px}
   /* R69: o separador que estava debaixo de "Autom\u00F3vel" foi retirado */
   .nav-auto{margin-bottom:0;position:static}
@@ -2130,7 +2115,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R149</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R150</p>
   </div>
 </div>
 
@@ -2163,7 +2148,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R149</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R150</p>
   </div>
 </div>
 
@@ -2188,7 +2173,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R149</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R150</p>
   </div>
 </div>
 
@@ -2222,7 +2207,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R149';
+window.__VERSAO_APP = 'R150';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2836,7 +2821,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R149</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R150</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -4990,7 +4975,7 @@ document.addEventListener('click', e => {
   setTimeout(()=>{const cancelar=modal.querySelector('.foot [data-close="mEncerrar"]');if(cancelar)cancelar.focus();},0);
 });
 
-/* R149: confirma e reinicia automaticamente depois de persistir os dados locais. */
+/* R150: confirma e reinicia sem criar um ecrã intermédio. */
 __btnEncerrar.addEventListener('click', async () => {
   const confirmar = document.getElementById('btnEncerrarOk');
   if (confirmar && confirmar.disabled) return;
@@ -4999,18 +4984,6 @@ __btnEncerrar.addEventListener('click', async () => {
     confirmar.setAttribute('aria-busy', 'true');
   }
   document.getElementById('mEncerrar').classList.remove('open');
-
-  const ov = document.createElement('div');
-  ov.className = 'ecra-fim';
-  ov.setAttribute('role', 'status');
-  ov.setAttribute('aria-live', 'polite');
-  ov.innerHTML = '<div class="ecra-caixa">' +
-    '<div class="ecra-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4caf50" ' +
-    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></svg></div>' +
-    '<h2>A reiniciar a aplica&#231;&#227;o</h2>' +
-    '<p>Os dados est&#227;o a ser guardados no dispositivo.</p></div>';
-  document.body.appendChild(ov);
-  requestAnimationFrame(() => ov.classList.add('on'));
 
   try { guardar(); } catch (err) {}
   try { guardarOrc(); } catch (err) {}
