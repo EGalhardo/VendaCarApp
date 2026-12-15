@@ -2048,8 +2048,15 @@
   #btnLembretesAtivos[hidden],#menuLembretesAtivos[hidden]{display:none!important}
   .lembrete-alerta{position:absolute;top:-4px;left:calc(50% + 2px);z-index:2;min-width:20px;height:20px;padding:0 4px;border:2px solid #fff;border-radius:999px;background:#d64545;color:#fff;box-shadow:0 2px 6px rgba(35,20,20,.28);display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:10px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .15s,box-shadow .15s}
   .lembrete-alerta:hover,.lembrete-alerta:focus-visible{transform:scale(1.08);box-shadow:0 0 0 3px rgba(214,69,69,.2),0 2px 6px rgba(35,20,20,.28);outline:none}
-  /* R139: dropdown plano, com contorno cinzento e apenas notificações. */
+  /* R139: dropdown plano de notificações com contorno cinzento. */
   .lembrete-menu{position:absolute;top:calc(100% + 9px);right:-6px;z-index:120;width:320px;max-width:calc(100vw - 20px);max-height:56vh;max-height:min(56dvh,420px);overflow-y:auto;overscroll-behavior:contain;padding:8px;background:#fff;border:1px solid #aeb4bb;border-radius:13px;box-shadow:none;text-align:left}
+  /* R148: cabeçalho e rodapé unificam notificacões e saída no menu móvel do perfil. */
+  .lembrete-menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 7px 8px;margin:0 0 3px;border-bottom:1px solid var(--line-2);color:var(--ink-2);font-size:10px;font-weight:850;letter-spacing:.055em;text-transform:uppercase}
+  .lembrete-menu-count{min-width:20px;height:20px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--green-soft);color:var(--green-ink);font-size:10px;font-weight:800;line-height:1}
+  .lembrete-menu-footer{display:none}
+  .lembrete-menu-sair{width:100%;min-height:44px;padding:0 10px;display:flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#a55048;font-family:inherit;font-size:12.5px;font-weight:750;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+  .lembrete-menu-sair svg{width:17px;height:17px;flex:0 0 auto}
+  .lembrete-menu-sair:hover,.lembrete-menu-sair:focus-visible{background:#fff5f2;border-color:#f0dbd7;outline:none}
   .lembrete-menu-item{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:10px 9px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
   .lembrete-menu-vazio{padding:14px 10px;color:var(--muted-2);font-size:12px;font-weight:650;text-align:center}
   .lembrete-menu-item+.lembrete-menu-item{border-top:1px solid var(--line-2)}
@@ -2065,6 +2072,10 @@
   .lembrete-popup-mensagem{min-height:54px;padding:14px 15px;border:1px solid #f0d9d6;border-left:3px solid #d64545;border-radius:11px;background:#fffafa;color:var(--ink-2);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
   html[data-tema="escuro"] #btnLembretesAtivos{border-color:#040d1f}
   html[data-tema="escuro"] #menuLembretesAtivos{background:#040d1f;border-color:#6b7280;box-shadow:none}
+  html[data-tema="escuro"] .lembrete-menu-head{border-bottom-color:#17375e;color:#c6d6ec}
+  html[data-tema="escuro"] .lembrete-menu-count{background:#042b25;color:#63dc92}
+  html[data-tema="escuro"] .lembrete-menu-sair{color:#f1897c}
+  html[data-tema="escuro"] .lembrete-menu-sair:hover,html[data-tema="escuro"] .lembrete-menu-sair:focus-visible{background:#2e1418;border-color:#50252a}
   html[data-tema="escuro"] .lembrete-menu-title{color:#eaf1fb}
   html[data-tema="escuro"] .lembrete-menu-vazio{color:#93a7c4}
   html[data-tema="escuro"] .lembrete-menu-item+.lembrete-menu-item{border-top-color:#17375e}
@@ -2072,7 +2083,16 @@
   html[data-tema="escuro"] .lembrete-menu-meta{color:#93a7c4}
   html[data-tema="escuro"] .lembrete-titulo{color:#eaf1fb}
   html[data-tema="escuro"] .lembrete-popup-mensagem{background:#071528;border-color:#17375e;border-left-color:#d64545;color:#d2e0f2}
-  @media (max-width:600px){.lembrete-menu{top:calc(100% + 7px);right:-5px}.lembrete-popup-mensagem{font-size:13.5px}}
+  @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
+    .lembrete-menu{top:calc(100% + 7px);right:-5px}
+    .lembrete-menu-footer{display:block;position:sticky;bottom:-8px;z-index:3;margin:8px -8px -8px;padding:8px;background:#fff;border-top:1px solid var(--line-2)}
+    .lembrete-menu-sair{background:#fff8f6;border-color:#f0dedb}
+    .lembrete-menu-sair:hover,.lembrete-menu-sair:focus-visible{background:#fff0ed;border-color:#e8c9c4}
+    html[data-tema="escuro"] .lembrete-menu-footer{background:#040d1f;border-top-color:#17375e}
+    html[data-tema="escuro"] .lembrete-menu-sair{background:#071528;border-color:#17375e}
+    html[data-tema="escuro"] .lembrete-menu-sair:hover,html[data-tema="escuro"] .lembrete-menu-sair:focus-visible{background:#2e1418;border-color:#50252a}
+    .lembrete-popup-mensagem{font-size:13.5px}
+  }
 
 </style>
 </head>
@@ -2110,7 +2130,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R147</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R148</p>
   </div>
 </div>
 
@@ -2143,7 +2163,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R147</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R148</p>
   </div>
 </div>
 
@@ -2168,7 +2188,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R147</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R148</p>
   </div>
 </div>
 
@@ -2202,7 +2222,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R147';
+window.__VERSAO_APP = 'R148';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2816,7 +2836,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R147</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R148</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -4925,6 +4945,12 @@ document.addEventListener('click', e => {
   toast('Or\u00E7amento de ' + o.nome + ' marcado como \u201C' + o.estado + '\u201D');
 });
 
+let __origemConfirmacaoEncerrar = null;
+function restaurarFocoConfirmacaoEncerrar(){
+  const alvo=__origemConfirmacaoEncerrar;__origemConfirmacaoEncerrar=null;
+  if(alvo&&alvo.isConnected)setTimeout(()=>{if(alvo.isConnected)alvo.focus();},0);
+}
+
 document.addEventListener('click', e => {
   const navIco = e.target.closest('.nav, .nav-item');
   if (navIco) tocarIcone(navIco);
@@ -4937,7 +4963,10 @@ document.addEventListener('click', e => {
       return;
     }
     const ov = document.getElementById(c.dataset.close);
-    if (ov) ov.classList.remove('open');
+    if (ov){
+      ov.classList.remove('open');
+      if (ov.id === 'mEncerrar') restaurarFocoConfirmacaoEncerrar();
+    }
   }
   const criar = e.target.closest('[data-criar]');
   if (criar) abrirNovoModelo();
@@ -4949,10 +4978,16 @@ document.addEventListener('click', e => {
 const __btnEncerrar = document.getElementById('btnEncerrarOk');
 
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-encerrar]')) {
-    document.getElementById('mEncerrar').classList.add('open');
-    reiniciarScroll(document.getElementById('mEncerrar'));
-  }
+  const gatilho=e.target.closest('[data-encerrar]');
+  if (!gatilho) return;
+  const noMenuPerfil=!!gatilho.closest('#menuLembretesAtivos');
+  __origemConfirmacaoEncerrar=noMenuPerfil?document.getElementById('whoBtn'):gatilho;
+  fecharDropdownLembretes(false);
+  const modal=document.getElementById('mEncerrar');
+  if (!modal) return;
+  modal.classList.add('open');
+  reiniciarScroll(modal);
+  setTimeout(()=>{const cancelar=modal.querySelector('.foot [data-close="mEncerrar"]');if(cancelar)cancelar.focus();},0);
 });
 
 __btnEncerrar.addEventListener('click', () => {
@@ -6999,17 +7034,23 @@ function renderIndicadorLembretesAtivos(){
   btn.title=rotulo;btn.setAttribute('aria-label',rotulo);
   if(avatar){avatar.title=nomeMenu;avatar.setAttribute('aria-label',nomeMenu);}
   menu.setAttribute('aria-label',nomeMenu);
-  let html='';
+  let lista='';
   if(ativos.length){
     const hoje=chaveDataLocal(new Date());
-    html=ativos.map(r=>{
+    lista=ativos.map(r=>{
       const nome=nomeClienteDoTel(r.clienteTel)||r.clienteNome||lembreteTexto('Cliente');
       const meta=nome+' · '+dataHoraLembreteTexto(r,hoje);
       return '<button type="button" class="lembrete-menu-item" data-abrir-lembrete-ativo="'+esc(r.id)+'"><span class="lembrete-menu-title">'+esc(tituloLembrete(r))+'</span><span class="lembrete-menu-meta">'+esc(meta)+'</span></button>';
     }).join('');
   }else{
-    html='<div class="lembrete-menu-vazio" role="status">'+esc(lembreteTexto('Vazio'))+'</div>';
+    lista='<div class="lembrete-menu-vazio" role="status">'+esc(lembreteTexto('Vazio'))+'</div>';
   }
+  const contador=ativos.length>9?'9+':String(ativos.length);
+  const cabecalho='<div class="lembrete-menu-head"><span>'+esc(nomeMenu)+'</span><span class="lembrete-menu-count">'+esc(contador)+'</span></div>';
+  const sair=lembreteTexto('Encerrar');
+  const iconeSair='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17l5-5-5-5"/><path d="M20 12H9"/><path d="M12 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></svg>';
+  const rodape='<div class="lembrete-menu-footer"><button type="button" class="lembrete-menu-sair" data-encerrar title="'+esc(sair)+'" aria-label="'+esc(sair)+'">'+iconeSair+'<span>'+esc(sair)+'</span></button></div>';
+  const html=cabecalho+lista+rodape;
   if(menu.innerHTML!==html)menu.innerHTML=html;
 }
 function alternarDropdownLembretes(origem){
@@ -7021,7 +7062,7 @@ function alternarDropdownLembretes(origem){
   else{fecharDropdownLembretes(false);return;}
   if(btn)btn.setAttribute('aria-expanded','true');
   if(avatar)avatar.setAttribute('aria-expanded','true');
-  const primeiro=menu.querySelector('.lembrete-menu-item');if(primeiro)primeiro.focus();
+  const primeiro=menu.querySelector('.lembrete-menu-item')||menu.querySelector('.lembrete-menu-sair');if(primeiro&&primeiro.getClientRects().length)primeiro.focus();
 }
 function abrirPopupLembreteAtivo(id){
   const r=LEMBRETES.find(x=>String(x.id)===String(id));
@@ -7270,10 +7311,18 @@ document.addEventListener('click', e => {
    FECHAR MODAIS
    ========================================================== */
 document.querySelectorAll('.ov').forEach(ov => ov.addEventListener('mousedown', e => {
-  if (e.target === ov) ov.classList.remove('open');
+  if (e.target === ov){
+    ov.classList.remove('open');
+    if (ov.id === 'mEncerrar') restaurarFocoConfirmacaoEncerrar();
+  }
 }));
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') document.querySelectorAll('.ov.open').forEach(o => o.classList.remove('open'));
+  if (e.key === 'Escape'){
+    const encerrar=document.getElementById('mEncerrar');
+    const encerrarAberto=!!encerrar&&encerrar.classList.contains('open');
+    document.querySelectorAll('.ov.open').forEach(o => o.classList.remove('open'));
+    if(encerrarAberto)restaurarFocoConfirmacaoEncerrar();
+  }
 });
 
 /* abrir um or\u00E7amento ao clicar na linha (desktop e mobile) */
@@ -8543,6 +8592,12 @@ Object.assign(T.en, {"Notificações":"Notifications","Vazio":"Empty"});
 Object.assign(T.fr, {"Notificações":"Notifications","Vazio":"Vide"});
 Object.assign(T.de, {"Notificações":"Benachrichtigungen","Vazio":"Leer"});
 Object.assign(T.zh, {"Notificações":"通知","Vazio":"空"});
+
+/* R148: acção de encerramento no menu móvel do perfil. */
+Object.assign(T.en, {"Encerrar":"Exit"});
+Object.assign(T.fr, {"Encerrar":"Quitter"});
+Object.assign(T.de, {"Encerrar":"Beenden"});
+Object.assign(T.zh, {"Encerrar":"退出"});
 
 /* R140: tradução dos planos e da activação demonstrativa. */
 Object.assign(T.en, {
