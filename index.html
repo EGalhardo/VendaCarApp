@@ -2001,12 +2001,12 @@
   /* R136 · Lembretes locais para Clientes */
   .lembrete-board{margin:0 0 22px}.lembrete-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 12px}
   .lembrete-kpi{min-width:0;min-height:76px;padding:13px 16px;border:1px solid var(--gray-line);border-radius:13px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-  /* R153: destaca o filtro ativo pela borda, mantendo o fundo igual aos outros cartões. */
-  .lembrete-kpi:hover{border-color:#b9d9c0;transform:translateY(-1px)}.lembrete-kpi[aria-pressed="true"]{border-color:#a8d5af;background:#fff;box-shadow:0 0 0 2px rgba(76,175,80,.08)}
+  /* R154: o filtro ativo destaca-se apenas pela borda, sem sombra. */
+  .lembrete-kpi:hover{border-color:#b9d9c0;transform:translateY(-1px)}.lembrete-kpi[aria-pressed="true"]{border-color:#a8d5af;background:#fff}
   .lembrete-kpi-label{font-size:12px;font-weight:650;color:var(--ink-3);line-height:1.25}.lembrete-kpi strong{font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--ink);line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
   .lembrete-kpi.atrasado strong{color:#c44d4d}.lembrete-kpi.proximos strong{color:var(--green-ink)}
   /* R152: fundo branco para o container dos lembretes no tema claro. */
-  .lembrete-panel{background:#fff;border:1px solid var(--gray-line);border-radius:13px;padding:15px 17px 5px;box-shadow:0 1px 2px rgba(30,50,40,.03)}
+  .lembrete-panel{background:#fff;border:1px solid var(--gray-line);border-radius:13px;padding:15px 17px 5px}
   .lembrete-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding-bottom:11px}.lembrete-panel-head h2{font-size:14px;font-weight:800;color:var(--ink);margin:0;line-height:1.25}.lembrete-panel-head p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.4}
   .lembrete-tabs{display:flex;align-items:center;gap:5px;max-width:100%;overflow-x:auto;scrollbar-width:none}.lembrete-tabs::-webkit-scrollbar{display:none}
   .lembrete-tab{height:30px;padding:0 10px;flex:0 0 auto;border:1px solid transparent;border-radius:20px;background:transparent;color:var(--ink-3);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}.lembrete-tab:hover{background:#f4f8f5}.lembrete-tab[aria-pressed="true"]{background:var(--green-soft);border-color:#d3ecd6;color:var(--green-ink);font-weight:800}
@@ -2117,7 +2117,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R153</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R154</p>
   </div>
 </div>
 
@@ -2150,7 +2150,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R153</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R154</p>
   </div>
 </div>
 
@@ -2175,7 +2175,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R153</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R154</p>
   </div>
 </div>
 
@@ -2209,7 +2209,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R153';
+window.__VERSAO_APP = 'R154';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2823,7 +2823,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R153</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R154</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
