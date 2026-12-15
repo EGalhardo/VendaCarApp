@@ -451,6 +451,11 @@
   .vneg.fechado .vl{color:#2e7d32}
   .vneg .nota{margin-top:9px;font-size:11px;color:var(--muted-2);display:flex;align-items:center;gap:6px}
   .vneg .nota svg{flex:0 0 auto}
+  .vneg-timer{margin-top:10px;padding:8px 10px;border-radius:9px;background:#f4f6f5;border:1px solid #e6ece8}
+  .vneg-timer-head{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--muted-2);line-height:1.25;margin-bottom:6px}
+  .vneg-timer-dot{width:6px;height:6px;border-radius:50%;background:#1e8e4e;flex:0 0 auto}
+  .vneg-timer-grid{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .vneg-tbox{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8e5;font-size:11.5px;font-weight:800;color:#2b3532;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";line-height:1.1;letter-spacing:.2px}
 
   /* vendas  modo escuro */
   html[data-tema="escuro"] .funil{background:#040d1f;border-color:#17375e}
@@ -488,6 +493,10 @@
   html[data-tema="escuro"] .vneg .reabrir:hover{background:#0b1c33}
   html[data-tema="escuro"] .vneg.fechado{background:transparent;border-color:#0a3b30}
   html[data-tema="escuro"] .vneg.fechado .vl{color:#63dc92}
+  html[data-tema="escuro"] .vneg-timer{background:#071528;border-color:#17375e}
+  html[data-tema="escuro"] .vneg-timer-head{color:#93a7c4}
+  html[data-tema="escuro"] .vneg-timer-dot{background:#63dc92}
+  html[data-tema="escuro"] .vneg-tbox{background:#040d1f;border-color:#1b3a5e;color:#eaf1fb}
 
   @media (max-width:1100px){ .vendas-lista{grid-template-columns:1fr} }
   @media (max-width:900px){
@@ -1649,6 +1658,9 @@
     }
     .vneg .topo>div{grid-area:nome;min-width:0}
     .vneg .topo .vl{grid-area:valor;margin-left:0;font-size:15px;margin-top:2px}
+    .vneg-timer{padding:9px 10px}
+    .vneg-timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .vneg-tbox{min-width:0;padding:6px 4px;font-size:12px}
 
     .stat-grid{grid-template-columns:1fr 1fr;gap:12px}
     .stat-card{padding:14px}
@@ -4011,6 +4023,7 @@ function migrarEstados(){
     if (o.estado === 'Enviado'){ o.estado = 'Pendente'; o.enviado = true; mudou = true; }
     if (typeof o.enviado !== 'boolean'){ o.enviado = o.estado !== 'Pendente'; mudou = true; }
     if (!o.estado) { o.estado = 'Pendente'; mudou = true; }
+    if (!Number(o.estadoAtualizadoEm)) { o.estadoAtualizadoEm = Number(o.data) || Date.now(); mudou = true; }
   });
   if (mudou) guardarOrc();
 }
@@ -4743,6 +4756,7 @@ function ir(page){
   document.querySelector('.brand').classList.toggle('planos-voltar', page === 'planos');
 
   if (page === 'vendas') renderVendas();
+  else if (typeof pararContadoresVendas === 'function') pararContadoresVendas();
   /* R93: o numero de Vendas na navegacao acompanha em TODAS as paginas */
   try{
     const fNav = dadosFunil();
@@ -4888,6 +4902,65 @@ function renderFunil(){
   aoContarFunil();
 }
 
+let vendasTimerInterval = null;
+function marcaAtualizacaoEstado(orc){
+  const base = Number(orc && (orc.estadoAtualizadoEm || orc.data));
+  return base > 0 ? Math.min(base, Date.now()) : Date.now();
+}
+function partesContadorVendas(msBase, agora){
+  const diff = Math.max(0, Math.floor((agora - msBase) / 1000));
+  const dias = Math.floor(diff / 86400);
+  const horas = Math.floor((diff % 86400) / 3600);
+  const minutos = Math.floor((diff % 3600) / 60);
+  const segundos = diff % 60;
+  const pad2 = valor => String(valor).padStart(2, '0');
+  return {
+    d: dias + 'D',
+    h: pad2(horas) + 'H',
+    m: pad2(minutos) + 'M',
+    s: pad2(segundos) + 'S'
+  };
+}
+function pararContadoresVendas(){
+  if (vendasTimerInterval){
+    clearInterval(vendasTimerInterval);
+    vendasTimerInterval = null;
+  }
+}
+function atualizarContadoresVendas(){
+  const pg = document.getElementById('pg-vendas');
+  if (!pg || pg.classList.contains('hidden')){
+    pararContadoresVendas();
+    return;
+  }
+  const blocos = document.querySelectorAll('#vendasLista .vneg-timer[data-desde]');
+  if (!blocos.length){
+    pararContadoresVendas();
+    return;
+  }
+  const agora = Date.now();
+  blocos.forEach(bloco => {
+    const desde = Number(bloco.dataset.desde);
+    if (!desde) return;
+    const partes = partesContadorVendas(desde, agora);
+    ['d', 'h', 'm', 's'].forEach(chave => {
+      const el = bloco.querySelector('[data-part="' + chave + '"]');
+      if (el && el.textContent !== partes[chave]) el.textContent = partes[chave];
+    });
+  });
+}
+function iniciarContadoresVendas(){
+  pararContadoresVendas();
+  const pg = document.getElementById('pg-vendas');
+  if (!pg || pg.classList.contains('hidden')) return;
+  if (!document.querySelector('#vendasLista .vneg-timer[data-desde]')) return;
+  atualizarContadoresVendas();
+  vendasTimerInterval = setInterval(atualizarContadoresVendas, 1000);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && paginaAtual() === 'vendas') atualizarContadoresVendas();
+});
+
 function renderVendas(){
   const lista = document.getElementById('vendasLista');
   if (!lista) return;
@@ -4924,15 +4997,29 @@ function renderVendas(){
   renderPerfilIndicadores();
 
   /* lista de neg\u00F3cios */
+  const agoraRender = Date.now();
   const cartao = (o, fechado) => {
     const c = CARROS.find(x => x.id === o.carro) || CARROS[0];
     const valor = totalOrc(o);
+    const mostrarTimer = !fechado && o.estado !== 'Venda conclu\u00EDda' && o.estado !== 'Perdido';
+    const desde = mostrarTimer ? marcaAtualizacaoEstado(o) : 0;
+    const tempo = mostrarTimer ? partesContadorVendas(desde, agoraRender) : null;
+    const timerHtml = mostrarTimer ? `
+      <div class="vneg-timer" data-desde="${desde}">
+        <div class="vneg-timer-head"><span class="vneg-timer-dot" aria-hidden="true"></span><span>Tempo desde &#250;ltima actualiza&#231;&#227;o</span></div>
+        <div class="vneg-timer-grid" aria-live="off">
+          <span class="vneg-tbox" data-part="d">${tempo.d}</span>
+          <span class="vneg-tbox" data-part="h">${tempo.h}</span>
+          <span class="vneg-tbox" data-part="m">${tempo.m}</span>
+          <span class="vneg-tbox" data-part="s">${tempo.s}</span>
+        </div>
+      </div>` : '';
     return `<article class="vneg${fechado ? ' fechado' : ''}" data-orc="${o.id}">
       <div class="topo">${o.carro ? '<img class="vneg-foto"' + attrFoto(c.img) + ' alt="">' : ''}
         <span class="pill pill-foto${classeEstado(o.estado)}">${o.estado}</span>
         <div><div class="nm">${o.nome}</div><div class="cr"><span class="mod">${nomeDoCarro(o)}</span><span class="tel">${fmtTel(o.tel)}</span></div></div>
         <div class="vl" data-valor="${valor}">${fmt(valor)}</div>
-      </div>
+      </div>${timerHtml}
       <div class="est"><span class="pill pill-desktop${classeEstado(o.estado)}">${o.estado}</span>
         ${fechado ? `<span class="acao"><button class="reabrir" data-etapa="Pendente" data-id="${o.id}">Reabrir</button></span>` : `<span class="acao">
           <button class="pend" data-etapa="Pendente" data-id="${o.id}" aria-pressed="${o.estado === 'Pendente'}">Marcar pendente</button>
@@ -4955,6 +5042,7 @@ function renderVendas(){
 
   /* valores dos cart\u00F5es contam de 0 at\u00E9 ao valor, como nas outras p\u00E1ginas */
   contarTabela('#vendasLista');
+  iniciarContadoresVendas();
 }
 
 /* R68: escolher um estado no seletor filtra a lista de negocios */
@@ -4975,8 +5063,10 @@ document.addEventListener('click', e => {
   if (!o) return;
   /* o mesmo bot\u00E3o desliga o pendente (volta a \u201CEm negocia\u00E7\u00E3o\u201D) */
   const alvo = b.dataset.etapa;
+  const estadoAnterior = o.estado;
   o.estado = (alvo === o.estado && alvo === 'Pendente') ? 'Em negocia\u00E7\u00E3o'
            : (alvo === o.estado && alvo === 'Em negocia\u00E7\u00E3o') ? 'Pendente' : alvo;
+  if (o.estado !== estadoAnterior) o.estadoAtualizadoEm = Date.now();
   guardarOrc();
   renderVendas();
   renderTabelaOrc();
@@ -6450,6 +6540,7 @@ function prepararEnvio(){
       entrada: entrada,
       desc: desc,
       data: Date.now(),
+      estadoAtualizadoEm: Date.now(),
       estado: 'Pendente',
       enviado: temRede(),
       reenvios: 0,
@@ -6899,7 +6990,9 @@ document.getElementById('odGuardar').addEventListener('click', () => {
   orc.preco   = preco;
   orc.entrada = entrada;
   orc.desc    = desc;
-  orc.estado  = document.getElementById('odEstadoInp').value;
+  const novoEstadoOrc = document.getElementById('odEstadoInp').value;
+  if (orc.estado !== novoEstadoOrc) orc.estadoAtualizadoEm = Date.now();
+  orc.estado  = novoEstadoOrc;
 
   guardarOrc();
   renderTabelaOrc();
@@ -8171,7 +8264,7 @@ const T = {
     'Vendas fechadas':'Closed sales','Estado de Vendas':'Sales status','Desde o in\u00EDcio':'Since the beginning',
     'Convers\u00E3o global':'Overall conversion','Contactos captados':'Captured contacts','Or\u00E7amentos enviados':'Quotes sent',
     'Vendas conclu\u00EDdas':'Completed sales','Valor em negocia\u00E7\u00E3o':'Value in negotiation',
-    'Marcar pendente':'Mark pending',
+    'Marcar pendente':'Mark pending','Tempo desde \u00FAltima actualiza\u00E7\u00E3o':'Time since last update',
     'Enviar Or\u00E7amento':'Send Quote','Email do Cliente':'Customer email',
     'Enviar por email':'Send by email','WhatsApp ou email \u00B7 com todos os valores':'WhatsApp or email \u00B7 with all values',
     'Enviar por WhatsApp':'Send via WhatsApp','Criar Or\u00E7amento':'Create Quote','Guardar Modelo':'Save Vehicle',
@@ -8218,7 +8311,7 @@ const T = {
     'Vendas fechadas':'Ventes conclues','Estado de Vendas':'\u00C9tat des ventes','Desde o in\u00EDcio':'Depuis le d\u00E9but',
     'Convers\u00E3o global':'Conversion globale','Contactos captados':'Contacts captur\u00E9s','Or\u00E7amentos enviados':'Devis envoy\u00E9s',
     'Vendas conclu\u00EDdas':'Ventes conclues','Valor em negocia\u00E7\u00E3o':'Valeur en n\u00E9gociation',
-    'Marcar pendente':'Marquer en attente',
+    'Marcar pendente':'Marquer en attente','Tempo desde \u00FAltima actualiza\u00E7\u00E3o':'Temps depuis la derni\u00E8re mise \u00E0 jour',
     'Enviar por WhatsApp':'Envoyer par WhatsApp','Criar Or\u00E7amento':'Cr\u00E9er un devis','Guardar Modelo':'Enregistrer le v\u00E9hicule',
     'Guardar Altera\u00E7\u00F5es':'Enregistrer','Guardar Dados':'Enregistrer','Cancelar':'Annuler',
     'Eliminar':'Supprimer','Editar':'Modifier','Ver':'Voir','Remover':'Retirer','Fechar':'Fermer','Voltar':'Retour',
@@ -8262,7 +8355,7 @@ const T = {
     'Vendas fechadas':'Abgeschlossene Verk\u00E4ufe','Estado de Vendas':'Verkaufsstatus','Desde o in\u00EDcio':'Seit Beginn',
     'Convers\u00E3o global':'Gesamtkonversion','Contactos captados':'Erfasste Kontakte','Or\u00E7amentos enviados':'Gesendete Angebote',
     'Vendas conclu\u00EDdas':'Abgeschlossene Verk\u00E4ufe','Valor em negocia\u00E7\u00E3o':'Wert in Verhandlung',
-    'Marcar pendente':'Als ausstehend markieren',
+    'Marcar pendente':'Als ausstehend markieren','Tempo desde \u00FAltima actualiza\u00E7\u00E3o':'Zeit seit letzter Aktualisierung',
     'Enviar por WhatsApp':'\u00DCber WhatsApp senden','Criar Or\u00E7amento':'Angebot erstellen','Guardar Modelo':'Fahrzeug speichern',
     'Guardar Altera\u00E7\u00F5es':'\u00C4nderungen speichern','Guardar Dados':'Speichern','Cancelar':'Abbrechen',
     'Eliminar':'L\u00F6schen','Editar':'Bearbeiten','Ver':'Ansehen','Remover':'Entfernen','Fechar':'Schlie\u00DFen','Voltar':'Zur\u00FCck',
@@ -8306,7 +8399,7 @@ const T = {
     'Vendas fechadas':'\u5DF2\u5B8C\u6210\u9500\u552E','Estado de Vendas':'\u9500\u552E\u72B6\u6001','Desde o in\u00EDcio':'\u81EA\u5F00\u59CB',
     'Convers\u00E3o global':'\u6574\u4F53\u8F6C\u5316\u7387','Contactos captados':'\u83B7\u53D6\u7684\u8054\u7CFB\u4EBA','Or\u00E7amentos enviados':'\u5DF2\u53D1\u9001\u62A5\u4EF7\u5355',
     'Vendas conclu\u00EDdas':'\u5DF2\u5B8C\u6210\u9500\u552E','Valor em negocia\u00E7\u00E3o':'\u8C08\u5224\u4E2D\u91D1\u989D',
-    'Marcar pendente':'\u6807\u8BB0\u4E3A\u5F85\u5904\u7406',
+    'Marcar pendente':'\u6807\u8BB0\u4E3A\u5F85\u5904\u7406','Tempo desde \u00FAltima actualiza\u00E7\u00E3o':'\u8DDD\u4E0A\u6B21\u66F4\u65B0\u65F6\u95F4',
     'Enviar por WhatsApp':'\u901A\u8FC7 WhatsApp \u53D1\u9001','Criar Or\u00E7amento':'\u521B\u5EFA\u62A5\u4EF7\u5355','Guardar Modelo':'\u4FDD\u5B58\u8F66\u8F86',
     'Guardar Altera\u00E7\u00F5es':'\u4FDD\u5B58\u4FEE\u6539','Guardar Dados':'\u4FDD\u5B58','Cancelar':'\u53D6\u6D88',
     'Eliminar':'\u5220\u9664','Editar':'\u7F16\u8F91','Ver':'\u67E5\u770B','Remover':'\u79FB\u9664','Fechar':'\u5173\u95ED','Voltar':'\u8FD4\u56DE',
