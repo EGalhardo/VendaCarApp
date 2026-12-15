@@ -767,6 +767,7 @@
   .car{
     background:#fff;border:1px solid var(--gray-line);border-radius:var(--radius);overflow:hidden;
     cursor:pointer;transition:box-shadow .15s,transform .15s;box-shadow:0 1px 2px rgba(30,50,40,.04);
+    display:flex;flex-direction:column;
   }
   .car:hover{box-shadow:0 10px 24px rgba(30,60,45,.12);transform:translateY(-2px)}
   .car .ph{position:relative;aspect-ratio:4/3;background:#eceeed;overflow:hidden}
@@ -810,10 +811,16 @@
     display:flex;align-items:center;justify-content:center;gap:7px;
   }
   .btn.danger-solid:hover{background:#c94b47;border-color:#bb433f}
-  .car .bd{padding:12px 13px 14px}
+  .car .bd{padding:12px 13px 14px;display:flex;flex-direction:column;flex:1}
   .car .nm{font-size:13.5px;font-weight:700;color:#333d3a;line-height:1.25}
   .car .mt{font-size:11px;color:var(--muted-2);margin-top:2px}
-  .car .pr{font-size:14px;font-weight:700;color:var(--green-ink);margin-top:7px}
+  .car .car-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto;padding-top:7px}
+  .car .pr{font-size:14px;font-weight:700;color:var(--green-ink);margin-top:0;min-width:0}
+  .car .car-qtd{
+    font-size:11.5px;font-weight:700;color:var(--muted);background:#f4f7f5;border:1px solid #e3ebe6;
+    border-radius:999px;padding:2px 8px;line-height:1.35;white-space:nowrap;flex:0 0 auto;
+  }
+  .car .car-qtd.zero{color:#c0392b;background:#fdecea;border-color:#f5d5d1}
   .empty{
     grid-column:1/-1;background:#fff;border:1px dashed #dbe4e0;border-radius:var(--radius);
     padding:46px;text-align:center;color:var(--muted-2);font-size:13px;
@@ -1065,6 +1072,7 @@
   }
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .grid4{display:grid;grid-template-columns:1fr 1fr 1.35fr 0.65fr;gap:14px}
   .fg{margin-bottom:15px}
   select.inp{
     appearance:none;-webkit-appearance:none;cursor:pointer;
@@ -1362,6 +1370,8 @@
   html[data-tema="escuro"] .conf-box b{color:#e2a79c}
   html[data-tema="escuro"] .ic-danger{background:#2e1418!important}
   html[data-tema="escuro"] .car .nm{color:#ffffff}
+  html[data-tema="escuro"] .car .car-qtd{background:#071528;border-color:#17375e;color:#9fb2cb}
+  html[data-tema="escuro"] .car .car-qtd.zero{background:#2e1418;border-color:#4a2027;color:#f1897c}
   html[data-tema="escuro"] .empty{background:#040d1f;border:1px dashed #17375e}
   html[data-tema="escuro"] .panel{background:#040d1f}
   html[data-tema="escuro"] .hero{background:#071a2e}
@@ -1607,7 +1617,9 @@
     .car .bd{padding:9px 10px 11px}
     .car .nm{font-size:12.5px}
     .car .mt{font-size:10px}
-    .car .pr{font-size:12.5px;margin-top:5px}
+    .car .car-foot{padding-top:5px;gap:5px;align-items:center;flex-wrap:wrap}
+    .car .pr{font-size:12px;margin-top:0}
+    .car .car-qtd{font-size:10px;padding:1.5px 6px}
     .empty{padding:34px 16px;font-size:12px}
 
     .detail,.quote,.orc-detail{grid-template-columns:1fr;gap:16px}
@@ -1779,7 +1791,7 @@
     .modal .foot .btn{height:48px;min-height:48px;font-size:15px;border-radius:11px;
                       flex:0 0 auto;width:100%;padding:0 14px}
     .modal .foot .btn.ghost{height:46px;min-height:46px;font-size:14.5px;flex:0 0 auto;width:100%}
-    .grid3,.grid2{grid-template-columns:1fr;gap:0}
+    .grid4,.grid3,.grid2{grid-template-columns:1fr;gap:0}
     .ups{grid-template-columns:repeat(4,1fr)}
     .avatar-prev{width:56px;height:56px;font-size:17px}
     .avatar-acoes .btn{height:36px;width:auto}
@@ -3107,7 +3119,7 @@ setTimeout(function(){
       <div class="fg"><p class="lbl">Ano</p><select class="inp" id="fAno"><option value="">Ano...</option></select></div>
     </div>
 
-    <div class="grid3">
+    <div class="grid4">
       <div class="fg">
         <p class="lbl">Tipo</p>
         <select class="inp" id="fTipo">
@@ -3117,6 +3129,7 @@ setTimeout(function(){
       </div>
       <div class="fg"><p class="lbl">Cor</p><input class="inp" id="fCor" placeholder="Ex: Branco" autocomplete="off"></div>
       <div class="fg"><p class="lbl">Pre&#231;o (Kz)</p><input class="inp" id="fPreco" placeholder="0 Kz" inputmode="numeric"></div>
+      <div class="fg"><p class="lbl">Qtd</p><input class="inp" id="fQtd" type="number" min="0" max="9999" step="1" placeholder="1" inputmode="numeric" autocomplete="off"></div>
     </div>
 
     <div class="sep-lbl">Dados da Loja <span>aparecem no or&#231;amento enviado</span></div>
@@ -3495,7 +3508,7 @@ const VIDEO_EV9 = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1
    ================================================================== */
 const CURADOS = [
   { id:'kiaev9', nome:'Kia EV9 2026', tipo:'Novo \u00B7 2026 \u00B7 Azul', cat:'Novo',
-    preco:30000000, desc:0,
+    preco:30000000, desc:0, qtd:1,
     img:FOTOS_EV9[0],
     fotos:FOTOS_EV9.slice(),
     videos:[VIDEO_EV9] }
@@ -3525,7 +3538,48 @@ function curarCatalogo(){
       CARROS.push(Object.assign({}, k, { fotos: k.fotos.slice(), videos: k.videos.slice() }));
     }
   });
+  normalizarQtdCarros();
   CURADOS_OK = true;
+}
+
+function qtdCarro(carro){
+  if (!carro || carro.qtd === undefined || carro.qtd === null || carro.qtd === '') return 1;
+  const valor = Number(carro.qtd);
+  return Number.isFinite(valor) && valor >= 0 ? Math.floor(valor) : 1;
+}
+
+function normalizarQtdCarros(){
+  if (!Array.isArray(CARROS)) return;
+  CARROS.forEach(carro => {
+    if (!carro) return;
+    carro.qtd = qtdCarro(carro);
+  });
+}
+
+function atualizarEstoquePorEstado(orc, estadoAnterior, novoEstado){
+  if (!orc || estadoAnterior === novoEstado) return false;
+  const entrouVendido = estadoAnterior !== 'Venda conclu\u00EDda' && novoEstado === 'Venda conclu\u00EDda';
+  const saiuVendido   = estadoAnterior === 'Venda conclu\u00EDda' && novoEstado !== 'Venda conclu\u00EDda';
+  if (!entrouVendido && !saiuVendido) return false;
+  const carro = CARROS.find(item => item && String(item.id) === String(orc.carro));
+  if (!carro) return false;
+  const atualQtd = qtdCarro(carro);
+  if (entrouVendido){
+    if (atualQtd > 0){
+      carro.qtd = atualQtd - 1;
+      orc.estoqueBaixado = true;
+    } else {
+      orc.estoqueBaixado = false;
+      return false;
+    }
+  } else {
+    if (orc.estoqueBaixado !== true) return false;
+    carro.qtd = atualQtd + 1;
+    orc.estoqueBaixado = false;
+  }
+  guardar();
+  if (typeof renderGrid === 'function') renderGrid();
+  return true;
 }
 
 /* ao gravar, as fotos e o v\u00EDdeo dos registos do ficheiro n\u00E3o ocupam espa\u00E7o
@@ -5055,6 +5109,7 @@ document.addEventListener('click', e => {
   o.estado = (alvo === o.estado && alvo === 'Pendente') ? 'Em negocia\u00E7\u00E3o'
            : (alvo === o.estado && alvo === 'Em negocia\u00E7\u00E3o') ? 'Pendente' : alvo;
   if (o.estado !== estadoAnterior) o.estadoAtualizadoEm = Date.now();
+  atualizarEstoquePorEstado(o, estadoAnterior, o.estado);
   guardarOrc();
   renderVendas();
   renderTabelaOrc();
@@ -5194,7 +5249,9 @@ function renderGrid(){
     return;
   }
 
-  grid.innerHTML = lista.map(c => `
+  grid.innerHTML = lista.map(c => {
+    const qtd = qtdCarro(c);
+    return `
     <article class="car" data-car="${c.id}">
       <div class="ph">
         <img${attrFoto(c.img, 'alt="' + c.nome + '" loading="lazy"')}>
@@ -5210,9 +5267,13 @@ function renderGrid(){
       <div class="bd">
         <div class="nm">${c.nome}</div>
         <div class="mt">${c.tipo}</div>
-        <div class="pr" data-valor="${c.preco}">${fmt(c.preco)}</div>
+        <div class="car-foot">
+          <div class="pr" data-valor="${c.preco}">${fmt(c.preco)}</div>
+          <span class="car-qtd${qtd === 0 ? ' zero' : ''}">${qtd} Qtd</span>
+        </div>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
   contagemCards();
 }
@@ -5652,6 +5713,7 @@ function abrirNovoModelo(){
   document.getElementById('fTipo').value = filtro === 'Todos' ? '' : filtro;
   document.getElementById('fCor').value = '';
   document.getElementById('fPreco').value = '';
+  document.getElementById('fQtd').value = '1';
   carregarLoja();
   document.getElementById('fLojaDados').value = LOJA.dados;
   document.getElementById('fLojaZap').value   = mascaraZap(LOJA.zap);
@@ -5679,6 +5741,7 @@ function abrirEdicaoModelo(id){
   document.getElementById('fTipo').value = ['Novo','Usado','Semi-usado'].includes(dados.tipo) ? dados.tipo : '';
   document.getElementById('fCor').value = dados.cor;
   document.getElementById('fPreco').value = fmt(c.preco);
+  document.getElementById('fQtd').value = String(qtdCarro(c));
   carregarLoja();
   document.getElementById('fLojaDados').value = LOJA.dados;
   document.getElementById('fLojaZap').value = mascaraZap(LOJA.zap);
@@ -5698,6 +5761,12 @@ function abrirEdicaoModelo(id){
     el.value = d ? Number(d).toLocaleString('en-US') + ' Kz' : '';
   });
 });
+const fQtdEl = document.getElementById('fQtd');
+if (fQtdEl){
+  fQtdEl.addEventListener('input', () => {
+    fQtdEl.value = fQtdEl.value.replace(/\D/g, '').slice(0, 4);
+  });
+}
 
 /* m\u00E1scara 9XX XXX XXX nos campos de WhatsApp */
 function mascaraZap(valor){
@@ -5727,6 +5796,9 @@ document.getElementById('btnGuardarModelo').addEventListener('click', () => {
   const tipo   = document.getElementById('fTipo').value;
   const cor    = document.getElementById('fCor').value.trim().replace(/\s+/g, ' ') || '\u2014';
   const preco  = num(document.getElementById('fPreco').value);
+  const qtdEl  = document.getElementById('fQtd');
+  const qtdRaw = qtdEl ? qtdEl.value.trim() : '';
+  const qtd    = qtdRaw === '' ? 1 : Number(qtdRaw);
   const desc   = 0;   /* R64: o desconto a vista vive no orcamento, nunca no catalogo */
 
   if (!marca)  return mostrarAviso('avisoModelo', 'Indique a marca do carro.', document.getElementById('fMarca'));
@@ -5736,6 +5808,8 @@ document.getElementById('btnGuardarModelo').addEventListener('click', () => {
   if (preco < 3000000)
     return mostrarAviso('avisoModelo', 'O pre\u00E7o tem de ser pelo menos 3,000,000 Kz (m\u00EDnimo da app).',
                         document.getElementById('fPreco'));
+  if (!Number.isInteger(qtd) || qtd < 0)
+    return mostrarAviso('avisoModelo', 'Indique uma quantidade v\u00E1lida (0 ou mais).', qtdEl);
 
   const carroExistente = idEdicao !== null ? CARROS.find(c => c && c.id === idEdicao) : null;
   if (idEdicao !== null && !carroExistente){
@@ -5751,7 +5825,7 @@ document.getElementById('btnGuardarModelo').addEventListener('click', () => {
     marca, modelo, ano, cor,
     nome: marca + ' ' + modelo + ' ' + ano,
     tipo: tipo + ' \u00B7 ' + ano + ' \u00B7 ' + cor,
-    cat: tipo, preco, desc
+    cat: tipo, preco, desc, qtd
   };
   if (fotosSemAlteracao){
     dadosCarro.img = carroExistente.img;
@@ -6977,9 +7051,11 @@ document.getElementById('odGuardar').addEventListener('click', () => {
   orc.preco   = preco;
   orc.entrada = entrada;
   orc.desc    = desc;
+  const estadoAnterior = orc.estado;
   const novoEstadoOrc = document.getElementById('odEstadoInp').value;
-  if (orc.estado !== novoEstadoOrc) orc.estadoAtualizadoEm = Date.now();
+  if (estadoAnterior !== novoEstadoOrc) orc.estadoAtualizadoEm = Date.now();
   orc.estado  = novoEstadoOrc;
+  atualizarEstoquePorEstado(orc, estadoAnterior, novoEstadoOrc);
 
   guardarOrc();
   renderTabelaOrc();
@@ -7503,7 +7579,7 @@ function adotarDadosDeOutroSeparador(){
   try{
     const rawC = lsGet(STORAGE_KEY);
     const arr = rawC ? JSON.parse(rawC) : null;
-    if (Array.isArray(arr) && arr.length) CARROS = arr;
+    if (Array.isArray(arr) && arr.length){ CARROS = arr; normalizarQtdCarros(); }
   }catch(e){}
   try{
     const rawO = lsGet(ORC_KEY);
