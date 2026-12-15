@@ -5009,7 +5009,7 @@ function renderVendas(){
     const tempo = mostrarTimer ? partesContadorVendas(desde, agoraRender) : null;
     const timerHtml = mostrarTimer ? `
       <div class="vneg-timer" data-desde="${desde}">
-        <div class="vneg-timer-head"><span class="vneg-timer-dot" aria-hidden="true"></span><span>&#218;ltima actualiza&#231;&#227;o</span></div>
+        <div class="vneg-timer-head"><span class="vneg-timer-dot" aria-hidden="true"></span><span>&#218;ltima Negocia&#231;&#227;o</span></div>
         <div class="vneg-timer-grid" aria-live="off">
           <span class="vneg-tbox"><span data-part="d">${tempo.d}</span><strong>D</strong></span>
           <span class="vneg-tbox"><span data-part="h">${tempo.h}</span><strong>H</strong></span>
@@ -8267,7 +8267,7 @@ const T = {
     'Vendas fechadas':'Closed sales','Estado de Vendas':'Sales status','Desde o in\u00EDcio':'Since the beginning',
     'Convers\u00E3o global':'Overall conversion','Contactos captados':'Captured contacts','Or\u00E7amentos enviados':'Quotes sent',
     'Vendas conclu\u00EDdas':'Completed sales','Valor em negocia\u00E7\u00E3o':'Value in negotiation',
-    'Marcar pendente':'Mark pending','\u00DAltima actualiza\u00E7\u00E3o':'Last update',
+    'Marcar pendente':'Mark pending','\u00DAltima Negocia\u00E7\u00E3o':'Last negotiation',
     'Enviar Or\u00E7amento':'Send Quote','Email do Cliente':'Customer email',
     'Enviar por email':'Send by email','WhatsApp ou email \u00B7 com todos os valores':'WhatsApp or email \u00B7 with all values',
     'Enviar por WhatsApp':'Send via WhatsApp','Criar Or\u00E7amento':'Create Quote','Guardar Modelo':'Save Vehicle',
@@ -8314,7 +8314,7 @@ const T = {
     'Vendas fechadas':'Ventes conclues','Estado de Vendas':'\u00C9tat des ventes','Desde o in\u00EDcio':'Depuis le d\u00E9but',
     'Convers\u00E3o global':'Conversion globale','Contactos captados':'Contacts captur\u00E9s','Or\u00E7amentos enviados':'Devis envoy\u00E9s',
     'Vendas conclu\u00EDdas':'Ventes conclues','Valor em negocia\u00E7\u00E3o':'Valeur en n\u00E9gociation',
-    'Marcar pendente':'Marquer en attente','\u00DAltima actualiza\u00E7\u00E3o':'Derni\u00E8re mise \u00E0 jour',
+    'Marcar pendente':'Marquer en attente','\u00DAltima Negocia\u00E7\u00E3o':'Derni\u00E8re n\u00E9gociation',
     'Enviar por WhatsApp':'Envoyer par WhatsApp','Criar Or\u00E7amento':'Cr\u00E9er un devis','Guardar Modelo':'Enregistrer le v\u00E9hicule',
     'Guardar Altera\u00E7\u00F5es':'Enregistrer','Guardar Dados':'Enregistrer','Cancelar':'Annuler',
     'Eliminar':'Supprimer','Editar':'Modifier','Ver':'Voir','Remover':'Retirer','Fechar':'Fermer','Voltar':'Retour',
@@ -8358,7 +8358,7 @@ const T = {
     'Vendas fechadas':'Abgeschlossene Verk\u00E4ufe','Estado de Vendas':'Verkaufsstatus','Desde o in\u00EDcio':'Seit Beginn',
     'Convers\u00E3o global':'Gesamtkonversion','Contactos captados':'Erfasste Kontakte','Or\u00E7amentos enviados':'Gesendete Angebote',
     'Vendas conclu\u00EDdas':'Abgeschlossene Verk\u00E4ufe','Valor em negocia\u00E7\u00E3o':'Wert in Verhandlung',
-    'Marcar pendente':'Als ausstehend markieren','\u00DAltima actualiza\u00E7\u00E3o':'Letzte Aktualisierung',
+    'Marcar pendente':'Als ausstehend markieren','\u00DAltima Negocia\u00E7\u00E3o':'Letzte Verhandlung',
     'Enviar por WhatsApp':'\u00DCber WhatsApp senden','Criar Or\u00E7amento':'Angebot erstellen','Guardar Modelo':'Fahrzeug speichern',
     'Guardar Altera\u00E7\u00F5es':'\u00C4nderungen speichern','Guardar Dados':'Speichern','Cancelar':'Abbrechen',
     'Eliminar':'L\u00F6schen','Editar':'Bearbeiten','Ver':'Ansehen','Remover':'Entfernen','Fechar':'Schlie\u00DFen','Voltar':'Zur\u00FCck',
@@ -8402,7 +8402,7 @@ const T = {
     'Vendas fechadas':'\u5DF2\u5B8C\u6210\u9500\u552E','Estado de Vendas':'\u9500\u552E\u72B6\u6001','Desde o in\u00EDcio':'\u81EA\u5F00\u59CB',
     'Convers\u00E3o global':'\u6574\u4F53\u8F6C\u5316\u7387','Contactos captados':'\u83B7\u53D6\u7684\u8054\u7CFB\u4EBA','Or\u00E7amentos enviados':'\u5DF2\u53D1\u9001\u62A5\u4EF7\u5355',
     'Vendas conclu\u00EDdas':'\u5DF2\u5B8C\u6210\u9500\u552E','Valor em negocia\u00E7\u00E3o':'\u8C08\u5224\u4E2D\u91D1\u989D',
-    'Marcar pendente':'\u6807\u8BB0\u4E3A\u5F85\u5904\u7406','\u00DAltima actualiza\u00E7\u00E3o':'\u4E0A\u6B21\u66F4\u65B0',
+    'Marcar pendente':'\u6807\u8BB0\u4E3A\u5F85\u5904\u7406','\u00DAltima Negocia\u00E7\u00E3o':'\u4E0A\u6B21\u8C08\u5224',
     'Enviar por WhatsApp':'\u901A\u8FC7 WhatsApp \u53D1\u9001','Criar Or\u00E7amento':'\u521B\u5EFA\u62A5\u4EF7\u5355','Guardar Modelo':'\u4FDD\u5B58\u8F66\u8F86',
     'Guardar Altera\u00E7\u00F5es':'\u4FDD\u5B58\u4FEE\u6539','Guardar Dados':'\u4FDD\u5B58','Cancelar':'\u53D6\u6D88',
     'Eliminar':'\u5220\u9664','Editar':'\u7F16\u8F91','Ver':'\u67E5\u770B','Remover':'\u79FB\u9664','Fechar':'\u5173\u95ED','Voltar':'\u8FD4\u56DE',
