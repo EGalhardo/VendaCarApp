@@ -2098,7 +2098,16 @@
     #tblClientes .btn-agendar-cli-mobile{display:inline-flex;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0;border-radius:50%}
     #tblClientes .btn-agendar-cli-mobile svg{width:16px;height:16px}
   }
+  /* R158 · Perfil: seis indicadores numa grelha equilibrada em todos os ecrãs. */
+  #pg-perfil .stat-grid.perfil-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:900px){
+    #pg-perfil .stat-grid.perfil-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  }
   @media (max-width:380px){
+    #pg-perfil .stat-grid.perfil-stat-grid{gap:9px}
+    #pg-perfil .stat-grid.perfil-stat-grid .stat-card{padding:12px}
+    #pg-perfil .stat-grid.perfil-stat-grid .stat-card .n{font-size:20px}
+    #pg-perfil .stat-grid.perfil-stat-grid .stat-card .l{font-size:11px}
     #pg-clientes .page-head .sub{font-size:10.5px}
     #btnNovoLembrete{width:44px;min-width:44px;height:44px;padding:0;gap:0;border-radius:12px;font-size:0}
     #btnNovoLembrete .btn-novo-lembrete-label{display:none}
@@ -2796,7 +2805,7 @@ setTimeout(function(){
       <div class="page-head">
         <div><p class="sub">Dados da loja e prefer&#234;ncias</p></div>
       </div>
-      <div class="stat-grid">
+      <div class="stat-grid perfil-stat-grid">
         <div class="stat-card link" data-perfil="estoque" role="button" tabindex="0" title="Ver carros no estoque">
           <span class="go">&#8250;</span>
           <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></div>
@@ -2816,6 +2825,16 @@ setTimeout(function(){
           <span class="go">&#8250;</span>
           <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-6.6 7.6V19l-4.8 2v-9.4z"/></svg></div>
           <div class="n" id="stVendas">0</div><div class="l">Vendas conclu&#237;das</div>
+        </div>
+        <div class="stat-card link" data-perfil="negociacao" role="button" tabindex="0" title="Ver negocia&#231;&#245;es em curso">
+          <span class="go">&#8250;</span>
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.6L3 21l1.8-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
+          <div class="n" id="stNegociacao">0</div><div class="l">Em negocia&#231;&#227;o</div>
+        </div>
+        <div class="stat-card link" data-perfil="lembretes" role="button" tabindex="0" title="Ver lembretes">
+          <span class="go">&#8250;</span>
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 9h18M12 13v3l2 1"/></svg></div>
+          <div class="n" id="stLembretes">0</div><div class="l">Lembretes</div>
         </div>
       </div>
       <div class="tbl-wrap">
@@ -4099,6 +4118,13 @@ function linhaLoja(){
 /* refer\u00EAncia de mercado usada nos pre\u00E7os (Luanda, nov/2026) */
 const PRECOS_REF = 'Mercado de Luanda \u00B7 nov/2026 \u00B7 c\u00E2mbio \u2248 917 Kz/USD';
 
+function renderPerfilIndicadores(){
+  const negociacao=document.getElementById('stNegociacao');
+  const lembretes=document.getElementById('stLembretes');
+  if(negociacao)negociacao.textContent=String(Array.isArray(ORCAMENTOS)?ORCAMENTOS.filter(o=>o&&o.estado==='Em negociação').length:0);
+  if(lembretes)lembretes.textContent=String(Array.isArray(LEMBRETES)?LEMBRETES.filter(r=>r&&r.estado!=='concluido').length:0);
+}
+
 function renderPerfilLoja(){
   const pr = document.getElementById('perfilPrecos');
   if (pr) pr.textContent = PRECOS_REF;
@@ -4108,6 +4134,7 @@ function renderPerfilLoja(){
   if (d) d.textContent = LOJA.dados.trim() || '\u2014 n\u00E3o preenchido \u2014';
   if (z) z.textContent = zapLoja() || '\u2014 n\u00E3o preenchido \u2014';
   if (em) em.textContent = (LOJA.email || '').trim() || '\u2014 n\u00E3o preenchido \u2014';
+  renderPerfilIndicadores();
   renderPerfilPlano();
 }
 
@@ -4703,6 +4730,7 @@ function sincronizarSub(){
 
 function ir(page){
   PAGES.forEach(p => document.getElementById('pg-' + p).classList.toggle('hidden', p !== page));
+  if (page === 'perfil' && typeof renderPerfilIndicadores === 'function') renderPerfilIndicadores();
   if (page === 'planos' && typeof renderPerfilPlano === 'function') renderPerfilPlano();
 
   document.getElementById('barTitle').textContent = TITLES[page][0];
@@ -4893,6 +4921,7 @@ function renderVendas(){
   document.querySelectorAll('[data-cnt="vendas"]').forEach(el => el.textContent = f.vendas);
   const stv = document.getElementById('stVendas');
   if (stv) stv.textContent = f.vendas;
+  renderPerfilIndicadores();
 
   /* lista de neg\u00F3cios */
   const cartao = (o, fechado) => {
@@ -6697,19 +6726,28 @@ function renderTabelaOrc(){
 }
 
 /* atalhos do Perfil: cada cart\u00E3o abre a p\u00E1gina respetiva */
+function abrirAtalhoPerfil(card){
+  const tipo=card.dataset.perfil;
+  const destino={estoque:'modelos',orcs:'listaorc',clientes:'clientes',vendas:'vendas',negociacao:'vendas',lembretes:'clientes'}[tipo];
+  if(!destino)return;
+  if(tipo==='negociacao'){
+    filtroEstadoVendas='Em negociação';
+    const filtro=document.getElementById('filtroEstadoVendas');if(filtro)filtro.value=filtroEstadoVendas;
+  }
+  if(tipo==='lembretes')lembretesFiltro='todos';
+  ir(destino);
+  if(tipo==='lembretes')renderLembretes();
+}
 document.getElementById('pg-perfil').addEventListener('click', e => {
   const c = e.target.closest('.stat-card[data-perfil]');
-  if (!c) return;
-  const destino = { estoque:'modelos', orcs:'listaorc', clientes:'clientes', vendas:'vendas' }[c.dataset.perfil];
-  if (destino) ir(destino);
+  if (c) abrirAtalhoPerfil(c);
 });
 document.getElementById('pg-perfil').addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const c = e.target.closest('.stat-card[data-perfil]');
   if (!c) return;
   e.preventDefault();
-  const destino = { estoque:'modelos', orcs:'listaorc', clientes:'clientes', vendas:'vendas' }[c.dataset.perfil];
-  if (destino) ir(destino);
+  abrirAtalhoPerfil(c);
 });
 
 /* ==========================================================
@@ -7144,6 +7182,7 @@ function renderColunaProximoLembrete(){
 }
 function renderLembretes(){
   renderIndicadorLembretesAtivos();
+  renderPerfilIndicadores();
   const box=document.getElementById('listaLembretes');if(!box)return;
   const hoje=chaveDataLocal(new Date()),ativos=LEMBRETES.filter(r=>r.estado!=='concluido');
   const n={hoje:ativos.filter(r=>r.data===hoje).length,atrasados:ativos.filter(r=>r.data<hoje).length,proximos:ativos.filter(r=>r.data>hoje).length};
@@ -8298,6 +8337,9 @@ const T = {
 
 /* R136 · traduções dos lembretes locais (a app não pede permissões do navegador) */
 Object.assign(T.en, {
+  "Lembretes": "Reminders",
+  "Ver negociações em curso": "View deals in negotiation",
+  "Ver lembretes": "View reminders",
   "Acompanhe clientes e próximos contactos": "Track customers and upcoming follow-ups",
   "Novo lembrete": "New reminder",
   "Lembretes hoje": "Reminders today",
@@ -8360,6 +8402,9 @@ Object.assign(T.en, {
   "orç.": "quotes"
 });
 Object.assign(T.fr, {
+  "Lembretes": "Rappels",
+  "Ver negociações em curso": "Voir les négociations en cours",
+  "Ver lembretes": "Voir les rappels",
   "Acompanhe clientes e próximos contactos": "Suivez vos clients et les prochains rappels",
   "Novo lembrete": "Nouveau rappel",
   "Lembretes hoje": "Rappels du jour",
@@ -8422,6 +8467,9 @@ Object.assign(T.fr, {
   "orç.": "devis"
 });
 Object.assign(T.de, {
+  "Lembretes": "Erinnerungen",
+  "Ver negociações em curso": "Verhandlungen anzeigen",
+  "Ver lembretes": "Erinnerungen anzeigen",
   "Acompanhe clientes e próximos contactos": "Kunden und nächste Kontakte im Blick behalten",
   "Novo lembrete": "Neue Erinnerung",
   "Lembretes hoje": "Erinnerungen heute",
@@ -8484,6 +8532,9 @@ Object.assign(T.de, {
   "orç.": "Angebote"
 });
 Object.assign(T.zh, {
+  "Lembretes": "提醒",
+  "Ver negociações em curso": "查看谈判中的交易",
+  "Ver lembretes": "查看提醒",
   "Acompanhe clientes e próximos contactos": "跟进客户与后续联系",
   "Novo lembrete": "新建提醒",
   "Lembretes hoje": "今日提醒",
