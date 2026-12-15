@@ -386,8 +386,6 @@
   .etapa.q .p{color:#b3730f}
   .etapa.q .p i{background:#e0a03a}
   .etapa:last-child{background:transparent;border-color:#d3ecd6}
-  .funil-base{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:11.5px;color:var(--muted-2);flex-wrap:wrap}
-  .funil-base b{color:var(--green-ink);font-weight:800}
   /* R74: o funil subiu para o Automovel \u2014 a lista de carros ganha um titulo proprio */
   .sec-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
   .sec-head h3{font-size:14px;font-weight:800;color:#2b3532}
@@ -422,7 +420,7 @@
   .vneg .cr{font-size:11.5px;color:var(--muted-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vneg .cr span+span::before{content:" \00B7  "}
   .vneg .vl{margin-left:auto;font-size:13px;font-weight:800;color:var(--green-ink);white-space:nowrap}
-  .funil-tot{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:10px;
+  .funil-tot{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:13px;
              font-size:12px;font-weight:700;color:var(--muted-2)}
   .funil-tot b{font-size:15px;font-weight:800;color:var(--green-ink);letter-spacing:-.2px}
   html[data-tema="escuro"] .funil-tot{color:#93a7c4}
@@ -473,8 +471,6 @@
   html[data-tema="escuro"] .etapa .p{color:#63dc92}
   html[data-tema="escuro"] .etapa.q .p{color:#e7c276}
   html[data-tema="escuro"] .etapa:last-child{background:transparent;border-color:#0a3b30}
-  html[data-tema="escuro"] .funil-base{color:#93a7c4}
-  html[data-tema="escuro"] .funil-base b{color:#63dc92}
   html[data-tema="escuro"] .vendas-head h3{color:#fff}
   html[data-tema="escuro"] .vendas-tot span{background:transparent;border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .vendas-tot b{color:#eaf1fb}
@@ -516,8 +512,7 @@
     .etapa .l{font-size:10.5px;margin-top:2px;line-height:1.2;min-height:25px}
     .etapa .pb{display:none}
     .etapa .p{margin-top:4px;font-size:9.5px}
-    .funil-base{margin-top:9px;font-size:10px;line-height:1.3}
-    .funil-tot{margin-top:6px;font-size:11px}
+    .funil-tot{margin-top:9px;font-size:11px}
     .funil-tot b{font-size:12.5px}
     .vendas-head{flex-wrap:wrap;margin-bottom:9px}
     .vendas-tot{margin-left:0;width:100%;gap:6px}
@@ -817,10 +812,9 @@
   .car .car-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto;padding-top:7px}
   .car .pr{font-size:14px;font-weight:700;color:var(--green-ink);margin-top:0;min-width:0}
   .car .car-qtd{
-    font-size:11.5px;font-weight:700;color:var(--muted);background:#f4f7f5;border:1px solid #e3ebe6;
+    font-size:11.5px;font-weight:700;color:var(--green-ink);background:#fff;border:1px solid #d9ebe0;
     border-radius:999px;padding:2px 8px;line-height:1.35;white-space:nowrap;flex:0 0 auto;
   }
-  .car .car-qtd.zero{color:#c0392b;background:#fdecea;border-color:#f5d5d1}
   .empty{
     grid-column:1/-1;background:#fff;border:1px dashed #dbe4e0;border-radius:var(--radius);
     padding:46px;text-align:center;color:var(--muted-2);font-size:13px;
@@ -1370,8 +1364,7 @@
   html[data-tema="escuro"] .conf-box b{color:#e2a79c}
   html[data-tema="escuro"] .ic-danger{background:#2e1418!important}
   html[data-tema="escuro"] .car .nm{color:#ffffff}
-  html[data-tema="escuro"] .car .car-qtd{background:#071528;border-color:#17375e;color:#9fb2cb}
-  html[data-tema="escuro"] .car .car-qtd.zero{background:#2e1418;border-color:#4a2027;color:#f1897c}
+  html[data-tema="escuro"] .car .car-qtd{background:#040d1f;border-color:#0a3b30;color:#63dc92}
   html[data-tema="escuro"] .empty{background:#040d1f;border:1px dashed #17375e}
   html[data-tema="escuro"] .panel{background:#040d1f}
   html[data-tema="escuro"] .hero{background:#071a2e}
@@ -1912,7 +1905,6 @@
     .funil-top h3{font-size:13px}
     .etapa .l{font-size:10px}
     .etapa .n{font-size:16px}
-    .funil-base{font-size:9.5px}
   }
 
   /* barra de titulos das tabelas: em ecras estreitos liberta-se a coluna
@@ -1960,7 +1952,6 @@
   /* R88: telemovel DEITADO continua com a navbar inferior (a orientacao manda);
      o funil compacta para o conteudo continuar visivel */
   @media (max-width:1180px) and (orientation:landscape) and (max-height:430px){
-    .funil-base{display:none}
     .etapa .p{display:none}
     .etapa .l{min-height:0}
     .content{padding-top:10px}
@@ -2485,7 +2476,6 @@ setTimeout(function(){
           <div class="etapa"><div class="n" id="fnVendas" data-int="1" data-funil="vendas">0</div><div class="l">Vendas conclu&#237;das</div>
             <div class="pb"><i id="fnPbVendas" style="width:0%"></i></div><div class="p" id="fnTxVendas"><i></i>&#8212;</div></div>
         </div>
-        <div class="funil-base"><span id="fnResumo">&#8212;</span></div>
         <div class="funil-tot">Valor em negocia&#231;&#227;o <b id="vnTotal">0 Kz</b></div>
       </div>
 
@@ -4910,14 +4900,6 @@ function aoContarFunil(){
   if (pbn) pbn.style.width = larg(n, e) + '%';
   const pbv = document.getElementById('fnPbVendas');
   if (pbv) pbv.style.width = larg(v, n) + '%';
-
-  const semResposta = Math.max(0, e - n - v);
-  const resumo = document.getElementById('fnResumo');
-  if (resumo) resumo.innerHTML =
-    '<b>' + c + ' \u2192 ' + v + '</b> = ' + pct(v, c) + '% de convers\u00E3o global \u00B7 ' +
-    semResposta +
-    (semResposta === 1 ? ' or\u00E7amento ficou sem resposta ap\u00F3s o envio'
-                       : ' or\u00E7amentos ficaram sem resposta ap\u00F3s o envio');
 }
 
 /* R74: FUNIL DE VENDAS \u2014 passou de Vendas para o topo do Autom\u00F3vel.
@@ -5269,7 +5251,7 @@ function renderGrid(){
         <div class="mt">${c.tipo}</div>
         <div class="car-foot">
           <div class="pr" data-valor="${c.preco}">${fmt(c.preco)}</div>
-          <span class="car-qtd${qtd === 0 ? ' zero' : ''}">${qtd} Qtd</span>
+          <span class="car-qtd">${qtd} Qtd</span>
         </div>
       </div>
     </article>`;
