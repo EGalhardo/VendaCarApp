@@ -2001,7 +2001,8 @@
   /* R136 · Lembretes locais para Clientes */
   .lembrete-board{margin:0 0 22px}.lembrete-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 12px}
   .lembrete-kpi{min-width:0;min-height:76px;padding:13px 16px;border:1px solid var(--gray-line);border-radius:13px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-  .lembrete-kpi:hover{border-color:#b9d9c0;transform:translateY(-1px)}.lembrete-kpi[aria-pressed="true"]{border-color:#a8d5af;background:#f7fcf8;box-shadow:0 0 0 2px rgba(76,175,80,.08)}
+  /* R153: destaca o filtro ativo pela borda, mantendo o fundo igual aos outros cartões. */
+  .lembrete-kpi:hover{border-color:#b9d9c0;transform:translateY(-1px)}.lembrete-kpi[aria-pressed="true"]{border-color:#a8d5af;background:#fff;box-shadow:0 0 0 2px rgba(76,175,80,.08)}
   .lembrete-kpi-label{font-size:12px;font-weight:650;color:var(--ink-3);line-height:1.25}.lembrete-kpi strong{font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--ink);line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
   .lembrete-kpi.atrasado strong{color:#c44d4d}.lembrete-kpi.proximos strong{color:var(--green-ink)}
   /* R152: fundo branco para o container dos lembretes no tema claro. */
@@ -2020,7 +2021,7 @@
   #mLembrete{z-index:75}#mLembrete.open{display:flex;align-items:stretch;justify-content:flex-end;padding:0;overflow:hidden}#mLembrete .lembrete-drawer{width:min(440px,94vw);height:100%;max-height:100dvh;margin:0 0 0 auto;padding:0;background:#fff;border-radius:16px 0 0 16px;box-shadow:-18px 0 50px rgba(15,35,25,.18);display:flex;flex-direction:column;overflow:hidden}
   .lembrete-drawer-head{display:flex;align-items:center;gap:11px;padding:17px 19px;border-bottom:1px solid var(--line-2);flex:0 0 auto}.lembrete-drawer-icon{width:34px;height:34px;border-radius:10px;background:var(--green-soft);color:var(--green-ink);display:flex;align-items:center;justify-content:center;flex:0 0 auto}.lembrete-drawer-titulos{min-width:0}.lembrete-drawer-titulos h3{font-size:16px;font-weight:800;color:var(--ink);margin:0;line-height:1.2}.lembrete-drawer-titulos p{font-size:11px;color:var(--muted);line-height:1.4;margin:3px 0 0}.lembrete-drawer-head .x{margin-left:auto}
   .lembrete-form{min-height:0;flex:1;display:flex;flex-direction:column}.lembrete-form-body{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 12px;-webkit-overflow-scrolling:touch}.lembrete-form .fg{margin-bottom:16px}.lembrete-form .lbl{display:block;margin:0 0 7px}.lembrete-datahora{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lembrete-form textarea.inp{height:108px;min-height:108px;padding:11px 13px;line-height:1.45;resize:vertical}.lembrete-dica{font-size:10.5px;color:var(--muted);margin-top:6px}.lembrete-sem-clientes{font-size:11px;line-height:1.45;color:#9a6a0b;background:#fdf6e6;border:1px solid #f0dcb4;border-radius:9px;padding:9px 10px;margin-top:8px}.lembrete-foot{display:flex;gap:9px;justify-content:flex-end;padding:13px 20px max(15px,env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:#fff;flex:0 0 auto}.lembrete-foot .btn{height:42px;padding:0 16px}.lembrete-foot .btn.ghost{min-width:104px}
-  html[data-tema="escuro"] .lembrete-kpi,html[data-tema="escuro"] .lembrete-panel,html[data-tema="escuro"] #mLembrete .lembrete-drawer{background:#040d1f;border-color:#17375e}html[data-tema="escuro"] .lembrete-kpi[aria-pressed="true"]{background:#061c18;border-color:#0c4b37}html[data-tema="escuro"] .lembrete-kpi-label,html[data-tema="escuro"] .lembrete-panel-head p,html[data-tema="escuro"] .lembrete-hora,html[data-tema="escuro"] .lembrete-dica{color:#93a7c4}html[data-tema="escuro"] .lembrete-kpi strong,html[data-tema="escuro"] .lembrete-panel-head h2,html[data-tema="escuro"] .lembrete-cliente-nome,html[data-tema="escuro"] .lembrete-drawer-titulos h3{color:#eaf1fb}html[data-tema="escuro"] .lembrete-item{border-top-color:#0e2440}html[data-tema="escuro"] .lembrete-nota{color:#d2e0f2}html[data-tema="escuro"] .lembrete-tab{color:#9fb2cb}html[data-tema="escuro"] .lembrete-tab:hover{background:#071528}html[data-tema="escuro"] .lembrete-tab[aria-pressed="true"]{background:#042b25;border-color:#0a3b30;color:#63dc92}html[data-tema="escuro"] .lembrete-badge{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-badge.atrasado{background:#2e1418;color:#f1897c}html[data-tema="escuro"] .lembrete-badge.proximo{background:#0b2b52;color:#8fbcf7}html[data-tema="escuro"] .lembrete-badge.concluido{background:#071528;color:#93a7c4}html[data-tema="escuro"] .lembrete-clock{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-item.atrasados .lembrete-clock{background:#2e1418;color:#f1897c}html[data-tema="escuro"] .lembrete-item.concluidos .lembrete-clock{background:#071528;color:#93a7c4}html[data-tema="escuro"] .lembrete-vazio strong{color:#dce7f6}html[data-tema="escuro"] .lembrete-acao,html[data-tema="escuro"] .btn-agendar-cli{background:#071528;border-color:#17375e;color:#9fb2cb}html[data-tema="escuro"] .lembrete-acao.concluir{background:#042b25;border-color:#0a3b30;color:#63dc92}html[data-tema="escuro"] .lembrete-acao:hover,html[data-tema="escuro"] .btn-agendar-cli:hover{background:#0b2b2a;border-color:#24507f;color:#63dc92}html[data-tema="escuro"] .lembrete-drawer-head,html[data-tema="escuro"] .lembrete-foot{border-color:#17375e;background:#040d1f}html[data-tema="escuro"] .lembrete-drawer-icon{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-drawer-titulos p{color:#93a7c4}html[data-tema="escuro"] .lembrete-sem-clientes{background:#2a1e04;border-color:#4a3608;color:#f0c15c}html[data-tema="escuro"] #mLembrete .lembrete-drawer{box-shadow:-18px 0 50px rgba(0,0,0,.55)}
+  html[data-tema="escuro"] .lembrete-kpi,html[data-tema="escuro"] .lembrete-panel,html[data-tema="escuro"] #mLembrete .lembrete-drawer{background:#040d1f;border-color:#17375e}html[data-tema="escuro"] .lembrete-kpi[aria-pressed="true"]{background:#040d1f;border-color:#0c4b37}html[data-tema="escuro"] .lembrete-kpi-label,html[data-tema="escuro"] .lembrete-panel-head p,html[data-tema="escuro"] .lembrete-hora,html[data-tema="escuro"] .lembrete-dica{color:#93a7c4}html[data-tema="escuro"] .lembrete-kpi strong,html[data-tema="escuro"] .lembrete-panel-head h2,html[data-tema="escuro"] .lembrete-cliente-nome,html[data-tema="escuro"] .lembrete-drawer-titulos h3{color:#eaf1fb}html[data-tema="escuro"] .lembrete-item{border-top-color:#0e2440}html[data-tema="escuro"] .lembrete-nota{color:#d2e0f2}html[data-tema="escuro"] .lembrete-tab{color:#9fb2cb}html[data-tema="escuro"] .lembrete-tab:hover{background:#071528}html[data-tema="escuro"] .lembrete-tab[aria-pressed="true"]{background:#042b25;border-color:#0a3b30;color:#63dc92}html[data-tema="escuro"] .lembrete-badge{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-badge.atrasado{background:#2e1418;color:#f1897c}html[data-tema="escuro"] .lembrete-badge.proximo{background:#0b2b52;color:#8fbcf7}html[data-tema="escuro"] .lembrete-badge.concluido{background:#071528;color:#93a7c4}html[data-tema="escuro"] .lembrete-clock{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-item.atrasados .lembrete-clock{background:#2e1418;color:#f1897c}html[data-tema="escuro"] .lembrete-item.concluidos .lembrete-clock{background:#071528;color:#93a7c4}html[data-tema="escuro"] .lembrete-vazio strong{color:#dce7f6}html[data-tema="escuro"] .lembrete-acao,html[data-tema="escuro"] .btn-agendar-cli{background:#071528;border-color:#17375e;color:#9fb2cb}html[data-tema="escuro"] .lembrete-acao.concluir{background:#042b25;border-color:#0a3b30;color:#63dc92}html[data-tema="escuro"] .lembrete-acao:hover,html[data-tema="escuro"] .btn-agendar-cli:hover{background:#0b2b2a;border-color:#24507f;color:#63dc92}html[data-tema="escuro"] .lembrete-drawer-head,html[data-tema="escuro"] .lembrete-foot{border-color:#17375e;background:#040d1f}html[data-tema="escuro"] .lembrete-drawer-icon{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-drawer-titulos p{color:#93a7c4}html[data-tema="escuro"] .lembrete-sem-clientes{background:#2a1e04;border-color:#4a3608;color:#f0c15c}html[data-tema="escuro"] #mLembrete .lembrete-drawer{box-shadow:-18px 0 50px rgba(0,0,0,.55)}
   @media (max-width:600px),(max-width:1180px) and (orientation:portrait),(max-width:1180px) and (max-aspect-ratio:1/1),(max-width:1180px) and (orientation:landscape) and (max-height:600px){
     .lembrete-board{margin-bottom:18px}.lembrete-kpis{gap:7px;margin-bottom:9px}.lembrete-kpi{min-height:68px;padding:10px;border-radius:11px}.lembrete-kpi-label{font-size:10px;line-height:1.2}.lembrete-kpi strong{font-size:21px;margin-top:3px}.lembrete-panel{padding:13px 13px 4px}.lembrete-panel-head{align-items:flex-start;gap:10px}.lembrete-panel-head p{max-width:320px}.lembrete-tabs{width:100%;padding-bottom:2px}.lembrete-tab{height:29px;padding:0 9px;font-size:10.5px}.lembrete-item{grid-template-columns:36px minmax(0,1fr);gap:9px;padding:11px 0}.lembrete-item .lembrete-acoes{grid-column:2;justify-content:flex-start;margin-top:1px}.lembrete-acao{height:32px;padding:0 8px}
     #mLembrete.open{align-items:flex-end;justify-content:center;padding:0}#mLembrete .lembrete-drawer{width:100%;height:auto;max-height:calc(100dvh - env(safe-area-inset-top));border-radius:18px 18px 0 0;margin:0;box-shadow:0 -16px 44px rgba(15,35,25,.2)}.lembrete-drawer-head{padding:14px 16px}.lembrete-form-body{padding:15px 16px 8px}.lembrete-foot{padding:11px 14px calc(11px + env(safe-area-inset-bottom))}.lembrete-foot .btn{height:46px;flex:1;padding:0 10px}
@@ -2116,7 +2117,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R152</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R153</p>
   </div>
 </div>
 
@@ -2149,7 +2150,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R152</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R153</p>
   </div>
 </div>
 
@@ -2174,7 +2175,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R152</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R153</p>
   </div>
 </div>
 
@@ -2208,7 +2209,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R152';
+window.__VERSAO_APP = 'R153';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2822,7 +2823,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R152</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R153</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
