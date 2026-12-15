@@ -2014,10 +2014,8 @@
   }
 
   /* R136 · Lembretes locais para Clientes */
-  .lembrete-board{margin:0 0 22px}.lembrete-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 12px}
-  .lembrete-kpi{min-width:0;min-height:76px;padding:13px 16px;border:1px solid var(--gray-line);border-radius:13px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-  /* R155: os cartões de lembretes partilham a mesma borda; ativo sem sombra. */
-  .lembrete-kpi:hover{transform:translateY(-1px)}.lembrete-kpi[aria-pressed="true"]{border-color:var(--gray-line);background:#fff}
+  .lembrete-board{margin:0 0 18px}.lembrete-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0}
+  .lembrete-kpi{min-width:0;min-height:76px;padding:13px 16px;border:1px solid var(--gray-line);border-radius:13px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:default}
   .lembrete-kpi-label{font-size:12px;font-weight:650;color:var(--ink-3);line-height:1.25}.lembrete-kpi strong{font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--ink);line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
   .lembrete-kpi.atrasado strong{color:#c44d4d}.lembrete-kpi.proximos strong{color:var(--green-ink)}
   /* R152: fundo branco para o container dos lembretes no tema claro. */
@@ -2038,7 +2036,7 @@
   .lembrete-form{min-height:0;flex:1;display:flex;flex-direction:column}.lembrete-form-body{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 12px;-webkit-overflow-scrolling:touch}.lembrete-form .fg{margin-bottom:16px}.lembrete-form .lbl{display:block;margin:0 0 7px}.lembrete-datahora{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lembrete-form textarea.inp{height:108px;min-height:108px;padding:11px 13px;line-height:1.45;resize:vertical}.lembrete-dica{font-size:10.5px;color:var(--muted);margin-top:6px}.lembrete-sem-clientes{font-size:11px;line-height:1.45;color:#9a6a0b;background:#fdf6e6;border:1px solid #f0dcb4;border-radius:9px;padding:9px 10px;margin-top:8px}.lembrete-foot{display:flex;gap:9px;justify-content:flex-end;padding:13px 20px max(15px,env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:#fff;flex:0 0 auto}.lembrete-foot .btn{height:42px;padding:0 16px}.lembrete-foot .btn.ghost{min-width:104px}
   html[data-tema="escuro"] .lembrete-kpi,html[data-tema="escuro"] .lembrete-panel,html[data-tema="escuro"] #mLembrete .lembrete-drawer{background:#040d1f;border-color:#17375e}html[data-tema="escuro"] .lembrete-kpi[aria-pressed="true"]{background:#040d1f;border-color:#17375e}html[data-tema="escuro"] .lembrete-kpi-label,html[data-tema="escuro"] .lembrete-panel-head p,html[data-tema="escuro"] .lembrete-hora,html[data-tema="escuro"] .lembrete-dica{color:#93a7c4}html[data-tema="escuro"] .lembrete-kpi strong,html[data-tema="escuro"] .lembrete-panel-head h2,html[data-tema="escuro"] .lembrete-cliente-nome,html[data-tema="escuro"] .lembrete-drawer-titulos h3{color:#eaf1fb}html[data-tema="escuro"] .lembrete-item{border-top-color:#0e2440}html[data-tema="escuro"] .lembrete-nota{color:#d2e0f2}html[data-tema="escuro"] .lembrete-tab{color:#9fb2cb}html[data-tema="escuro"] .lembrete-tab:hover{background:#071528}html[data-tema="escuro"] .lembrete-tab[aria-pressed="true"]{background:#042b25;border-color:#0a3b30;color:#63dc92}html[data-tema="escuro"] .lembrete-badge{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-badge.atrasado{background:#2e1418;color:#f1897c}html[data-tema="escuro"] .lembrete-badge.proximo{background:#0b2b52;color:#8fbcf7}html[data-tema="escuro"] .lembrete-badge.concluido{background:#071528;color:#93a7c4}html[data-tema="escuro"] .lembrete-clock{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-item.atrasados .lembrete-clock{background:#2e1418;color:#f1897c}html[data-tema="escuro"] .lembrete-item.concluidos .lembrete-clock{background:#071528;color:#93a7c4}html[data-tema="escuro"] .lembrete-vazio strong{color:#dce7f6}html[data-tema="escuro"] .lembrete-acao,html[data-tema="escuro"] .btn-agendar-cli{background:#071528;border-color:#17375e;color:#9fb2cb}html[data-tema="escuro"] .lembrete-acao.concluir{background:#042b25;border-color:#0a3b30;color:#63dc92}html[data-tema="escuro"] .lembrete-acao:hover,html[data-tema="escuro"] .btn-agendar-cli:hover{background:#0b2b2a;border-color:#24507f;color:#63dc92}html[data-tema="escuro"] .lembrete-drawer-head,html[data-tema="escuro"] .lembrete-foot{border-color:#17375e;background:#040d1f}html[data-tema="escuro"] .lembrete-drawer-icon{background:#042b25;color:#63dc92}html[data-tema="escuro"] .lembrete-drawer-titulos p{color:#93a7c4}html[data-tema="escuro"] .lembrete-sem-clientes{background:#2a1e04;border-color:#4a3608;color:#f0c15c}html[data-tema="escuro"] #mLembrete .lembrete-drawer{box-shadow:-18px 0 50px rgba(0,0,0,.55)}
   @media (max-width:600px),(max-width:1180px) and (orientation:portrait),(max-width:1180px) and (max-aspect-ratio:1/1),(max-width:1180px) and (orientation:landscape) and (max-height:600px){
-    .lembrete-board{margin-bottom:18px}.lembrete-kpis{gap:7px;margin-bottom:9px}.lembrete-kpi{min-height:68px;padding:10px;border-radius:11px}.lembrete-kpi-label{font-size:10px;line-height:1.2}.lembrete-kpi strong{font-size:21px;margin-top:3px}.lembrete-panel{padding:13px 13px 4px}.lembrete-panel-head{align-items:flex-start;gap:10px}.lembrete-panel-head p{max-width:320px}.lembrete-tabs{width:100%;padding-bottom:2px}.lembrete-tab{height:29px;padding:0 9px;font-size:10.5px}.lembrete-item{grid-template-columns:36px minmax(0,1fr);gap:9px;padding:11px 0}.lembrete-item .lembrete-acoes{grid-column:2;justify-content:flex-start;margin-top:1px}.lembrete-acao{height:32px;padding:0 8px}
+    .lembrete-board{margin-bottom:14px}.lembrete-kpis{gap:8px;margin-bottom:0}.lembrete-kpi{min-height:68px;padding:10px;border-radius:11px}.lembrete-kpi-label{font-size:10px;line-height:1.2}.lembrete-kpi strong{font-size:21px;margin-top:3px}.lembrete-panel{padding:13px 13px 4px}.lembrete-panel-head{align-items:flex-start;gap:10px}.lembrete-panel-head p{max-width:320px}.lembrete-tabs{width:100%;padding-bottom:2px}.lembrete-tab{height:29px;padding:0 9px;font-size:10.5px}.lembrete-item{grid-template-columns:36px minmax(0,1fr);gap:9px;padding:11px 0}.lembrete-item .lembrete-acoes{grid-column:2;justify-content:flex-start;margin-top:1px}.lembrete-acao{height:32px;padding:0 8px}
     #mLembrete.open{align-items:flex-end;justify-content:center;padding:0}#mLembrete .lembrete-drawer{width:100%;height:auto;max-height:calc(100dvh - env(safe-area-inset-top));border-radius:18px 18px 0 0;margin:0;box-shadow:0 -16px 44px rgba(15,35,25,.2)}.lembrete-drawer-head{padding:14px 16px}.lembrete-form-body{padding:15px 16px 8px}.lembrete-foot{padding:11px 14px calc(11px + env(safe-area-inset-bottom))}.lembrete-foot .btn{height:46px;flex:1;padding:0 10px}
     #tblClientes tr.cli>td:nth-child(6){justify-self:start;margin-top:4px;font-size:12px;font-weight:600;color:var(--ink-2)}#tblClientes tr.cli>td:nth-child(7){justify-self:end;margin-top:8px}#tblClientes tr.cli>td:nth-child(7)::before{display:none}#tblClientes .cli-proximo{min-width:0}
   }
@@ -2727,22 +2725,10 @@ setTimeout(function(){
       </div>
       <div class="lembrete-board">
         <div class="lembrete-kpis" aria-label="Resumo dos lembretes">
-          <button type="button" class="lembrete-kpi" data-filtro-lembrete="hoje" aria-pressed="true"><span class="lembrete-kpi-label">Lembretes hoje</span><strong id="kpiLembretesHoje">0</strong></button>
-          <button type="button" class="lembrete-kpi atrasado" data-filtro-lembrete="atrasados" aria-pressed="false"><span class="lembrete-kpi-label">Atrasados</span><strong id="kpiLembretesAtrasados">0</strong></button>
-          <button type="button" class="lembrete-kpi proximos" data-filtro-lembrete="proximos" aria-pressed="false"><span class="lembrete-kpi-label">Próximos</span><strong id="kpiLembretesProximos">0</strong></button>
+          <div class="lembrete-kpi"><span class="lembrete-kpi-label">Lembretes hoje</span><strong id="kpiLembretesHoje">0</strong></div>
+          <div class="lembrete-kpi atrasado"><span class="lembrete-kpi-label">Atrasados</span><strong id="kpiLembretesAtrasados">0</strong></div>
+          <div class="lembrete-kpi proximos"><span class="lembrete-kpi-label">Próximos</span><strong id="kpiLembretesProximos">0</strong></div>
         </div>
-        <section class="lembrete-panel" aria-labelledby="ttListaLembretes">
-          <div class="lembrete-panel-head"><div><h2 id="ttListaLembretes">Lembretes de hoje</h2>
-            <p>Guardados apenas neste dispositivo (sem sincronização). Os avisos aparecem enquanto a VendaCar estiver aberta.</p></div>
-            <div class="lembrete-tabs" role="group" aria-label="Filtrar lembretes">
-              <button type="button" class="lembrete-tab" data-filtro-lembrete="todos" aria-pressed="false">Todos</button>
-              <button type="button" class="lembrete-tab" data-filtro-lembrete="atrasados" aria-pressed="false">Atrasados</button>
-              <button type="button" class="lembrete-tab" data-filtro-lembrete="hoje" aria-pressed="true">Hoje</button>
-              <button type="button" class="lembrete-tab" data-filtro-lembrete="proximos" aria-pressed="false">Próximos</button>
-              <button type="button" class="lembrete-tab" data-filtro-lembrete="concluidos" aria-pressed="false">Concluídos</button>
-            </div>
-          </div><div id="listaLembretes" class="lembrete-list" aria-live="polite"></div>
-        </section>
       </div>
       <div class="search-inline">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -7279,10 +7265,11 @@ function renderColunaProximoLembrete(){
 function renderLembretes(){
   renderIndicadorLembretesAtivos();
   renderPerfilIndicadores();
-  const box=document.getElementById('listaLembretes');if(!box)return;
   const hoje=chaveDataLocal(new Date()),ativos=LEMBRETES.filter(r=>r.estado!=='concluido');
-  const n={hoje:ativos.filter(r=>r.data===hoje).length,atrasados:ativos.filter(r=>r.data<hoje).length,proximos:ativos.filter(r=>r.data>hoje).length};
-  document.getElementById('kpiLembretesHoje').textContent=n.hoje;document.getElementById('kpiLembretesAtrasados').textContent=n.atrasados;document.getElementById('kpiLembretesProximos').textContent=n.proximos;
+  const contagem={hoje:ativos.filter(r=>r.data===hoje).length,atrasados:ativos.filter(r=>r.data<hoje).length,proximos:ativos.filter(r=>r.data>hoje).length};
+  const elHoje=document.getElementById('kpiLembretesHoje'),elAtrasados=document.getElementById('kpiLembretesAtrasados'),elProximos=document.getElementById('kpiLembretesProximos');
+  if(elHoje)elHoje.textContent=contagem.hoje;if(elAtrasados)elAtrasados.textContent=contagem.atrasados;if(elProximos)elProximos.textContent=contagem.proximos;
+  const box=document.getElementById('listaLembretes');if(!box)return;
   document.querySelectorAll('[data-filtro-lembrete]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filtroLembrete===lembretesFiltro?'true':'false'));
   const tit={todos:'Todos os lembretes',atrasados:'Lembretes atrasados',hoje:'Lembretes de hoje',proximos:'Próximos lembretes',concluidos:'Lembretes concluídos'};
   document.getElementById('ttListaLembretes').textContent=lembreteTexto(tit[lembretesFiltro]||tit.hoje);
