@@ -883,6 +883,8 @@
   .tbl tr:last-child td{border:0}
   .tbl tr:hover td{background:#fbfdfc}
   .cell-car{display:flex;align-items:center;gap:11px}
+  .cell-car-foto{position:relative;display:block;flex:0 0 auto}
+  .cell-car-foto .pill-foto{display:none}
   .cell-car img{width:58px;height:42px;object-fit:cover;border-radius:7px;display:block;flex:0 0 auto}
   .b{font-weight:700;color:#333d3a}
   .pill{
@@ -1767,6 +1769,13 @@
        no telemovel passam a ficar por baixo, alinhados a' esquerda */
     .tbl td.b{float:none!important;display:block;width:100%!important;text-align:left!important}
     .tbl td .cell-car{display:block}
+    .tbl td .cell-car-foto{position:relative;display:block;width:100%}
+    #tblOrc tr.cli .cell-car-foto .pill-foto{
+      display:inline-block;position:absolute;right:10px;bottom:10px;z-index:2;
+      font-size:12px;padding:5px 11px;border:1px solid rgba(0,0,0,.06);
+      box-shadow:0 2px 10px rgba(0,0,0,.28);
+    }
+    #tblOrc tr.cli:not(.sem-foto)>td.col-estado-orc{display:none}
     .tbl td .cell-car img{width:100%;height:auto;aspect-ratio:16/9;border-radius:11px}
     .tbl td .cell-car .b{display:block;margin-top:8px;font-size:15px;font-weight:800}
 
@@ -6846,10 +6855,10 @@ function renderTabelaOrc(){
 
   tbody.innerHTML = lista.map(o => {
     const c = CARROS.find(x => x.id === o.carro) || CARROS[0];
-    return `<tr class="cli" data-abrirorc="${o.id}">
-      <td data-c="Ve&#237;culo"><div class="cell-car">${o.carro ? '<img' + attrFoto(c.img) + ' alt="">' : ''}<span class="b">${nomeDoCarro(o)}</span></div></td>
+    return `<tr class="cli${o.carro ? '' : ' sem-foto'}" data-abrirorc="${o.id}">
+      <td data-c="Ve&#237;culo"><div class="cell-car">${o.carro ? '<span class="cell-car-foto"><img' + attrFoto(c.img) + ' alt=""><span class="pill pill-foto' + classeEstado(o.estado) + '">' + o.estado + '</span></span>' : ''}<span class="b">${nomeDoCarro(o)}</span></div></td>
       <td data-c="Cliente">${o.nome}</td><td data-c="Telefone">${fmtTel(o.tel)}</td><td data-c="Data">${fmtData(o.data)}</td>
-      <td data-c="Estado"><span class="pill${classeEstado(o.estado)}">${o.estado}</span></td>
+      <td class="col-estado-orc" data-c="Estado"><span class="pill${classeEstado(o.estado)}">${o.estado}</span></td>
       <td data-c="Valor" style="text-align:right" class="b" data-valor="${valorOrc(o)}">${fmt(valorOrc(o))}</td>
       <td data-c="IVA 14%" style="text-align:right" class="iva-col" data-valor="${ivaOrc(o)}">${fmt(ivaOrc(o))}</td>
       <td data-c="Total c/ IVA" style="text-align:right" class="b" data-valor="${totalOrc(o)}">${fmt(totalOrc(o))}</td>
