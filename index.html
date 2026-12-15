@@ -2130,7 +2130,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R148</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R149</p>
   </div>
 </div>
 
@@ -2163,7 +2163,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R148</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R149</p>
   </div>
 </div>
 
@@ -2188,7 +2188,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R148</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R149</p>
   </div>
 </div>
 
@@ -2222,7 +2222,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R148';
+window.__VERSAO_APP = 'R149';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2836,7 +2836,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R148</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R149</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr class="editavel">
               <td class="b">Modelo de Mensagem</td>
               <td>Texto padr&#227;o do or&#231;amento</td>
@@ -4990,27 +4990,43 @@ document.addEventListener('click', e => {
   setTimeout(()=>{const cancelar=modal.querySelector('.foot [data-close="mEncerrar"]');if(cancelar)cancelar.focus();},0);
 });
 
-__btnEncerrar.addEventListener('click', () => {
+/* R149: confirma e reinicia automaticamente depois de persistir os dados locais. */
+__btnEncerrar.addEventListener('click', async () => {
+  const confirmar = document.getElementById('btnEncerrarOk');
+  if (confirmar && confirmar.disabled) return;
+  if (confirmar) {
+    confirmar.disabled = true;
+    confirmar.setAttribute('aria-busy', 'true');
+  }
   document.getElementById('mEncerrar').classList.remove('open');
-  try { guardar(); } catch (err) {}
-  /* limpa o ecra e devolve a aplicacao ao estado de arranque (sem apagar dados) */
-  try {
-    ir('modelos');
-    document.querySelector('.content').scrollTop = 0;
-    window.scrollTo(0, 0);
-    while (document.body.children.length > 3) document.body.lastElementChild.remove();
-  } catch (err) {}
+
   const ov = document.createElement('div');
   ov.className = 'ecra-fim';
+  ov.setAttribute('role', 'status');
+  ov.setAttribute('aria-live', 'polite');
   ov.innerHTML = '<div class="ecra-caixa">' +
-    '<div class="ecra-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4caf50" ' +
-    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>' +
-    '<h2>Aplica&#231;&#227;o encerrada</h2>' +
-    '<p>Os dados ficaram guardados. Pode fechar este separador do navegador.</p>' +
-    '<button class="btn" id="btnReabrir">Abrir novamente</button></div>';
+    '<div class="ecra-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4caf50" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></svg></div>' +
+    '<h2>A reiniciar a aplica&#231;&#227;o</h2>' +
+    '<p>Os dados est&#227;o a ser guardados no dispositivo.</p></div>';
   document.body.appendChild(ov);
   requestAnimationFrame(() => ov.classList.add('on'));
-  document.getElementById('btnReabrir').addEventListener('click', () => location.reload());
+
+  try { guardar(); } catch (err) {}
+  try { guardarOrc(); } catch (err) {}
+  try { guardarLoja(); } catch (err) {}
+  try { guardarLembretes(); } catch (err) {}
+
+  const guardados = [];
+  try { guardados.push(cofreGravar(COFRE_CHAVE_CARROS, CARROS, Date.now())); } catch (err) {}
+  try { guardados.push(cofreGravar(COFRE_CHAVE_ORCS, ORCAMENTOS, Date.now())); } catch (err) {}
+  try {
+    await Promise.race([
+      Promise.all(guardados),
+      new Promise(resolve => setTimeout(resolve, 1600))
+    ]);
+  } catch (err) {}
+  window.location.reload();
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
