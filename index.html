@@ -3777,17 +3777,16 @@ function prestacao(saldo, meses){
 /* R119: "12 x 800.000 Kz" a partir do saldo (usa as 3 opcoes reais do simulador) */
 function resumoPrestacoes(saldo){
   if (!saldo || saldo <= 0) return '';
-  var partes = [12, 24, 36].map(function(m){
-    return m + 'x ' + textoPrestacao(saldo, m) + ' Kz';
+  var partes = [12, 24, 36].map(function(meses){
+    return meses + 'x ' + textoPrestacao(saldo, meses);
   });
   return partes.join(' \u00B7 ');
 }
 
 /* texto das presta\u00E7\u00F5es para o resumo e para os ecr\u00E3s */
 function textoPrestacao(saldo, meses){
-  const { base, ultima } = prestacao(saldo, meses);
-  if (base <= 0) return fmt(Math.round(saldo / meses) || 0);
-  return ultima === base ? fmt(base) : fmt(base) + ' (\u00FAltima ' + fmt(ultima) + ')';
+  const { base } = prestacao(saldo, meses);
+  return fmt(base > 0 ? base : Math.round(saldo / meses) || 0);
 }
 
 /* IVA 14% \u2014 imposto mostrado sempre \u00E0 parte (nunca somado ao pre\u00E7o do carro) */
@@ -6211,8 +6210,7 @@ function preencherResumoEnvio(preco, catalogo, desconto){
   ['reEnt','reSaldo','re12','re24','re36','reDesc'].forEach(id => {
     const el = g(id);
     if (!el) return;
-    /* R96: aqui nao ha animacao de contagem, por isso o texto pode levar a ultima parcela */
-    const valor = { reEnt:entrada, reSaldo:saldo, reDesc:DESCONTO_ORC }[id];
+    const valor = { reEnt:entrada, reSaldo:saldo, reDesc:desc }[id];
     if (id === 're12' || id === 're24' || id === 're36'){
       el.textContent = textoPrestacao(saldo, Number(id.slice(2)));
       return;
