@@ -1018,6 +1018,46 @@
     .perfil-planos-seta{grid-column:2;grid-row:1 / span 2;align-self:center}
   }
 
+  /* Modelos de Mensagem (submenu de Perfil + popup de pré-visualização) */
+  .msg-head-sub{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+  .msg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .msg-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--gray-line);border-radius:13px;background:transparent;text-align:left;font-family:inherit;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s,background .16s}
+  .msg-card:hover{border-color:#b8d8bd;transform:translateY(-1px);background:#fafdfb}
+  .msg-card:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
+  .msg-card.activo{border-color:#258848;box-shadow:0 0 0 2px rgba(76,175,80,.16)}
+  .msg-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .msg-num{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#f3f7f4;color:var(--ink-2);font-size:10.5px;font-weight:800;letter-spacing:.2px}
+  .msg-card.activo .msg-num{background:var(--green-soft);color:var(--green-ink)}
+  .msg-card-status{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #c8e3cb;border-radius:999px;background:#f4fbf5;color:var(--green-ink);font-size:9.5px;font-weight:800;line-height:1.15;white-space:nowrap}
+  .msg-card h4{margin:0;color:var(--ink);font-size:15px;font-weight:800;line-height:1.25}
+  .msg-card-desc{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+  .msg-card-foot{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:750;color:var(--green-ink)}
+  #pg-modelosmsg .page-head .btn.ghost{background:#fff;border-color:#c7d1cc;color:#246b3c}
+  #pg-modelosmsg .page-head .btn.ghost:hover{background:#fff;border-color:#9eaca5;color:#246b3c}
+  #pg-modelosmsg .page-head .btn.ghost:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
+  #mModeloMsg .modal{max-width:560px}
+  .msg-preview-box{padding:16px;border:1px solid var(--line);border-radius:12px;background:#f8faf9;color:var(--ink);font-size:13px;line-height:1.62;white-space:pre-line;max-height:50vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .msg-preview-box strong{font-weight:800;color:var(--ink)}
+  .orc-modelo-bar{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8faf9;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .orc-modelo-info{font-size:11.5px;line-height:1.4;color:var(--muted);min-width:0}
+  .orc-modelo-info b{color:var(--ink);font-weight:750}
+  html[data-tema="escuro"] .msg-head-sub,html[data-tema="escuro"] .msg-card-desc,html[data-tema="escuro"] .orc-modelo-info{color:#93a7c4}
+  html[data-tema="escuro"] .msg-card{background:transparent;border-color:#17375e}
+  html[data-tema="escuro"] .msg-card:hover{border-color:#1e6143;background:#071528}
+  html[data-tema="escuro"] .msg-card.activo{border-color:#16c25a;box-shadow:0 0 0 2px rgba(22,194,90,.18)}
+  html[data-tema="escuro"] .msg-num{background:#071a2e;color:#c6d6ec}
+  html[data-tema="escuro"] .msg-card.activo .msg-num,html[data-tema="escuro"] .msg-card-status{background:#062a24;border-color:#0a3b30;color:#63dc92}
+  html[data-tema="escuro"] .msg-card h4,html[data-tema="escuro"] .msg-preview-box,html[data-tema="escuro"] .msg-preview-box strong,html[data-tema="escuro"] .orc-modelo-info b{color:#eaf1fb}
+  html[data-tema="escuro"] .msg-card-foot{border-color:#17375e;color:#63dc92}
+  html[data-tema="escuro"] #pg-modelosmsg .page-head .btn.ghost{background:#fff;border-color:#c7d1cc;color:#246b3c}
+  html[data-tema="escuro"] #pg-modelosmsg .page-head .btn.ghost:hover{background:#fff;border-color:#9eaca5;color:#246b3c}
+  html[data-tema="escuro"] .msg-preview-box,html[data-tema="escuro"] .orc-modelo-bar{background:#071528;border-color:#17375e}
+  @media (max-width:680px){
+    .msg-grid{grid-template-columns:1fr;gap:10px}
+    .msg-card{padding:14px}
+    .msg-preview-box{padding:13px;font-size:12.5px}
+  }
+
   /* ==========================================================
      MODAIS
      ========================================================== */
@@ -1592,7 +1632,7 @@
     .page-head h2{display:none}          /* titulo ja esta na appbar  evita repeticao */
     .page-head p{font-size:11.5px}
     .page-head .right .btn.ghost{display:none}
-    #pg-planos .page-head .right .btn.ghost{display:none}
+    #pg-planos .page-head .right .btn.ghost,#pg-modelosmsg .page-head .right .btn.ghost{display:none}
 
     .filters{gap:8px;margin-bottom:14px;flex-wrap:nowrap}
     /* R108: filtros com 40 px de altura (era 34) e letra 12.5 px */
@@ -2601,6 +2641,10 @@ setTimeout(function(){
             Enviar Or&#231;amento
           </button>
           <div class="note">Escolha <b>WhatsApp</b> (com os valores no texto) ou <b>email</b> (com o PDF e as fotos da viatura) no popup seguinte.</div>
+          <div class="orc-modelo-bar">
+            <span class="orc-modelo-info"><span>Modelo de mensagem:</span> <b id="orcModeloMsgAtivo">Modelo 1 &#8212; Profissional e directo</b></span>
+            <button type="button" class="edit-mini" data-go="modelosmsg" aria-label="Alterar modelo de mensagem">Alterar</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2880,10 +2924,10 @@ setTimeout(function(){
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
             <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R155</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
-            <tr class="editavel">
+            <tr id="linhaModeloMsg" class="editavel" data-go="modelosmsg" tabindex="0" role="button" aria-controls="pg-modelosmsg">
               <td class="b">Modelo de Mensagem</td>
-              <td>Texto padr&#227;o do or&#231;amento</td>
-              <td style="text-align:right"><button class="edit-mini" id="btnVerModelo" aria-label="Ver modelo de mensagem">Ver</button></td>
+              <td id="perfilModeloMsgAtivo">Modelo 1 &#8212; Profissional e directo</td>
+              <td style="text-align:right"><button type="button" class="edit-mini" id="btnVerModelo" data-go="modelosmsg" aria-label="Escolher modelo de mensagem">Alterar</button></td>
             </tr>
             <tr class="editavel">
               <td class="b">Exportar Or&#231;amentos</td>
@@ -2983,6 +3027,35 @@ setTimeout(function(){
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>
           <span>Activação demonstrativa &#183; sem cobrança</span>
         </p>
+      </div>
+    </section>
+
+    <!-- ---------- MODELOS DE MENSAGEM (submenu de Perfil) ---------- -->
+    <section id="pg-modelosmsg" class="hidden" aria-labelledby="ttModelosMsg">
+      <div class="page-head">
+        <div><p class="sub">Escolha o modelo de mensagem usado nos or&#231;amentos e envios do app.</p></div>
+        <div class="right">
+          <button type="button" class="btn ghost" data-go="perfil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar ao Perfil
+          </button>
+        </div>
+      </div>
+      <div class="plano-board msg-board" aria-labelledby="ttModelosMsg">
+        <div class="plano-head">
+          <div class="plano-heading">
+            <div class="plano-heading-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 id="ttModelosMsg">Escolha o modelo de mensagem</h3>
+              <p class="msg-head-sub">Toque num modelo para pr&#233;-visualizar e aplicar em todo o app.</p>
+            </div>
+          </div>
+        </div>
+        <div class="msg-grid" id="listaModelosMsg" role="list"></div>
       </div>
     </section>
 
@@ -3348,6 +3421,35 @@ setTimeout(function(){
     <div class="foot">
       <button type="button" class="btn ghost" data-close="mConfirmarPlano">Cancelar</button>
       <button type="button" class="btn" id="btnConfirmarPlano">Confirmar activação</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: MODELO DE MENSAGEM ================= -->
+<div class="ov" id="mModeloMsg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ttModeloMsg">
+    <div class="head">
+      <div class="ic">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>
+        </svg>
+      </div>
+      <div>
+        <h3 id="ttModeloMsg">Modelo de Mensagem</h3>
+        <div class="sub" id="subModeloMsg">Pr&#233;-visualiza&#231;&#227;o da mensagem aplicada em todo o app.</div>
+      </div>
+      <button type="button" class="x" data-close="mModeloMsg" aria-label="Fechar">&#215;</button>
+    </div>
+    <div class="body">
+      <div class="msg-preview-box" id="prevModeloMsg"></div>
+      <div class="plano-confirm-demo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Ao aplicar, este modelo &#233; actualizado automaticamente em todo o app (Or&#231;amento, Or&#231;amentos e Clientes).</span>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close="mModeloMsg">Cancelar</button>
+      <button type="button" class="btn" id="btnAplicarModeloMsg">Aplicar</button>
     </div>
   </div>
 </div>
@@ -3784,7 +3886,7 @@ function definirValores(mapa, recomecar){
 
 /* p\u00E1gina vis\u00EDvel neste momento */
 function paginaAtual(){
-  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos']
+  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg']
     .find(x => { const el = document.getElementById('pg-' + x); return el && !el.classList.contains('hidden'); });
   return p || 'modelos';
 }
@@ -4094,7 +4196,163 @@ function migrarPrecos(){
 /* ---- dados da loja (Perfil / popup de novo modelo / or\u00E7amento enviado) ---- */
 const LOJA_KEY = 'modelo_loja_v1';
 const AVATAR_MAX = 2.5 * 1024 * 1024;      /* 2,5 MB \u2014 cabe folgado no localStorage */
-let LOJA = { dados:'', zap:'', avatar:'', email:'' };   /* R122: email da loja = resposta do cliente */
+const MODELOS_MENSAGEM = [
+  {
+    id: 'm1',
+    rotulo: 'Modelo 1',
+    titulo: 'Profissional e directo',
+    nome: 'Modelo 1 \u2014 Profissional e directo',
+    desc: 'Tom objectivo, claro e estruturado com todos os detalhes do or\u00E7amento.',
+    montar(d){
+      return 'Ol\u00E1, ' + d.nome + '! Tudo bem?\n\n' +
+        'Conforme convers\u00E1mos, preparei a proposta para o ' + d.carro + '.\n\n' +
+        '**Detalhes do or\u00E7amento:**\n' +
+        '- Valor: ' + d.preco + '\n' +
+        (d.temDesc ? '- Desconto \u00E0 vista: ' + d.desconto + '\n- Valor com desconto: ' + d.precoFinal + '\n' : '') +
+        '- IVA (14%): ' + d.iva + '\n' +
+        '- **Total com IVA: ' + d.total + '**\n\n' +
+        'Para facilitar a aquisi\u00E7\u00E3o, podemos trabalhar com uma entrada de ' + d.entrada + ' e o saldo nas seguintes modalidades:\n' +
+        '- 12 presta\u00E7\u00F5es de ' + d.p12 + ';\n' +
+        '- 24 presta\u00E7\u00F5es de ' + d.p24 + ';\n' +
+        '- 36 presta\u00E7\u00F5es de ' + d.p36 + '.\n\n' +
+        'Em alternativa, poder\u00E1 optar pelo pagamento \u00E0 vista e beneficiar do valor especial de **' + d.precoFinal + '**.\n\n' +
+        'Simula\u00E7\u00E3o sem juros, sujeita a aprova\u00E7\u00E3o de financiamento.\n\n' +
+        'Qual destas op\u00E7\u00F5es seria mais conveniente para si?';
+    }
+  },
+  {
+    id: 'm2',
+    rotulo: 'Modelo 2',
+    titulo: 'Comercial e persuasivo',
+    nome: 'Modelo 2 \u2014 Comercial e persuasivo',
+    desc: 'Destaca a oportunidade e valoriza as condi\u00E7\u00F5es especiais da compra.',
+    montar(d){
+      return 'Ol\u00E1, ' + d.nome + '! Como est\u00E1?\n\n' +
+        'Temos uma excelente oportunidade para si!\n\n' +
+        'Conforme solicitado, apresentamos a nossa proposta para o ' + d.carro + ':\n\n' +
+        '**Condi\u00E7\u00F5es especiais:**\n' +
+        'Valor original: ' + d.preco + '\n' +
+        (d.temDesc ? 'Desconto \u00E0 vista: ' + d.desconto + '\nValor com desconto: ' + d.precoFinal + '\n' : '') +
+        'IVA (14%): ' + d.iva + '\n' +
+        '**Total com IVA: ' + d.total + '**\n\n' +
+        'E temos boas condi\u00E7\u00F5es para facilitar a sua compra!\n\n' +
+        'Com uma entrada de ' + d.entrada + ', poder\u00E1 escolher uma das seguintes op\u00E7\u00F5es:\n' +
+        '- 12x de ' + d.p12 + ';\n' +
+        '- 24x de ' + d.p24 + ';\n' +
+        '- 36x de ' + d.p36 + '.\n\n' +
+        'Prefere pagar \u00E0 vista? Conseguimos oferecer-lhe o ' + d.carro + ' por apenas **' + d.precoFinal + '**.\n\n' +
+        'Simula\u00E7\u00E3o sem juros, sujeita a aprova\u00E7\u00E3o de financiamento.\n\n' +
+        'O que lhe parece esta oportunidade?';
+    }
+  },
+  {
+    id: 'm3',
+    rotulo: 'Modelo 3',
+    titulo: 'Elegante e personalizado',
+    nome: 'Modelo 3 \u2014 Elegante e personalizado',
+    desc: 'Abordagem cuidada com resumo financeiro e op\u00E7\u00F5es A, B e C.',
+    montar(d){
+      return 'Muito boa tarde, ' + d.nome + '!\n\n' +
+        'Foi um prazer conversar consigo.\n\n' +
+        'Conforme combinado, segue a nossa proposta comercial para a aquisi\u00E7\u00E3o do ' + d.carro + '.\n\n' +
+        '**Resumo financeiro:**\n' +
+        '- Pre\u00E7o do ve\u00EDculo: ' + d.preco + '\n' +
+        (d.temDesc ? '- Desconto para pagamento \u00E0 vista: ' + d.desconto + '\n- Pre\u00E7o com desconto: ' + d.precoFinal + '\n' : '') +
+        '- IVA de 14%: ' + d.iva + '\n' +
+        '- Total com IVA: ' + d.total + '\n\n' +
+        'Pensando em proporcionar-lhe maior flexibilidade, disponibilizamos a possibilidade de uma entrada de ' + d.entrada + ', com o restante valor distribu\u00EDdo da seguinte forma:\n\n' +
+        '**Op\u00E7\u00E3o A:** 12x de ' + d.p12 + '\n' +
+        '**Op\u00E7\u00E3o B:** 24x de ' + d.p24 + '\n' +
+        '**Op\u00E7\u00E3o C:** 36x de ' + d.p36 + '\n\n' +
+        'Caso prefira liquidar o valor de uma s\u00F3 vez, poder\u00E1 beneficiar do pre\u00E7o especial de **' + d.precoFinal + '**.\n\n' +
+        'Simula\u00E7\u00E3o sem juros, sujeita a aprova\u00E7\u00E3o de financiamento.\n\n' +
+        'Estamos dispon\u00EDveis para ajud\u00E1-lo a encontrar a melhor solu\u00E7\u00E3o.\n\n' +
+        'Qual seria a sua prefer\u00EAncia?';
+    }
+  },
+  {
+    id: 'm4',
+    rotulo: 'Modelo 4',
+    titulo: 'Foco na facilidade de pagamento',
+    nome: 'Modelo 4 \u2014 Foco na facilidade de pagamento',
+    desc: 'Salienta os planos mensais de 12, 24 e 36 meses para facilitar a decis\u00E3o.',
+    montar(d){
+      return 'Ol\u00E1, ' + d.nome + '! Tudo bem consigo?\n\n' +
+        'Temos uma proposta interessante para facilitar a compra do seu pr\u00F3ximo autom\u00F3vel!\n\n' +
+        '**' + d.carro + '**\n' +
+        'Valor do ve\u00EDculo: ' + d.preco + '\n' +
+        (d.temDesc ? 'Desconto \u00E0 vista: ' + d.desconto + '\nValor com desconto: ' + d.precoFinal + '\n' : '') +
+        'IVA (14%): ' + d.iva + '\n' +
+        '**Total com IVA: ' + d.total + '**\n\n' +
+        'Para n\u00E3o precisar de pagar tudo de uma s\u00F3 vez, poder\u00E1 come\u00E7ar com uma entrada de ' + d.entrada + ' e escolher o plano que melhor se adapta \u00E0 sua disponibilidade:\n' +
+        '- 12 meses: ' + d.p12 + '/m\u00EAs;\n' +
+        '- 24 meses: ' + d.p24 + '/m\u00EAs;\n' +
+        '- 36 meses: ' + d.p36 + '/m\u00EAs.\n\n' +
+        'Se tiver disponibilidade para pagamento imediato, tamb\u00E9m conseguimos chegar ao valor especial de **' + d.precoFinal + '**.\n\n' +
+        'Simula\u00E7\u00E3o sem juros, sujeita a aprova\u00E7\u00E3o de financiamento.\n\n' +
+        'Qual destas modalidades faz mais sentido para si?';
+    }
+  },
+  {
+    id: 'm5',
+    rotulo: 'Modelo 5',
+    titulo: 'Pr\u00F3ximo e envolvente',
+    nome: 'Modelo 5 \u2014 Pr\u00F3ximo e envolvente',
+    desc: 'Linguagem pr\u00F3xima e calorosa para criar liga\u00E7\u00E3o imediata com o cliente.',
+    montar(d){
+      return 'Ol\u00E1, ' + d.nome + '! Espero que esteja tudo bem!\n\n' +
+        'Tenho boas not\u00EDcias para si. J\u00E1 temos preparada a proposta para o ' + d.carro + '!\n\n' +
+        'Veja as condi\u00E7\u00F5es:\n' +
+        '- Valor inicial: ' + d.preco + '\n' +
+        (d.temDesc ? '- Desconto \u00E0 vista: ' + d.desconto + '\n- Valor com desconto: ' + d.precoFinal + '\n' : '') +
+        '- IVA (14%): ' + d.iva + '\n' +
+        '- Total com IVA: ' + d.total + '\n\n' +
+        'E o melhor \u00E9 que n\u00E3o precisa de pagar tudo de uma vez!\n\n' +
+        'Com uma entrada de ' + d.entrada + ', pode escolher:\n' +
+        '1. 12 presta\u00E7\u00F5es de ' + d.p12 + ';\n' +
+        '2. 24 presta\u00E7\u00F5es de ' + d.p24 + ';\n' +
+        '3. 36 presta\u00E7\u00F5es de ' + d.p36 + '.\n\n' +
+        'Tamb\u00E9m temos a possibilidade de pagamento \u00E0 vista pelo valor especial de **' + d.precoFinal + '**.\n\n' +
+        'Simula\u00E7\u00E3o sem juros, sujeita a aprova\u00E7\u00E3o de financiamento.\n\n' +
+        'Diga-me, ' + d.nome + ', qual das op\u00E7\u00F5es gostaria de considerar?';
+    }
+  },
+  {
+    id: 'm6',
+    rotulo: 'Modelo 6',
+    titulo: 'Foco no fecho da venda',
+    nome: 'Modelo 6 \u2014 Foco no fecho da venda',
+    desc: 'Orientado para avan\u00E7ar rapidamente para o fecho do neg\u00F3cio.',
+    montar(d){
+      return 'Ol\u00E1, ' + d.nome + '! Tudo bem?\n\n' +
+        'Gostaria de saber se podemos avan\u00E7ar com a sua proposta para o ' + d.carro + '.\n\n' +
+        'Conseguimos apresentar-lhe as seguintes condi\u00E7\u00F5es:\n\n' +
+        '**Pre\u00E7o e condi\u00E7\u00F5es comerciais**\n' +
+        'Pre\u00E7o original: ' + d.preco + '\n' +
+        (d.temDesc ? 'Desconto \u00E0 vista: ' + d.desconto + '\nValor com desconto: ' + d.precoFinal + '\n' : '') +
+        'IVA (14%): ' + d.iva + '\n' +
+        '**Total com IVA: ' + d.total + '**\n\n' +
+        '**Facilidades de pagamento**\n' +
+        'Entrada inicial: ' + d.entrada + '.\n\n' +
+        'Saldo distribu\u00EDdo por uma das seguintes op\u00E7\u00F5es:\n' +
+        '- 12x de ' + d.p12 + ';\n' +
+        '- 24x de ' + d.p24 + ';\n' +
+        '- 36x de ' + d.p36 + '.\n\n' +
+        'Ou poder\u00E1 aproveitar o pre\u00E7o especial de **' + d.precoFinal + '**, atrav\u00E9s de pagamento \u00E0 vista.\n\n' +
+        'Simula\u00E7\u00E3o sem juros, sujeita a aprova\u00E7\u00E3o de financiamento.\n\n' +
+        'Podemos avan\u00E7ar com a op\u00E7\u00E3o que melhor lhe convier?';
+    }
+  }
+];
+function normalizarModeloMsg(id){
+  return MODELOS_MENSAGEM.some(m => m.id === id) ? id : 'm1';
+}
+function modeloMensagemAtivo(modeloId){
+  const alvo = normalizarModeloMsg(modeloId || (LOJA && LOJA.modeloMsg));
+  return MODELOS_MENSAGEM.find(m => m.id === alvo) || MODELOS_MENSAGEM[0];
+}
+let modeloMsgPendente = null;
+let LOJA = { dados:'', zap:'', avatar:'', email:'', modeloMsg:'m1' };   /* R122: email da loja = resposta do cliente */
 let AVATAR_TMP = null;                     /* foto escolhida mas ainda n\u00E3o guardada */
 
 function carregarLoja(){
@@ -4104,8 +4362,9 @@ function carregarLoja(){
     LOJA = { dados:  (o && o.dados)  ? String(o.dados) : '',
              zap:    (o && o.zap)    ? String(o.zap).replace(/\D/g,'').slice(0,9) : '',
              avatar: (o && o.avatar) ? String(o.avatar) : '',
-             email:  (o && o.email)  ? String(o.email) : '' };
-  }catch(e){ LOJA = { dados:'', zap:'', avatar:'', email:'' }; }
+             email:  (o && o.email)  ? String(o.email) : '',
+             modeloMsg: normalizarModeloMsg(o && o.modeloMsg) };
+  }catch(e){ LOJA = { dados:'', zap:'', avatar:'', email:'', modeloMsg:'m1' }; }
 }
 
 /* iniciais do nome da loja para a foto por omiss\u00E3o */
@@ -4191,6 +4450,7 @@ function renderPerfilLoja(){
   if (em) em.textContent = (LOJA.email || '').trim() || '\u2014 n\u00E3o preenchido \u2014';
   renderPerfilIndicadores();
   renderPerfilPlano();
+  if (typeof renderModeloMensagemUI === 'function') renderModeloMensagemUI();
 }
 
 /* R140 · activação de demonstração de planos, sem integração de pagamentos. */
@@ -4764,9 +5024,10 @@ const TITLES = {
   cliente:['Cliente','Or\u00E7amentos enviados a este cliente'],
   vendas:['Vendas','Funil comercial e neg\u00F3cios em curso'],
   perfil:['Perfil','Dados da loja e prefer\u00EAncias'],
-  planos:['Planos','Compare os planos e escolha o mais adequado à sua loja.']
+  planos:['Planos','Compare os planos e escolha o mais adequado à sua loja.'],
+  modelosmsg:['Modelos de Mensagem','Escolha o modelo de mensagem usado nos or\u00E7amentos e envios do app.']
 };
-const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos'];
+const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg'];
 
 /* cabecalhos de p\u00E1gina sem bot\u00F5es ficam vazios no desktop (o t\u00EDtulo j\u00E1 est\u00E1 na appbar) */
 function marcarCabecalhosVazios(){
@@ -4787,15 +5048,17 @@ function ir(page){
   PAGES.forEach(p => document.getElementById('pg-' + p).classList.toggle('hidden', p !== page));
   if (page === 'perfil' && typeof renderPerfilIndicadores === 'function') renderPerfilIndicadores();
   if (page === 'planos' && typeof renderPerfilPlano === 'function') renderPerfilPlano();
+  if (page === 'modelosmsg' && typeof renderModelosMensagem === 'function') renderModelosMensagem();
+  if (page === 'orcamento' && typeof renderModeloMensagemUI === 'function') renderModeloMensagemUI();
 
   document.getElementById('barTitle').textContent = TITLES[page][0];
   const barSub = document.getElementById('barSub');
   if (barSub) barSub.textContent = TITLES[page][1];
   setTimeout(sincronizarSub, 0);
-  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos');
+  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg');
   document.getElementById('btnBack').style.visibility = voltar ? 'visible' : 'hidden';
   document.querySelector('.brand').classList.toggle('com-voltar', voltar);
-  document.querySelector('.brand').classList.toggle('planos-voltar', page === 'planos');
+  document.querySelector('.brand').classList.toggle('planos-voltar', page === 'planos' || page === 'modelosmsg');
 
   if (page === 'vendas') renderVendas();
   else if (typeof pararContadoresVendas === 'function') pararContadoresVendas();
@@ -4807,7 +5070,7 @@ function ir(page){
   const raiz = (page === 'detalhe' || page === 'orcamento') ? 'modelos'
              : (page === 'cliente') ? 'clientes'
              : (page === 'orcdetalhe') ? 'listaorc'
-             : (page === 'planos') ? 'perfil' : page;
+             : (page === 'planos' || page === 'modelosmsg') ? 'perfil' : page;
   document.querySelectorAll('.nav, .nav-item').forEach(n => {
     const ativo = n.dataset.go === raiz;
     if (ativo && !n.classList.contains('on')) tocarIcone(n);
@@ -5183,7 +5446,7 @@ __btnEncerrar.addEventListener('click', async () => {
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
-  if (paginaAtual() === 'planos'){ ir('perfil'); return; }
+  if (paginaAtual() === 'planos' || paginaAtual() === 'modelosmsg'){ ir('perfil'); return; }
   const novaVolta = document.getElementById('pg-cliente').classList.contains('hidden')
     ? 'modelos' : 'clientes';
   ir(novaVolta);
@@ -6142,7 +6405,8 @@ document.getElementById('btnGuardarLoja').addEventListener('click', () => {
     dados: document.getElementById('lDados').value.trim().replace(/\s+/g,' '),
     zap:   document.getElementById('lZap').value.replace(/\D/g,'').slice(0,9),
     avatar: AVATAR_TMP !== null ? AVATAR_TMP : LOJA.avatar,
-    email: emailNovo
+    email: emailNovo,
+    modeloMsg: normalizarModeloMsg(LOJA && LOJA.modeloMsg)
   };
   AVATAR_TMP = null;
   guardarLoja(); renderPerfilLoja(); renderAvatarLoja();
@@ -6272,6 +6536,10 @@ function preencherResumoEnvio(preco, catalogo, desconto){
   const entrada = Math.min(Math.max(ENTRADA_ORC, 0), Math.max(preco, 0));
   const saldo = Math.max(preco - entrada, 0);
   g('reCarro').textContent = atual ? atual.nome : '\u2014';
+  const subEnv = g('subEnviar');
+  if (subEnv && typeof modeloMensagemAtivo === 'function'){
+    subEnv.textContent = 'WhatsApp ou email \u00B7 ' + modeloMensagemAtivo().nome;
+  }
   definirValores({ rePreco: preco, reIva: ivaDe(preco), reTotal: totalComIva(preco) }, true);
   ['reEnt','reSaldo','re12','re24','re36','reDesc'].forEach(id => {
     const el = g(id);
@@ -6311,36 +6579,37 @@ function mensagem(){
   return textoOrcamento(nome, atual, atual.preco, entrada, DESCONTO_ORC);
 }
 
-/* ---- helpers de or\u00E7amento ---- *//* ---- helpers de or\u00E7amento ---- */
-function textoOrcamento(nome, carro, preco, entrada, desc){
-  /* R91: o desconto aparece escrito no texto e TODOS os valores (IVA, total,
-     saldo, prestacoes e valor a vista) sao calculados sobre o preco com desconto,
-     para a mensagem nunca contradizer a simulacao do ecra. */
+/* ---- helpers de or\u00E7amento ---- */
+function comporTextoModelo(nome, carro, preco, entrada, desc, modeloId){
   const desconto = Math.min(Math.max(Number(desc) || 0, 0), Number(preco) || 0);
   const precoFinal = valorAVista(preco, desconto);
   const entradaFinal = Math.min(Math.max(Number(entrada) || 0, 0), precoFinal);
   const saldo = Math.max(precoFinal - entradaFinal, 0);
-  /* R155: no texto enviado mostra-se a prestação normal, sem o valor da última parcela. */
   const parcelaEnvio = meses => {
     const base = prestacao(saldo, meses).base;
     return fmt(base > 0 ? base : Math.round(saldo / meses) || 0);
   };
-  return 'Ol\u00E1 ' + nome + ', tudo bem?\n\n' +
-    'Conforme falamos, segue o or\u00E7amento:\n' +
-    carro.nome + '\n\n' +
-    'Valor: ' + fmt(preco) + '\n' +
-    (desconto > 0 ? 'Desconto \u00E0 vista: ' + fmt(desconto) + '\n' +
-                    'Valor com desconto: ' + fmt(precoFinal) + '\n' : '') +
-    'IVA 14%: ' + fmt(ivaDe(precoFinal)) + '\n' +
-    'Total com IVA: ' + fmt(totalComIva(precoFinal)) + '\n\n' +
-    'Podemos trabalhar com uma entrada de ' + fmt(entradaFinal) + ' e o saldo em:\n' +
-    '- 12x de ' + parcelaEnvio(12) + ', ou\n' +
-    '- 24x de ' + parcelaEnvio(24) + ', ou\n' +
-    '- 36x de ' + parcelaEnvio(36) + ',\n' +
-    'Ou, ainda, se quiser pagar \u00E0 vista, conseguimos chegar no incr\u00EDvel valor de ' +
-    fmt(precoFinal) + '\n\n' +
-    'Simula\u00E7\u00E3o sem juros, sujeita a aprova\u00E7\u00E3o de financiamento.\n\n' +
-    'O que acha?';
+  const modelo = modeloMensagemAtivo(modeloId);
+  return modelo.montar({
+    nome: nome || 'Cliente',
+    carro: (carro && carro.nome) ? carro.nome : 'Viatura',
+    preco: fmt(preco),
+    temDesc: desconto > 0,
+    desconto: fmt(desconto),
+    precoFinal: fmt(precoFinal),
+    iva: fmt(ivaDe(precoFinal)),
+    total: fmt(totalComIva(precoFinal)),
+    entrada: fmt(entradaFinal),
+    p12: parcelaEnvio(12),
+    p24: parcelaEnvio(24),
+    p36: parcelaEnvio(36)
+  });
+}
+
+function textoOrcamento(nome, carro, preco, entrada, desc, modeloId){
+  /* R91/R155: usa o modelo de mensagem activo em todo o app e remove marcadores **
+     para que WhatsApp e email apresentem texto limpo. */
+  return comporTextoModelo(nome, carro, preco, entrada, desc, modeloId).replace(/\*\*([^*]+)\*\*/g, '$1');
 }
 
 /* aviso dentro de um popup + marca o campo com erro */
@@ -7109,31 +7378,119 @@ document.getElementById('pg-perfil').addEventListener('click', e => {
   if (b.dataset.exportar === 'pdf') exportarPDF(); else exportarCSV();
 });
 
-/* ---------- MODELO DE MENSAGEM (ver o texto que vai para o WhatsApp) ---------- */
-document.getElementById('btnVerModelo').addEventListener('click', async () => {
-  /* R67: mostra os valores do orcamento mais recente, com um nome de cliente generico. */
-  const ex = ORCAMENTOS[0];
-  const carro = ex ? (CARROS.find(c => c.id === ex.carro) || { nome: nomeDoCarro(ex), preco: ex.preco }) : CARROS[0];
-  const texto = textoOrcamento(
-    'Cliente x',
-    carro,
-    ex ? ex.preco : carro.preco,
-    ex ? ex.entrada : Math.round(carro.preco / 10),
-    ex ? ex.desc : 0
-  );
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    try{ await navigator.clipboard.writeText(texto); toast('Modelo de mensagem copiado'); }
-    catch(err){ toast('Modelo de mensagem gerado'); }
-  } else toast('Modelo de mensagem gerado');
-  const w = window.open('', '_blank');
-  if (!w) return;
-  w.document.write('<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Modelo de mensagem</title>' +
-    '<style>body{font-family:Arial,sans-serif;margin:26px;color:#1e2724}h1{font-size:16px}' +
-    'pre{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.55;background:#f6f9f7;' +
-    'border:1px solid #d8dedb;border-radius:10px;padding:16px}<\/style><\/head><body>' +
-    '<h1>Modelo de mensagem \u2014 o que o cliente recebe</h1><pre>' + esc(texto) + '</pre><\/body><\/html>');
-  w.document.close();
+/* ---------- MODELOS DE MENSAGEM (p\u00E1gina + popup + aplica\u00E7\u00E3o global) ---------- */
+function formatarPreviewModeloHTML(textoBruto){
+  return esc(textoBruto).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function renderModelosMensagem(){
+  const lista = document.getElementById('listaModelosMsg');
+  if (!lista) return;
+  const ativoId = modeloMensagemAtivo().id;
+  lista.innerHTML = MODELOS_MENSAGEM.map(m => {
+    const ativo = m.id === ativoId;
+    return '<button type="button" class="msg-card' + (ativo ? ' activo' : '') + '" data-modelo-msg="' + m.id + '" role="listitem" aria-pressed="' + (ativo ? 'true' : 'false') + '">' +
+      '<div class="msg-card-top">' +
+        '<span class="msg-num">' + esc(m.rotulo) + '</span>' +
+        (ativo ? '<span class="msg-card-status">Activo</span>' : '') +
+      '</div>' +
+      '<h4>' + esc(m.titulo) + '</h4>' +
+      '<p class="msg-card-desc">' + esc(m.desc) + '</p>' +
+      '<div class="msg-card-foot">' +
+        '<span>' + (ativo ? 'Modelo activo no app' : 'Ver e aplicar') + '</span>' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
+      '</div>' +
+    '</button>';
+  }).join('');
+}
+
+function renderModeloMensagemUI(){
+  const ativo = modeloMensagemAtivo();
+  const elPerfil = document.getElementById('perfilModeloMsgAtivo');
+  if (elPerfil) elPerfil.textContent = ativo.nome;
+  const elOrc = document.getElementById('orcModeloMsgAtivo');
+  if (elOrc) elOrc.textContent = ativo.nome;
+  const subEnv = document.getElementById('subEnviar');
+  if (subEnv) subEnv.textContent = 'WhatsApp ou email \u00B7 ' + ativo.nome;
+  renderModelosMensagem();
+}
+
+function abrirModalModeloMsg(modeloId){
+  const modelo = modeloMensagemAtivo(modeloId);
+  modeloMsgPendente = modelo.id;
+  const ehAtivo = modelo.id === modeloMensagemAtivo().id;
+  const tt = document.getElementById('ttModeloMsg');
+  const sub = document.getElementById('subModeloMsg');
+  const prev = document.getElementById('prevModeloMsg');
+  const btnAplicar = document.getElementById('btnAplicarModeloMsg');
+  if (tt) tt.textContent = modelo.nome;
+  if (sub) sub.textContent = ehAtivo
+    ? 'Este modelo est\u00E1 actualmente activo em todo o app.'
+    : 'Pr\u00E9-visualiza\u00E7\u00E3o do modelo que ser\u00E1 aplicado em todo o app.';
+  if (prev){
+    const textoPreview = comporTextoModelo(
+      'Cliente X',
+      { nome: 'Toyota Corolla 2018' },
+      9750000,
+      2000000,
+      450000,
+      modelo.id
+    );
+    prev.innerHTML = formatarPreviewModeloHTML(textoPreview);
+  }
+  if (btnAplicar) btnAplicar.textContent = 'Aplicar';
+  const modal = document.getElementById('mModeloMsg');
+  if (modal){
+    modal.classList.add('open');
+    reiniciarScroll(modal);
+    setTimeout(() => { if (btnAplicar) btnAplicar.focus(); }, 80);
+  }
+}
+
+function aplicarModeloMsgSelecionado(){
+  if (!modeloMsgPendente) return;
+  const modelo = modeloMensagemAtivo(modeloMsgPendente);
+  LOJA = Object.assign({}, LOJA || {}, { modeloMsg: modelo.id });
+  guardarLoja();
+  modeloMsgPendente = null;
+  const modal = document.getElementById('mModeloMsg');
+  if (modal) modal.classList.remove('open');
+  renderModeloMensagemUI();
+  toast('Modelo aplicado em todo o app: ' + modelo.nome);
+}
+
+document.getElementById('listaModelosMsg').addEventListener('click', e => {
+  const card = e.target.closest('[data-modelo-msg]');
+  if (!card) return;
+  e.preventDefault();
+  abrirModalModeloMsg(card.dataset.modeloMsg);
 });
+document.getElementById('btnAplicarModeloMsg').addEventListener('click', aplicarModeloMsgSelecionado);
+document.getElementById('mModeloMsg').addEventListener('click', e => {
+  if (e.target === e.currentTarget){
+    e.currentTarget.classList.remove('open');
+    modeloMsgPendente = null;
+  }
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-close="mModeloMsg"]')) modeloMsgPendente = null;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('mModeloMsg').classList.contains('open')){
+    document.getElementById('mModeloMsg').classList.remove('open');
+    modeloMsgPendente = null;
+  }
+});
+const linhaModeloMsgEl = document.getElementById('linhaModeloMsg');
+if (linhaModeloMsgEl){
+  linhaModeloMsgEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      ir('modelosmsg');
+    }
+  });
+}
+renderModeloMensagemUI();
 
 /* ---------- CLIENTES (agrupados) ---------- */
 function esc(t){ return String(t).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
@@ -7604,7 +7961,7 @@ function adotarDadosDeOutroSeparador(){
   if (pg === 'listaorc') renderFiltrosOrc();
   if (pg === 'orcdetalhe' && orcAberto) abrirOrcDetalhe(orcAberto);
   if (pg === 'cliente' && clienteAtual) abrirCliente(clienteAtual.nome, clienteAtual.tel, true);
-  if (mudouLoja){ renderAvatarLoja(); renderPerfilLoja(); }
+  if (mudouLoja){ renderAvatarLoja(); renderPerfilLoja(); if (typeof renderModeloMensagemUI === 'function') renderModeloMensagemUI(); }
 
   sincronizarContadores();
 }
