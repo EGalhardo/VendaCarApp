@@ -242,6 +242,28 @@
     font-size:10.5px;color:var(--muted);line-height:1.15;margin:1px 0 0;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw;
   }
+  .status-ligacao{
+    display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+    color:#168b55;font-size:12px;font-weight:800;letter-spacing:.4px;line-height:1;white-space:nowrap;
+  }
+  .status-ligacao-visual{position:relative;display:block;width:16px;height:16px;flex:0 0 16px}
+  .status-ligacao-halo{
+    position:absolute;inset:2px;border:2px solid currentColor;border-radius:50%;
+    opacity:0;transform:scale(.65);animation:statusLigacaoPulse 1s ease-out infinite;
+  }
+  .status-ligacao-halo.atrasado{animation-delay:.4s}
+  .status-ligacao-ponto{position:absolute;z-index:1;top:4px;left:4px;width:8px;height:8px;border-radius:50%;background:currentColor}
+  .status-ligacao[data-rede="off"]{color:#d64545}
+  .status-ligacao[data-rede="off"] .status-ligacao-halo{display:none;animation:none}
+  html[data-tema="escuro"] .status-ligacao[data-rede="on"]{color:#34d97a}
+  html[data-tema="escuro"] .status-ligacao[data-rede="off"]{color:#f2726b}
+  @keyframes statusLigacaoPulse{
+    0%{opacity:.5;transform:scale(.65)}
+    100%{opacity:0;transform:scale(1.9)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .status-ligacao-halo{animation:none;opacity:0}
+  }
   /* aviso rapido (toast) */
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
@@ -1949,6 +1971,10 @@
     .bar{padding:0 8px;gap:4px}
     .brand{padding:0 6px 0 10px}
     .bar-tit h1{font-size:13px}
+    .status-ligacao{gap:4px;font-size:10px}
+    .status-ligacao-visual{width:14px;height:14px;flex-basis:14px}
+    .status-ligacao-halo{inset:1px}
+    .status-ligacao-ponto{top:3px;left:3px}
     .who .av{width:28px;height:28px;font-size:10.5px}
     .who .oi{font-size:8.5px;max-width:84px}
     .bar-sep{height:20px}
@@ -1971,6 +1997,7 @@
   @media (max-width:340px){
     .brand .logo{height:20px;max-width:70px}
     .bar-tit h1{font-size:12px}
+    .status-ligacao-texto{display:none}
     .who .oi{max-width:62px;font-size:8px}
     .funil-grid{grid-template-columns:1fr}
     .etapa .l{min-height:0}
@@ -2367,6 +2394,14 @@ setTimeout(function(){
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M15 19l-7-7 7-7"/></svg>
     </button>
+    <div class="status-ligacao" id="statusLigacao" data-rede="on" role="status" aria-live="polite" aria-label="Ligação online">
+      <span class="status-ligacao-visual" aria-hidden="true">
+        <span class="status-ligacao-halo"></span>
+        <span class="status-ligacao-halo atrasado"></span>
+        <span class="status-ligacao-ponto"></span>
+      </span>
+      <span class="status-ligacao-texto" id="statusLigacaoTexto">ONLINE</span>
+    </div>
     <div class="bar-tit">
       <h1 id="barTitle">Autom&#243;vel</h1>
       <p id="barSub">Gest&#227;o de estoque de ve&#237;culos</p>
@@ -6677,9 +6712,18 @@ function exigeRede(){
   return false;
 }
 
-/* estado da liga\u00E7\u00E3o (j\u00E1 n\u00E3o h\u00E1 c\u00E1psula na appbar) */
 function renderEstadoRede(){
   /* R72: icone da ligacao na appbar (Globe verde / Globe Off vermelho) */
+  const estado = document.getElementById('statusLigacao');
+  if (estado){
+    const on = temRede();
+    const textoEstado = document.getElementById('statusLigacaoTexto');
+    estado.dataset.rede = on ? 'on' : 'off';
+    estado.title = on ? 'Ligação online' : 'Sem ligação à internet';
+    estado.setAttribute('aria-label', estado.title);
+    if (textoEstado) textoEstado.textContent = on ? 'ONLINE' : 'OFFLINE';
+  }
+
   const icone = document.getElementById('btnIdioma');
   if (icone){
     const on = temRede();
