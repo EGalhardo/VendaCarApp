@@ -1639,7 +1639,7 @@
 
     .navbar{
       grid-area:navbar;display:flex;align-items:center;background:#fff;
-      border-top:1px solid var(--line);
+      border-top:1px solid #fff;
       /* R89: respeita a barra de gestos do iPhone e fica sempre visivel */
       padding-bottom:calc(4px + env(safe-area-inset-bottom));
       min-height:56px;
@@ -1927,7 +1927,7 @@
     }
     .navbar{
       display:flex!important;grid-area:navbar;position:fixed;left:0;right:0;bottom:0;z-index:60;
-      align-items:center;background:#fff;border-top:1px solid var(--line);
+      align-items:center;background:#fff;border-top:1px solid #fff;
       padding:0 0 calc(4px + env(safe-area-inset-bottom));min-height:56px;
     }
     html[data-tema="escuro"] .navbar{background:#040d1f;border-top-color:#17375e}
@@ -1956,7 +1956,7 @@
       position:fixed;left:0;right:0;bottom:0;z-index:60;
       height:auto!important;min-height:0!important;
       padding:0 0 env(safe-area-inset-bottom);margin:0;
-      background:#fff;border-top:1px solid var(--gray-line);
+      background:#fff;border-top:1px solid #fff;
     }
     .navbar .nav-item{flex:1;flex-direction:column;gap:3px;padding:8px 2px 9px;font-size:10.5px;height:auto}
     .navbar .nav-item .ico,.navbar .nav-item svg{width:20px;height:20px}
