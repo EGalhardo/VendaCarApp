@@ -1036,8 +1036,9 @@
   #pg-modelosmsg .page-head .btn.ghost:hover{background:#fff;border-color:#9eaca5;color:#246b3c}
   #pg-modelosmsg .page-head .btn.ghost:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
   #mModeloMsg .modal{max-width:560px}
-  .msg-preview-box{padding:16px;border:1px solid var(--line);border-radius:12px;background:#f8faf9;color:var(--ink);font-size:13px;line-height:1.62;white-space:pre-line;max-height:50vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .msg-preview-box strong{font-weight:800;color:var(--ink)}
+  #mModeloMsg .modal .body{padding:8px;border-radius:12px;background:#fff}
+  .msg-preview-box{padding:16px;border:1px solid #d8dedb;border-radius:12px;background:#fff;color:#1e2724;font-size:13px;line-height:1.62;white-space:pre-line;max-height:50vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .msg-preview-box strong{font-weight:800;color:#1e2724}
   .orc-modelo-bar{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8faf9;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .orc-modelo-info{font-size:11.5px;line-height:1.4;color:var(--muted);min-width:0}
   .orc-modelo-info b{color:var(--ink);font-weight:750}
@@ -1047,11 +1048,12 @@
   html[data-tema="escuro"] .msg-card.activo{border-color:#16c25a;box-shadow:0 0 0 2px rgba(22,194,90,.18)}
   html[data-tema="escuro"] .msg-num{background:#071a2e;color:#c6d6ec}
   html[data-tema="escuro"] .msg-card.activo .msg-num,html[data-tema="escuro"] .msg-card-status{background:#062a24;border-color:#0a3b30;color:#63dc92}
-  html[data-tema="escuro"] .msg-card h4,html[data-tema="escuro"] .msg-preview-box,html[data-tema="escuro"] .msg-preview-box strong,html[data-tema="escuro"] .orc-modelo-info b{color:#eaf1fb}
+  html[data-tema="escuro"] .msg-card h4,html[data-tema="escuro"] .orc-modelo-info b{color:#eaf1fb}
   html[data-tema="escuro"] .msg-card-foot{border-color:#17375e;color:#63dc92}
   html[data-tema="escuro"] #pg-modelosmsg .page-head .btn.ghost{background:#fff;border-color:#c7d1cc;color:#246b3c}
   html[data-tema="escuro"] #pg-modelosmsg .page-head .btn.ghost:hover{background:#fff;border-color:#9eaca5;color:#246b3c}
-  html[data-tema="escuro"] .msg-preview-box,html[data-tema="escuro"] .orc-modelo-bar{background:#071528;border-color:#17375e}
+  html[data-tema="escuro"] .msg-preview-box,html[data-tema="escuro"] .msg-preview-box strong{color:#1e2724}
+  html[data-tema="escuro"] .orc-modelo-bar{background:#071528;border-color:#17375e}
   @media (max-width:680px){
     .msg-grid{grid-template-columns:1fr;gap:10px}
     .msg-card{padding:14px}
