@@ -252,11 +252,19 @@
     opacity:0;transform:scale(.65);animation:statusLigacaoPulse 1s ease-out infinite;
   }
   .status-ligacao-halo.atrasado{animation-delay:.4s}
-  .status-ligacao-ponto{position:absolute;z-index:1;top:4px;left:4px;width:8px;height:8px;border-radius:50%;background:currentColor}
-  .status-ligacao[data-rede="off"]{color:#d64545}
+  .status-ligacao-fundo{
+    position:absolute;z-index:0;top:-4px;left:-4px;width:24px;height:24px;border-radius:50%;
+    background:radial-gradient(circle,var(--status-ligacao-aura) 0%,transparent 100%);
+  }
+  .status-ligacao-ponto{
+    position:absolute;z-index:2;top:4px;left:4px;width:8px;height:8px;border-radius:50%;
+    background:currentColor;
+  }
+  .status-ligacao[data-rede="on"]{--status-ligacao-aura:rgba(47,158,68,.24)}
+  .status-ligacao[data-rede="off"]{color:#d64545;--status-ligacao-aura:rgba(214,69,69,.2)}
   .status-ligacao[data-rede="off"] .status-ligacao-halo{display:none;animation:none}
-  html[data-tema="escuro"] .status-ligacao[data-rede="on"]{color:#34d97a}
-  html[data-tema="escuro"] .status-ligacao[data-rede="off"]{color:#f2726b}
+  html[data-tema="escuro"] .status-ligacao[data-rede="on"]{color:#34d97a;--status-ligacao-aura:rgba(52,217,122,.26)}
+  html[data-tema="escuro"] .status-ligacao[data-rede="off"]{color:#f2726b;--status-ligacao-aura:rgba(242,114,107,.22)}
   @keyframes statusLigacaoPulse{
     0%{opacity:.5;transform:scale(.65)}
     100%{opacity:0;transform:scale(1.9)}
@@ -1973,6 +1981,7 @@
     .bar-tit h1{font-size:13px}
     .status-ligacao{gap:4px;font-size:10px}
     .status-ligacao-visual{width:14px;height:14px;flex-basis:14px}
+    .status-ligacao-fundo{top:-5px;left:-5px}
     .status-ligacao-halo{inset:1px}
     .status-ligacao-ponto{top:3px;left:3px}
     .who .av{width:28px;height:28px;font-size:10.5px}
@@ -2405,6 +2414,7 @@ setTimeout(function(){
         <span class="status-ligacao-visual" aria-hidden="true">
           <span class="status-ligacao-halo"></span>
           <span class="status-ligacao-halo atrasado"></span>
+          <span class="status-ligacao-fundo"></span>
           <span class="status-ligacao-ponto"></span>
         </span>
         <span class="status-ligacao-texto" id="statusLigacaoTexto">ONLINE</span>
