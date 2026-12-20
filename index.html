@@ -2394,14 +2394,6 @@ setTimeout(function(){
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M15 19l-7-7 7-7"/></svg>
     </button>
-    <div class="status-ligacao" id="statusLigacao" data-rede="on" role="status" aria-live="polite" aria-label="Ligação online">
-      <span class="status-ligacao-visual" aria-hidden="true">
-        <span class="status-ligacao-halo"></span>
-        <span class="status-ligacao-halo atrasado"></span>
-        <span class="status-ligacao-ponto"></span>
-      </span>
-      <span class="status-ligacao-texto" id="statusLigacaoTexto">ONLINE</span>
-    </div>
     <div class="bar-tit">
       <h1 id="barTitle">Autom&#243;vel</h1>
       <p id="barSub">Gest&#227;o de estoque de ve&#237;culos</p>
@@ -2409,6 +2401,14 @@ setTimeout(function(){
 
     <div class="bar-acoes">
       <!-- R113: o globo deixou de ser o indicador de rede e passou a abrir o menu de idiomas -->
+      <div class="status-ligacao" id="statusLigacao" data-rede="on" role="status" aria-live="polite" aria-label="Ligação online">
+        <span class="status-ligacao-visual" aria-hidden="true">
+          <span class="status-ligacao-halo"></span>
+          <span class="status-ligacao-halo atrasado"></span>
+          <span class="status-ligacao-ponto"></span>
+        </span>
+        <span class="status-ligacao-texto" id="statusLigacaoTexto">ONLINE</span>
+      </div>
       <div class="idioma-wrap">
       <button class="ic-btn idioma-btn" id="btnIdioma" title="Idioma" aria-label="Escolher idioma"
               aria-haspopup="true" aria-expanded="false">
