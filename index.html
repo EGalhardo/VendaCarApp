@@ -1074,6 +1074,163 @@
     .msg-preview-box{padding:13px;font-size:12.5px}
   }
 
+  /* Chat WhatsApp Business — demonstração local até a API Meta ser configurada */
+  .wa-page{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .wa-page-head{display:flex;align-items:center;gap:12px;min-width:0}
+  .wa-page-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;border-radius:12px;background:#e8f5e9;color:#218c4b}
+  .wa-page-title{min-width:0}
+  .wa-page-title h2{margin:0;color:var(--ink);font-size:17px;font-weight:800;line-height:1.25}
+  .wa-page-title p{margin:3px 0 0;color:var(--muted);font-size:11.5px;line-height:1.4}
+  .wa-page-state{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;
+    border:1px solid #f0dcb4;border-radius:999px;background:#fdf6e6;color:#8a6100;
+    font-size:10.5px;font-weight:800;white-space:nowrap}
+  .wa-page-state i{width:7px;height:7px;border-radius:50%;background:#d99b2b}
+  .wa-demo-banner{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #cfe6d4;
+    border-radius:11px;background:#f4fbf5;color:var(--ink-3);font-size:11.5px;line-height:1.45}
+  .wa-demo-banner svg{flex:0 0 auto;color:#2e8b49}
+  .wa-demo-copy{min-width:0;flex:1}
+  .wa-demo-copy strong{display:block;margin-bottom:1px;color:#28663a;font-size:11.5px}
+  .wa-demo-reset{flex:0 0 auto;border:0;background:transparent;color:#2e7d46;font:inherit;
+    font-size:10.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .wa-grid{display:grid;grid-template-columns:minmax(220px, .78fr) minmax(340px, 1.55fr) minmax(270px, 1fr);
+    gap:12px;align-items:stretch;min-width:0}
+  .wa-panel{min-width:0;background:#fff;border:1px solid var(--gray-line);border-radius:13px;overflow:hidden}
+  .wa-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 11px}
+  .wa-panel-head h3{margin:0;color:var(--ink);font-size:13px;font-weight:800}
+  .wa-panel-caption{margin:0;color:var(--muted);font-size:10.5px;line-height:1.4}
+  .wa-count{font-size:10px;color:var(--muted);font-weight:700}
+  .wa-search{padding:0 12px 10px}
+  .wa-search input{height:37px;padding:0 11px;font-size:12px}
+  .wa-filter-row{display:flex;gap:5px;padding:0 12px 10px;overflow-x:auto}
+  .wa-filter{height:28px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:#fff;
+    color:var(--muted-2);font:inherit;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer}
+  .wa-filter.on{border-color:#b9dbc0;background:#edf7ef;color:#28733d}
+  .wa-conversation-list{display:flex;flex-direction:column;max-height:490px;overflow:auto;padding:0 7px 8px}
+  .wa-conversation{display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:10px 8px;
+    border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .wa-conversation:hover{background:#f6f9f7}
+  .wa-conversation.on{background:#edf7ef}
+  .wa-avatar{width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    border-radius:50%;background:#e8f5e9;color:#2e7d46;font-size:10px;font-weight:850}
+  .wa-conversation-copy{min-width:0;flex:1}
+  .wa-conversation-top,.wa-conversation-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .wa-conversation-name{overflow:hidden;color:var(--ink);font-size:11.5px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+  .wa-conversation-time{flex:0 0 auto;color:var(--muted);font-size:9px}
+  .wa-conversation-preview{display:block;overflow:hidden;margin-top:3px;color:var(--muted-2);font-size:10px;
+    line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+  .wa-unread{min-width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;border-radius:50%;background:#2ea85c;color:#fff;font-size:9px;font-weight:800}
+  .wa-thread{display:flex;flex-direction:column;min-height:540px}
+  .wa-thread-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-2)}
+  .wa-thread-head .wa-avatar{width:38px;height:38px}
+  .wa-thread-contact{min-width:0;flex:1}
+  .wa-thread-contact strong{display:block;overflow:hidden;color:var(--ink);font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+  .wa-thread-contact span{display:block;overflow:hidden;margin-top:2px;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+  .wa-demo-tag{padding:4px 7px;border:1px solid #d6e7da;border-radius:999px;background:#f4fbf5;
+    color:#347c48;font-size:9px;font-weight:850;letter-spacing:.3px}
+  .wa-message-list{display:flex;flex:1;flex-direction:column;gap:9px;min-height:255px;max-height:410px;
+    overflow:auto;padding:14px;background:#f7f9f8}
+  .wa-message{max-width:82%;padding:9px 11px;border:1px solid #e3e9e5;border-radius:11px 11px 11px 3px;
+    background:#fff;color:#3b4742;font-size:11.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+  .wa-message.out{align-self:flex-end;border-color:#cfe6d4;border-radius:11px 11px 3px 11px;background:#eaf6ed;color:#294b33}
+  .wa-message-text{display:block}
+  .wa-message-meta{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:4px;
+    color:#91a098;font-size:9px}
+  .wa-quote-card{display:flex;align-items:center;gap:9px;margin:0;padding:9px 10px;
+    border:1px solid #d7e7da;border-radius:9px;background:#fff}
+  .wa-quote-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;border-radius:8px;background:#e8f5e9;color:#287c43}
+  .wa-quote-copy{min-width:0}
+  .wa-quote-copy strong{display:block;color:#33443a;font-size:10.5px}
+  .wa-quote-copy span{display:block;margin-top:2px;color:#75827b;font-size:9.5px}
+  .wa-thread-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 0}
+  .wa-thread-tools span{color:var(--muted);font-size:9.5px}
+  .wa-simulate-reply{border:0;background:transparent;color:#2e7d46;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+  .wa-compose{display:flex;align-items:flex-end;gap:8px;padding:9px 12px 6px}
+  .wa-compose textarea{height:auto;min-height:40px;max-height:96px;resize:vertical;padding:10px 11px;
+    font-size:12px;line-height:1.4}
+  .wa-compose .btn{height:40px;flex:0 0 auto;padding:0 12px;font-size:11px}
+  .wa-compose-note{margin:0;padding:0 12px 11px;color:var(--muted);font-size:9.5px;line-height:1.35}
+  .wa-empty{margin:auto;padding:24px 16px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center}
+  .wa-config-body{padding:0 14px 14px}
+  .wa-config-state{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;
+    padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#f8faf9}
+  .wa-config-state span{color:var(--muted);font-size:10px}
+  .wa-config-state strong{color:#8a6100;font-size:10px;font-weight:800}
+  .wa-config-fields{display:flex;flex-direction:column;gap:9px}
+  .wa-config-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .wa-config-field span{color:var(--ink-3);font-size:10px;font-weight:750;line-height:1.3}
+  .wa-config-field input{height:36px;padding:0 10px;font-size:10.5px}
+  .wa-config-field input:disabled{opacity:1;background:#f5f7f6;color:#9aa7a1;cursor:not-allowed}
+  .wa-config-foot{margin:11px 0 0;padding:10px;border:1px solid #e7ece9;border-radius:9px;
+    background:#f8faf9;color:var(--muted-2);font-size:10px;line-height:1.45}
+  .wa-config-foot strong{color:var(--ink-3)}
+  .wa-requirements{margin-top:10px;border-top:1px solid var(--line-2);padding-top:9px}
+  .wa-requirements summary{color:#367448;font-size:10px;font-weight:800;cursor:pointer}
+  .wa-requirements ul{margin:8px 0 0;padding-left:17px;color:var(--muted);font-size:10px;line-height:1.55}
+  .wa-requirements code{font-size:9px}
+  html[data-tema="escuro"] .wa-page-icon{background:#062a24;color:#63dc92}
+  html[data-tema="escuro"] .wa-page-title h2,html[data-tema="escuro"] .wa-panel-head h3,
+  html[data-tema="escuro"] .wa-conversation-name,html[data-tema="escuro"] .wa-thread-contact strong{color:#eaf1fb}
+  html[data-tema="escuro"] .wa-page-title p,html[data-tema="escuro"] .wa-panel-caption,
+  html[data-tema="escuro"] .wa-count,html[data-tema="escuro"] .wa-conversation-time,
+  html[data-tema="escuro"] .wa-conversation-preview,html[data-tema="escuro"] .wa-thread-contact span,
+  html[data-tema="escuro"] .wa-thread-tools span,html[data-tema="escuro"] .wa-compose-note,
+  html[data-tema="escuro"] .wa-requirements ul{color:#93a7c4}
+  html[data-tema="escuro"] .wa-panel{background:#040d1f;border-color:#17375e}
+  html[data-tema="escuro"] .wa-demo-banner,html[data-tema="escuro"] .wa-config-foot{
+    background:#071528;border-color:#17375e;color:#c6d6ec
+  }
+  html[data-tema="escuro"] .wa-demo-copy strong,html[data-tema="escuro"] .wa-demo-reset,
+  html[data-tema="escuro"] .wa-simulate-reply,html[data-tema="escuro"] .wa-requirements summary{color:#63dc92}
+  html[data-tema="escuro"] .wa-page-state{background:#2a1e04;border-color:#4a3608;color:#f0c15c}
+  html[data-tema="escuro"] .wa-filter{background:#040d1f;border-color:#17375e;color:#93a7c4}
+  html[data-tema="escuro"] .wa-filter.on,html[data-tema="escuro"] .wa-conversation.on,
+  html[data-tema="escuro"] .wa-conversation:hover{background:#071a2e;border-color:#17375e;color:#eaf1fb}
+  html[data-tema="escuro"] .wa-avatar{background:#062a24;color:#63dc92}
+  html[data-tema="escuro"] .wa-demo-tag{background:#062a24;border-color:#0a3b30;color:#63dc92}
+  html[data-tema="escuro"] .wa-thread-head{border-bottom-color:#17375e}
+  html[data-tema="escuro"] .wa-message-list{background:#030a18}
+  html[data-tema="escuro"] .wa-message{background:#071528;border-color:#17375e;color:#d2e0f2}
+  html[data-tema="escuro"] .wa-message.out{background:#062a24;border-color:#0a3b30;color:#eaf1fb}
+  html[data-tema="escuro"] .wa-message-meta{color:#93a7c4}
+  html[data-tema="escuro"] .wa-quote-card,html[data-tema="escuro"] .wa-config-state{
+    background:#071528;border-color:#17375e
+  }
+  html[data-tema="escuro"] .wa-quote-copy strong{color:#eaf1fb}
+  html[data-tema="escuro"] .wa-quote-copy span,html[data-tema="escuro"] .wa-config-state span{color:#93a7c4}
+  html[data-tema="escuro"] .wa-quote-icon{background:#062a24;color:#63dc92}
+  html[data-tema="escuro"] .wa-config-state strong{color:#f0c15c}
+  html[data-tema="escuro"] .wa-config-field span,html[data-tema="escuro"] .wa-config-foot strong{color:#c6d6ec}
+  html[data-tema="escuro"] .wa-config-field input:disabled{background:#071528;border-color:#17375e;color:#7c90ae}
+  html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
+  @media (max-width:1180px){
+    .wa-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}
+    .wa-config-panel{grid-column:1 / -1}
+    .wa-config-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  }
+  @media (max-width:680px){
+    .wa-page-head{align-items:flex-start}
+    .wa-page-state{margin-left:auto}
+    .wa-demo-banner{align-items:flex-start;flex-wrap:wrap}
+    .wa-demo-reset{margin-left:38px}
+    .wa-grid{grid-template-columns:1fr}
+    .wa-config-panel{grid-column:auto}
+    .wa-conversation-list{max-height:250px}
+    .wa-thread{min-height:480px}
+    .wa-message-list{min-height:220px;max-height:330px}
+    .wa-config-fields{grid-template-columns:1fr}
+  }
+  @media (max-width:380px){
+    .wa-page-head{gap:8px}
+    .wa-page-icon{width:34px;height:34px}
+    .wa-page-title h2{font-size:15px}
+    .wa-page-state{font-size:9px;padding:5px 7px}
+    .wa-compose{align-items:stretch;flex-direction:column}
+    .wa-compose .btn{width:100%}
+  }
+
   /* ==========================================================
      MODAIS
      ========================================================== */
@@ -2243,7 +2400,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R155</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R156</p>
   </div>
 </div>
 
@@ -2276,7 +2433,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R155</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R156</p>
   </div>
 </div>
 
@@ -2301,7 +2458,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R155</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R156</p>
   </div>
 </div>
 
@@ -2335,7 +2492,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R155';
+window.__VERSAO_APP = 'R156';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2950,13 +3107,18 @@ setTimeout(function(){
               <td id="perfilLojaZap">&#8212;</td>
               <td style="text-align:right"><button class="edit-mini" data-abrir-loja="whatsapp" aria-label="Editar n&#250;mero do WhatsApp">Editar</button></td>
             </tr>
+            <tr class="editavel">
+              <td class="b">Integra&#231;&#227;o WhatsApp Business</td>
+              <td><span class="pill pd">Demonstra&#231;&#227;o local</span></td>
+              <td style="text-align:right"><button type="button" class="edit-mini" data-go="whatsapp" aria-label="Abrir Chat e integra&#231;&#227;o WhatsApp Business">Abrir</button></td>
+            </tr>
             <tr id="linhaNuvem" class="editavel" data-estado="inativo" title="C&#243;pia autom&#225;tica dos dados na nuvem">
               <td class="b">C&#243;pia na nuvem</td>
               <td id="nuvemEstado">&#8212;</td>
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R155</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R156</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr id="linhaModeloMsg" class="editavel" data-go="modelosmsg" tabindex="0" role="button" aria-controls="pg-modelosmsg">
               <td class="b">Modelo de Mensagem</td>
               <td id="perfilModeloMsgAtivo">Modelo 1 &#8212; Profissional e directo</td>
@@ -3089,6 +3251,125 @@ setTimeout(function(){
           </div>
         </div>
         <div class="msg-grid" id="listaModelosMsg" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ---------- CHAT WHATSAPP BUSINESS ---------- -->
+    <section id="pg-whatsapp" class="hidden" aria-labelledby="ttWhatsAppChat">
+      <div class="page-head">
+        <div><p class="sub">Conversas e integra&#231;&#227;o WhatsApp Business.</p></div>
+        <div class="right">
+          <button type="button" class="btn ghost" data-go="perfil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar ao Perfil
+          </button>
+        </div>
+      </div>
+      <div class="wa-page">
+        <div class="wa-page-head">
+          <div class="wa-page-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 11.5a8.4 8.4 0 0 1-12.1 7.6L3 21l1.8-5.4A8.4 8.4 0 1 1 20.5 11.5Z"/>
+              <path d="M8.5 9.2c.5 2.2 2.2 3.9 4.5 4.6l1-1.1 2 .9-.3 1.6c-.1.5-.6.8-1.1.8-3.9-.4-7.1-3.5-7.6-7.4-.1-.5.3-1 .8-1.1l1.5-.3.9 2z"/>
+            </svg>
+          </div>
+          <div class="wa-page-title">
+            <h2 id="ttWhatsAppChat">WhatsApp Business</h2>
+            <p>Conversas de clientes e configura&#231;&#227;o da API</p>
+          </div>
+          <span class="wa-page-state"><i aria-hidden="true"></i>API n&#227;o ligada</span>
+        </div>
+
+        <div class="wa-demo-banner" role="status" aria-live="polite">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <div class="wa-demo-copy">
+            <strong>Demonstra&#231;&#227;o local</strong>
+            Conversas fict&#237;cias para experimentar o ecr&#227;. As mensagens ficam neste dispositivo e n&#227;o s&#227;o enviadas pelo WhatsApp.
+          </div>
+          <button type="button" class="wa-demo-reset" id="waDemoReset">Repor demonstra&#231;&#227;o</button>
+        </div>
+
+        <div class="wa-grid">
+          <aside class="wa-panel" aria-label="Lista de conversas">
+            <div class="wa-panel-head">
+              <div><h3>Conversas</h3><p class="wa-panel-caption">Caixa de entrada de demonstra&#231;&#227;o</p></div>
+              <span class="wa-count" id="waConversationCount">0</span>
+            </div>
+            <div class="wa-search">
+              <input class="inp" type="search" id="waSearch" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas" autocomplete="off">
+            </div>
+            <div class="wa-filter-row" role="group" aria-label="Filtrar conversas">
+              <button type="button" class="wa-filter on" data-wa-filter="todas" aria-pressed="true">Todas</button>
+              <button type="button" class="wa-filter" data-wa-filter="nao-lidas" aria-pressed="false">N&#227;o lidas</button>
+            </div>
+            <div class="wa-conversation-list" id="waConversationList" role="list" aria-label="Conversas de demonstra&#231;&#227;o">
+              <div class="wa-empty">A preparar conversas de demonstra&#231;&#227;o...</div>
+            </div>
+          </aside>
+
+          <section class="wa-panel wa-thread" aria-label="Conversa seleccionada">
+            <div class="wa-thread-head" id="waThreadHeader">
+              <div class="wa-empty">Escolha uma conversa para a pr&#233;-visualizar.</div>
+            </div>
+            <div class="wa-message-list" id="waMessageList" aria-live="polite">
+              <div class="wa-empty">As mensagens de demonstra&#231;&#227;o aparecer&#227;o aqui.</div>
+            </div>
+            <div class="wa-thread-tools">
+              <span>Simula&#231;&#227;o local</span>
+              <button type="button" class="wa-simulate-reply" id="waSimulateReply">Simular resposta recebida</button>
+            </div>
+            <form class="wa-compose" id="waComposer">
+              <label class="hidden" for="waComposerInput">Mensagem de demonstra&#231;&#227;o</label>
+              <textarea class="inp" id="waComposerInput" rows="1" maxlength="1000" placeholder="Escreva uma mensagem de demonstra&#231;&#227;o..." aria-label="Escreva uma mensagem de demonstra&#231;&#227;o"></textarea>
+              <button type="submit" class="btn">Simular envio</button>
+            </form>
+            <p class="wa-compose-note" id="waDemoStatus">Enviar adiciona uma mensagem fict&#237;cia &#224; conversa; n&#227;o contacta o cliente.</p>
+          </section>
+
+          <aside class="wa-panel wa-config-panel" aria-labelledby="ttWaConfig">
+            <div class="wa-panel-head">
+              <div><h3 id="ttWaConfig">Integra&#231;&#227;o da API</h3><p class="wa-panel-caption">Liga&#231;&#227;o segura no servidor</p></div>
+              <span class="wa-count">Pendente</span>
+            </div>
+            <div class="wa-config-body">
+              <div class="wa-config-state"><span>Estado da liga&#231;&#227;o</span><strong>N&#227;o configurada</strong></div>
+              <div class="wa-config-fields">
+                <label class="wa-config-field">
+                  <span>ID da conta WhatsApp Business (WABA ID)</span>
+                  <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
+                </label>
+                <label class="wa-config-field">
+                  <span>ID do n&#250;mero de telefone</span>
+                  <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
+                </label>
+                <label class="wa-config-field">
+                  <span>Token de acesso permanente</span>
+                  <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
+                </label>
+                <label class="wa-config-field">
+                  <span>Token de verifica&#231;&#227;o do webhook</span>
+                  <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
+                </label>
+                <label class="wa-config-field">
+                  <span>URL HTTPS do webhook</span>
+                  <input class="inp" type="text" placeholder="Dispon&#237;vel ap&#243;s publicar o endpoint" disabled>
+                </label>
+              </div>
+              <div class="wa-config-foot">
+                <strong>Protec&#231;&#227;o de credenciais.</strong> A demonstra&#231;&#227;o n&#227;o pede nem guarda tokens no navegador. A liga&#231;&#227;o real requer configura&#231;&#227;o privada no servidor.
+              </div>
+              <details class="wa-requirements">
+                <summary>Requisitos para activar a API real</summary>
+                <ul>
+                  <li>Conta Meta Business e n&#250;mero WhatsApp Business.</li>
+                  <li>WABA ID, ID do n&#250;mero e token de acesso.</li>
+                  <li>Endpoint HTTPS p&#250;blico para receber eventos do webhook.</li>
+                  <li>Autentica&#231;&#227;o real por loja antes de guardar conversas de clientes.</li>
+                </ul>
+              </details>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -3919,7 +4200,7 @@ function definirValores(mapa, recomecar){
 
 /* p\u00E1gina vis\u00EDvel neste momento */
 function paginaAtual(){
-  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg']
+  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg','whatsapp']
     .find(x => { const el = document.getElementById('pg-' + x); return el && !el.classList.contains('hidden'); });
   return p || 'modelos';
 }
@@ -5058,9 +5339,10 @@ const TITLES = {
   vendas:['Vendas','Funil comercial e neg\u00F3cios em curso'],
   perfil:['Perfil','Dados da loja e prefer\u00EAncias'],
   planos:['Planos','Compare os planos e escolha o mais adequado à sua loja.'],
-  modelosmsg:['Modelos de Mensagem','Escolha o modelo de mensagem usado nos or\u00E7amentos e envios do app.']
+  modelosmsg:['Modelos de Mensagem','Escolha o modelo de mensagem usado nos or\u00E7amentos e envios do app.'],
+  whatsapp:['Chat','Conversas e integra\u00E7\u00E3o WhatsApp Business']
 };
-const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg'];
+const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg','whatsapp'];
 
 /* cabecalhos de p\u00E1gina sem bot\u00F5es ficam vazios no desktop (o t\u00EDtulo j\u00E1 est\u00E1 na appbar) */
 function marcarCabecalhosVazios(){
@@ -5082,13 +5364,14 @@ function ir(page){
   if (page === 'perfil' && typeof renderPerfilIndicadores === 'function') renderPerfilIndicadores();
   if (page === 'planos' && typeof renderPerfilPlano === 'function') renderPerfilPlano();
   if (page === 'modelosmsg' && typeof renderModelosMensagem === 'function') renderModelosMensagem();
+  if (page === 'whatsapp' && typeof renderWhatsAppDemo === 'function') renderWhatsAppDemo();
   if (page === 'orcamento' && typeof renderModeloMensagemUI === 'function') renderModeloMensagemUI();
 
   document.getElementById('barTitle').textContent = TITLES[page][0];
   const barSub = document.getElementById('barSub');
   if (barSub) barSub.textContent = TITLES[page][1];
   setTimeout(sincronizarSub, 0);
-  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg');
+  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg' || page === 'whatsapp');
   document.getElementById('btnBack').style.visibility = voltar ? 'visible' : 'hidden';
   document.querySelector('.brand').classList.toggle('com-voltar', voltar);
   document.querySelector('.brand').classList.toggle('planos-voltar', page === 'planos' || page === 'modelosmsg');
@@ -5103,7 +5386,7 @@ function ir(page){
   const raiz = (page === 'detalhe' || page === 'orcamento') ? 'modelos'
              : (page === 'cliente') ? 'clientes'
              : (page === 'orcdetalhe') ? 'listaorc'
-             : (page === 'planos' || page === 'modelosmsg') ? 'perfil' : page;
+             : (page === 'planos' || page === 'modelosmsg' || page === 'whatsapp') ? 'perfil' : page;
   document.querySelectorAll('.nav, .nav-item').forEach(n => {
     const ativo = n.dataset.go === raiz;
     if (ativo && !n.classList.contains('on')) tocarIcone(n);
@@ -5123,6 +5406,284 @@ function ir(page){
       observarValores('#pg-' + page);
     }, 40);
   }
+}
+
+/* WhatsApp Business — caixa de demonstração local, sem chamadas à Meta */
+const WA_DEMO_STORAGE_KEY = 'vendacar_whatsapp_demo_v1';
+let waDemoConversas = [];
+let waDemoAtivaId = '';
+let waDemoFiltro = 'todas';
+let waDemoPesquisa = '';
+let waDemoCarregada = false;
+
+function waDadosDemoIniciais(){
+  const agora = Date.now(), haMin = n => agora - n * 60000;
+  return [
+    {
+      id:'demo-maria-joao', nome:'Maria João', telefone:'+244 923 *** 111',
+      carro:'Toyota Corolla 2018', naoLidas:0,
+      mensagens:[
+        {id:'maria-1',direcao:'in',texto:'Boa tarde! O Toyota Corolla 2018 continua disponível?',ts:haMin(52)},
+        {id:'maria-2',direcao:'out',texto:'Boa tarde, Maria! Sim, continua disponível. Posso enviar a simulação de pagamento.',ts:haMin(48)},
+        {id:'maria-3',direcao:'in',texto:'Pode enviar, por favor?',ts:haMin(42)},
+        {id:'maria-4',direcao:'out',tipo:'orcamento',titulo:'Toyota Corolla 2018',resumo:'Total com IVA: 10.602.000 Kz',texto:'Proposta de demonstração',ts:haMin(40)}
+      ]
+    },
+    {
+      id:'demo-paulo-manuel', nome:'Paulo Manuel', telefone:'+244 923 *** 222',
+      carro:'Mitsubishi Pajero 2017', naoLidas:1,
+      mensagens:[
+        {id:'paulo-1',direcao:'in',texto:'O Pajero ainda está disponível?',ts:haMin(95)},
+        {id:'paulo-2',direcao:'out',texto:'Sim, Paulo. Posso preparar uma proposta com as opções de entrada.',ts:haMin(88)}
+      ]
+    },
+    {
+      id:'demo-ana-costa', nome:'Ana Costa', telefone:'+244 923 *** 333',
+      carro:'Suzuki Swift 2020', naoLidas:1,
+      mensagens:[
+        {id:'ana-1',direcao:'out',texto:'Olá, Ana! Segue a proposta para o Suzuki Swift.',ts:haMin(260)},
+        {id:'ana-2',direcao:'in',texto:'Obrigada. Vou analisar e depois dou uma resposta.',ts:haMin(240)}
+      ]
+    }
+  ];
+}
+
+function waNormalizarDemo(lista){
+  if (!Array.isArray(lista)) return [];
+  return lista.filter(c => c && c.id && c.nome).slice(0,30).map(c => ({
+    id:String(c.id).slice(0,80),
+    nome:String(c.nome).slice(0,100),
+    telefone:String(c.telefone || '').slice(0,40),
+    carro:String(c.carro || '').slice(0,120),
+    naoLidas:Math.max(0,Math.min(99,Number(c.naoLidas) || 0)),
+    mensagens:(Array.isArray(c.mensagens) ? c.mensagens : []).filter(m => m && typeof m === 'object').slice(-100).map((m,i) => ({
+      id:String(m.id || ('msg-' + i)).slice(0,100),
+      direcao:m.direcao === 'out' ? 'out' : 'in',
+      tipo:m.tipo === 'orcamento' ? 'orcamento' : 'texto',
+      texto:String(m.texto || '').slice(0,1000),
+      titulo:String(m.titulo || '').slice(0,160),
+      resumo:String(m.resumo || '').slice(0,240),
+      ts:Number(m.ts) || Date.now()
+    }))
+  }));
+}
+
+function waGuardarDemo(){
+  return lsSet(WA_DEMO_STORAGE_KEY, JSON.stringify(waDemoConversas));
+}
+
+function waCarregarDemo(){
+  if (waDemoCarregada) return;
+  let lista = null;
+  try{
+    const guardadas = lsGet(WA_DEMO_STORAGE_KEY);
+    if (guardadas) lista = waNormalizarDemo(JSON.parse(guardadas));
+  }catch(e){ lista = null; }
+  waDemoConversas = lista && lista.length ? lista : waDadosDemoIniciais();
+  if (!lista || !lista.length) waGuardarDemo();
+  waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
+  waDemoCarregada = true;
+}
+
+function waEscape(valor){
+  return String(valor == null ? '' : valor).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function waHora(ts){
+  const data = new Date(Number(ts) || Date.now());
+  return isNaN(data.getTime()) ? '' : data.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+}
+
+function waHoraLista(ts){
+  const data = new Date(Number(ts) || Date.now());
+  if (isNaN(data.getTime())) return '';
+  const agora = new Date();
+  if (data.toDateString() === agora.toDateString()) return waHora(data.getTime());
+  const ontem = new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()-1);
+  if (data.toDateString() === ontem.toDateString()) return 'Ontem';
+  return data.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'});
+}
+
+function waUltimaMensagem(conversa){
+  return conversa && conversa.mensagens && conversa.mensagens.length
+    ? conversa.mensagens[conversa.mensagens.length - 1] : null;
+}
+
+function waIniciais(nome){
+  return String(nome || '?').trim().split(/\s+/).slice(0,2).map(p => p.charAt(0)).join('').toUpperCase();
+}
+
+function waTextoPesquisa(valor){
+  return String(valor || '').toLocaleLowerCase('pt-PT').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+
+function waRenderLista(){
+  const lista = document.getElementById('waConversationList');
+  if (!lista) return;
+  const consulta = waTextoPesquisa(waDemoPesquisa);
+  const visiveis = waDemoConversas.filter(c => {
+    if (waDemoFiltro === 'nao-lidas' && !c.naoLidas) return false;
+    const ultima = waUltimaMensagem(c);
+    const termos = [c.nome,c.telefone,c.carro,ultima && ultima.texto,ultima && ultima.titulo].join(' ');
+    return !consulta || waTextoPesquisa(termos).includes(consulta);
+  }).sort((a,b) => {
+    const ua=waUltimaMensagem(a), ub=waUltimaMensagem(b);
+    return (Number(ub && ub.ts) || 0) - (Number(ua && ua.ts) || 0);
+  });
+
+  const contagem = document.getElementById('waConversationCount');
+  if (contagem) contagem.textContent = String(waDemoConversas.length);
+  document.querySelectorAll('[data-wa-filter]').forEach(botao => {
+    const ativo = botao.dataset.waFilter === waDemoFiltro;
+    botao.classList.toggle('on', ativo);
+    botao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+  });
+
+  if (!visiveis.length){
+    lista.innerHTML = '<div class="wa-empty">' +
+      waEscape(textoUI(waDemoFiltro === 'nao-lidas' ? 'Não há conversas por ler.' : 'Não foram encontradas conversas.')) +
+      '</div>';
+    return;
+  }
+
+  lista.innerHTML = visiveis.map(c => {
+    const ultima = waUltimaMensagem(c);
+    const resumo = ultima
+      ? (ultima.tipo === 'orcamento' ? waEscape(textoUI('Orçamento')) + ': ' + waEscape(textoUI(ultima.titulo)) : waEscape(textoUI(ultima.texto)))
+      : waEscape(textoUI('Sem mensagens'));
+    const ativa = c.id === waDemoAtivaId;
+    return '<button type="button" class="wa-conversation' + (ativa ? ' on' : '') +
+      '" data-wa-conv="' + waEscape(c.id) + '" aria-pressed="' + (ativa ? 'true' : 'false') + '">' +
+      '<span class="wa-avatar" aria-hidden="true">' + waEscape(waIniciais(c.nome)) + '</span>' +
+      '<span class="wa-conversation-copy"><span class="wa-conversation-top">' +
+      '<span class="wa-conversation-name">' + waEscape(c.nome) + '</span>' +
+      '<span class="wa-conversation-time">' + waHoraLista(ultima && ultima.ts) + '</span></span>' +
+      '<span class="wa-conversation-bottom"><span class="wa-conversation-preview">' + resumo + '</span>' +
+      (c.naoLidas ? '<span class="wa-unread" aria-label="' + c.naoLidas + ' por ler">' + c.naoLidas + '</span>' : '') +
+      '</span></span></button>';
+  }).join('');
+}
+
+function waRenderThread(){
+  const cabecalho = document.getElementById('waThreadHeader');
+  const mensagens = document.getElementById('waMessageList');
+  if (!cabecalho || !mensagens) return;
+  const conversa = waDemoConversas.find(c => c.id === waDemoAtivaId);
+  if (!conversa){
+    cabecalho.innerHTML = '<div class="wa-empty">' + waEscape(textoUI('Escolha uma conversa para a pré-visualizar.')) + '</div>';
+    mensagens.innerHTML = '<div class="wa-empty">' + waEscape(textoUI('Não há mensagens nesta demonstração.')) + '</div>';
+    return;
+  }
+
+  cabecalho.innerHTML =
+    '<span class="wa-avatar" aria-hidden="true">' + waEscape(waIniciais(conversa.nome)) + '</span>' +
+    '<span class="wa-thread-contact"><strong>' + waEscape(textoUI(conversa.nome)) + '</strong>' +
+    '<span>' + waEscape(conversa.telefone) + ' &#183; ' + waEscape(conversa.carro) + '</span></span>' +
+    '<span class="wa-demo-tag">DEMO</span>';
+
+  mensagens.innerHTML = conversa.mensagens.map(m => {
+    const classe = m.direcao === 'out' ? ' out' : '';
+    const conteudo = m.tipo === 'orcamento'
+      ? '<div class="wa-quote-card"><span class="wa-quote-icon" aria-hidden="true">' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6zM15 2v5h5M9 12h8M9 16h8"/></svg></span>' +
+        '<span class="wa-quote-copy"><strong>' + waEscape(textoUI(m.titulo)) + '</strong><span>' + waEscape(textoUI(m.resumo)) + '</span></span></div>' +
+        '<span class="wa-message-text">' + waEscape(textoUI(m.texto)) + '</span>'
+      : '<span class="wa-message-text">' + waEscape(textoUI(m.texto)) + '</span>';
+    return '<div class="wa-message' + classe + '">' + conteudo +
+      '<span class="wa-message-meta">' + waHora(m.ts) + ' &#183; ' + waEscape(textoUI('Demonstração')) + '</span></div>';
+  }).join('') || '<div class="wa-empty">' + waEscape(textoUI('Ainda não há mensagens nesta conversa.')) + '</div>';
+  mensagens.scrollTop = mensagens.scrollHeight;
+}
+
+function renderWhatsAppDemo(){
+  waCarregarDemo();
+  if (!waDemoConversas.some(c => c.id === waDemoAtivaId))
+    waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
+  waRenderLista();
+  waRenderThread();
+}
+
+function waAbrirConversa(id){
+  const conversa = waDemoConversas.find(c => c.id === id);
+  if (!conversa) return;
+  waDemoAtivaId = conversa.id;
+  conversa.naoLidas = 0;
+  if (waDemoFiltro === 'nao-lidas') waDemoFiltro = 'todas';
+  waGuardarDemo();
+  waRenderLista();
+  waRenderThread();
+}
+
+function waAdicionarMensagem(direcao,texto,extra){
+  const conversa = waDemoConversas.find(c => c.id === waDemoAtivaId);
+  if (!conversa) return false;
+  const mensagem = Object.assign({
+    id:'demo-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+    direcao:direcao === 'out' ? 'out' : 'in',
+    tipo:'texto',texto:String(texto || '').slice(0,1000),ts:Date.now()
+  }, extra || {});
+  conversa.mensagens.push(mensagem);
+  conversa.mensagens = conversa.mensagens.slice(-100);
+  conversa.naoLidas = 0;
+  waGuardarDemo();
+  waRenderLista();
+  waRenderThread();
+  return true;
+}
+
+const waPagina = document.getElementById('pg-whatsapp');
+if (waPagina){
+  waPagina.addEventListener('click', e => {
+    const filtro = e.target.closest('[data-wa-filter]');
+    if (filtro){
+      waDemoFiltro = filtro.dataset.waFilter === 'nao-lidas' ? 'nao-lidas' : 'todas';
+      waRenderLista();
+      return;
+    }
+    const conversa = e.target.closest('[data-wa-conv]');
+    if (conversa){ waAbrirConversa(conversa.dataset.waConv); return; }
+    if (e.target.closest('#waSimulateReply')){
+      const respostas = [
+        'Obrigado pela informação. Pode enviar mais detalhes?',
+        'Perfeito. Gostava de marcar uma visita ao automóvel.',
+        'Recebi a proposta. Vou analisar e volto a contactar.'
+      ];
+      const ativa = waDemoConversas.find(c => c.id === waDemoAtivaId);
+      const n = ativa ? ativa.mensagens.filter(m => m.direcao === 'in').length : 0;
+      if (waAdicionarMensagem('in', respostas[n % respostas.length]))
+        toast(textoUI('Resposta simulada adicionada. Nada foi enviado à Meta.'));
+      return;
+    }
+    if (e.target.closest('#waDemoReset')){
+      waDemoConversas = waDadosDemoIniciais();
+      waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
+      waDemoFiltro = 'todas';
+      waDemoPesquisa = '';
+      const pesquisa = document.getElementById('waSearch');
+      if (pesquisa) pesquisa.value = '';
+      waGuardarDemo();
+      waRenderLista();
+      waRenderThread();
+      toast(textoUI('Demonstração reposta neste dispositivo.'));
+    }
+  });
+  const pesquisa = document.getElementById('waSearch');
+  if (pesquisa) pesquisa.addEventListener('input', () => {
+    waDemoPesquisa = pesquisa.value || '';
+    waRenderLista();
+  });
+  const compositor = document.getElementById('waComposer');
+  if (compositor) compositor.addEventListener('submit', e => {
+    e.preventDefault();
+    const campo = document.getElementById('waComposerInput');
+    const texto = campo ? campo.value.trim() : '';
+    if (!texto) return;
+    if (waAdicionarMensagem('out', texto)){
+      campo.value = '';
+      toast(textoUI('Mensagem simulada. Não foi enviada pelo WhatsApp.'));
+    }
+  });
 }
 
 /* "toque" no \u00EDcone: anima\u00E7\u00E3o curta de confirma\u00E7\u00E3o */
@@ -5479,7 +6040,7 @@ __btnEncerrar.addEventListener('click', async () => {
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
-  if (paginaAtual() === 'planos' || paginaAtual() === 'modelosmsg'){ ir('perfil'); return; }
+  if (paginaAtual() === 'planos' || paginaAtual() === 'modelosmsg' || paginaAtual() === 'whatsapp'){ ir('perfil'); return; }
   const novaVolta = document.getElementById('pg-cliente').classList.contains('hidden')
     ? 'modelos' : 'clientes';
   ir(novaVolta);
@@ -9407,6 +9968,228 @@ Object.assign(T.zh, {
   "Lembretes ativos": "活跃提醒",
   "Lembrete sem título": "无标题提醒",
   "Mensagem": "消息"
+});
+
+/* R156: textos da demonstração local do WhatsApp Business. */
+Object.assign(T.en, {
+  "Integração WhatsApp Business":"WhatsApp Business integration",
+  "Demonstração local":"Local demo",
+  "Abrir":"Open",
+  "Chat":"Chat",
+  "WhatsApp Business":"WhatsApp Business",
+  "Conversas e integração WhatsApp Business":"Conversations and WhatsApp Business integration",
+  "Conversas e integração WhatsApp Business.":"Conversations and WhatsApp Business integration.",
+  "Conversas de clientes e configuração da API":"Customer conversations and API setup",
+  "API não ligada":"API not connected",
+  "Conversas fictícias para experimentar o ecrã. As mensagens ficam neste dispositivo e não são enviadas pelo WhatsApp.":"Sample conversations for trying the interface. Messages stay on this device and are not sent through WhatsApp.",
+  "Repor demonstração":"Reset demo",
+  "Conversas":"Conversations",
+  "Caixa de entrada de demonstração":"Demo inbox",
+  "Pesquisar conversas":"Search conversations",
+  "Todas":"All",
+  "Não lidas":"Unread",
+  "Não há conversas por ler.":"No unread conversations.",
+  "Não foram encontradas conversas.":"No conversations found.",
+  "Escolha uma conversa para a pré-visualizar.":"Choose a conversation to preview.",
+  "Não há mensagens nesta demonstração.":"There are no messages in this demo.",
+  "As mensagens de demonstração aparecerão aqui.":"Demo messages will appear here.",
+  "Simulação local":"Local simulation",
+  "Simular resposta recebida":"Simulate incoming reply",
+  "Mensagem de demonstração":"Demo message",
+  "Escreva uma mensagem de demonstração...":"Write a demo message...",
+  "Sem mensagens":"No messages",
+  "Simular envio":"Simulate send",
+  "Enviar adiciona uma mensagem fictícia à conversa; não contacta o cliente.":"Sending adds a sample message to the conversation; it does not contact the customer.",
+  "Integração da API":"API integration",
+  "Ligação segura no servidor":"Secure server connection",
+  "Estado da ligação":"Connection status",
+  "Não configurada":"Not configured",
+  "ID da conta WhatsApp Business (WABA ID)":"WhatsApp Business Account ID (WABA ID)",
+  "Aguardando configuração Meta":"Waiting for Meta setup",
+  "ID do número de telefone":"Phone Number ID",
+  "Token de acesso permanente":"Permanent access token",
+  "Definido como segredo no servidor":"Set as a server secret",
+  "Token de verificação do webhook":"Webhook verification token",
+  "URL HTTPS do webhook":"Webhook HTTPS URL",
+  "Disponível após publicar o endpoint":"Available after the endpoint is deployed",
+  "Protecção de credenciais.":"Credential protection.",
+  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"The demo does not request or store tokens in the browser. A live connection requires private server configuration.",
+  "Requisitos para activar a API real":"Requirements to activate the live API",
+  "Conta Meta Business e número WhatsApp Business.":"Meta Business account and WhatsApp Business number.",
+  "WABA ID, ID do número e token de acesso.":"WABA ID, Phone Number ID and access token.",
+  "Endpoint HTTPS público para receber eventos do webhook.":"Public HTTPS endpoint to receive webhook events.",
+  "Autenticação real por loja antes de guardar conversas de clientes.":"Real per-store authentication before saving customer conversations.",
+  "Sem mensagens":"No messages",
+  "Ainda não há mensagens nesta conversa.":"There are no messages in this conversation yet.",
+  "Demonstração":"Demo",
+  "Resposta simulada adicionada. Nada foi enviado à Meta.":"Simulated reply added. Nothing was sent to Meta.",
+  "Demonstração reposta neste dispositivo.":"Demo reset on this device.",
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulated message. It was not sent through WhatsApp."
+});
+Object.assign(T.fr, {
+  "Integração WhatsApp Business":"Intégration WhatsApp Business",
+  "Demonstração local":"Démo locale",
+  "Abrir":"Ouvrir",
+  "Chat":"Discussion",
+  "WhatsApp Business":"WhatsApp Business",
+  "Conversas e integração WhatsApp Business":"Conversations et intégration WhatsApp Business",
+  "Conversas e integração WhatsApp Business.":"Conversations et intégration WhatsApp Business.",
+  "Conversas de clientes e configuração da API":"Conversations clients et configuration de l’API",
+  "API não ligada":"API non connectée",
+  "Conversas fictícias para experimentar o ecrã. As mensagens ficam neste dispositivo e não são enviadas pelo WhatsApp.":"Conversations fictives pour essayer l’interface. Les messages restent sur cet appareil et ne sont pas envoyés par WhatsApp.",
+  "Repor demonstração":"Réinitialiser la démo",
+  "Conversas":"Conversations",
+  "Caixa de entrada de demonstração":"Boîte de réception de démo",
+  "Pesquisar conversas":"Rechercher des conversations",
+  "Todas":"Toutes",
+  "Não lidas":"Non lues",
+  "Não há conversas por ler.":"Aucune conversation non lue.",
+  "Não foram encontradas conversas.":"Aucune conversation trouvée.",
+  "Escolha uma conversa para a pré-visualizar.":"Choisissez une conversation à prévisualiser.",
+  "Não há mensagens nesta demonstração.":"Il n’y a aucun message dans cette démo.",
+  "As mensagens de demonstração aparecerão aqui.":"Les messages de démo apparaîtront ici.",
+  "Simulação local":"Simulation locale",
+  "Simular resposta recebida":"Simuler une réponse reçue",
+  "Mensagem de demonstração":"Message de démo",
+  "Escreva uma mensagem de demonstração...":"Écrivez un message de démo...",
+  "Sem mensagens":"Aucun message",
+  "Simular envio":"Simuler l’envoi",
+  "Enviar adiciona uma mensagem fictícia à conversa; não contacta o cliente.":"L’envoi ajoute un message fictif à la conversation ; le client n’est pas contacté.",
+  "Integração da API":"Intégration de l’API",
+  "Ligação segura no servidor":"Connexion sécurisée sur le serveur",
+  "Estado da ligação":"État de la connexion",
+  "Não configurada":"Non configurée",
+  "ID da conta WhatsApp Business (WABA ID)":"ID du compte WhatsApp Business (WABA ID)",
+  "Aguardando configuração Meta":"En attente de la configuration Meta",
+  "ID do número de telefone":"ID du numéro de téléphone",
+  "Token de acesso permanente":"Jeton d’accès permanent",
+  "Definido como segredo no servidor":"Défini comme secret sur le serveur",
+  "Token de verificação do webhook":"Jeton de vérification du webhook",
+  "URL HTTPS do webhook":"URL HTTPS du webhook",
+  "Disponível após publicar o endpoint":"Disponible après la publication du point de terminaison",
+  "Protecção de credenciais.":"Protection des identifiants.",
+  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"La démo ne demande ni ne stocke de jetons dans le navigateur. La connexion réelle nécessite une configuration privée sur le serveur.",
+  "Requisitos para activar a API real":"Conditions pour activer l’API réelle",
+  "Conta Meta Business e número WhatsApp Business.":"Compte Meta Business et numéro WhatsApp Business.",
+  "WABA ID, ID do número e token de acesso.":"WABA ID, ID du numéro et jeton d’accès.",
+  "Endpoint HTTPS público para receber eventos do webhook.":"Point de terminaison HTTPS public pour recevoir les événements du webhook.",
+  "Autenticação real por loja antes de guardar conversas de clientes.":"Authentification réelle par concession avant d’enregistrer les conversations clients.",
+  "Sem mensagens":"Aucun message",
+  "Ainda não há mensagens nesta conversa.":"Il n’y a pas encore de messages dans cette conversation.",
+  "Demonstração":"Démo",
+  "Resposta simulada adicionada. Nada foi enviado à Meta.":"Réponse simulée ajoutée. Rien n’a été envoyé à Meta.",
+  "Demonstração reposta neste dispositivo.":"Démo réinitialisée sur cet appareil.",
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Message simulé. Il n’a pas été envoyé par WhatsApp."
+});
+Object.assign(T.de, {
+  "Integração WhatsApp Business":"WhatsApp-Business-Integration",
+  "Demonstração local":"Lokale Demo",
+  "Abrir":"Öffnen",
+  "Chat":"Chat",
+  "WhatsApp Business":"WhatsApp Business",
+  "Conversas e integração WhatsApp Business":"Chats und WhatsApp-Business-Integration",
+  "Conversas e integração WhatsApp Business.":"Chats und WhatsApp-Business-Integration.",
+  "Conversas de clientes e configuração da API":"Kundengespräche und API-Einrichtung",
+  "API não ligada":"API nicht verbunden",
+  "Conversas fictícias para experimentar o ecrã. As mensagens ficam neste dispositivo e não são enviadas pelo WhatsApp.":"Beispielgespräche zum Ausprobieren der Oberfläche. Nachrichten bleiben auf diesem Gerät und werden nicht über WhatsApp gesendet.",
+  "Repor demonstração":"Demo zurücksetzen",
+  "Conversas":"Chats",
+  "Caixa de entrada de demonstração":"Demo-Posteingang",
+  "Pesquisar conversas":"Chats durchsuchen",
+  "Todas":"Alle",
+  "Não lidas":"Ungelesen",
+  "Não há conversas por ler.":"Keine ungelesenen Chats.",
+  "Não foram encontradas conversas.":"Keine Chats gefunden.",
+  "Escolha uma conversa para a pré-visualizar.":"Wählen Sie einen Chat zur Vorschau aus.",
+  "Não há mensagens nesta demonstração.":"In dieser Demo gibt es keine Nachrichten.",
+  "As mensagens de demonstração aparecerão aqui.":"Demo-Nachrichten erscheinen hier.",
+  "Simulação local":"Lokale Simulation",
+  "Simular resposta recebida":"Eingehende Antwort simulieren",
+  "Mensagem de demonstração":"Demo-Nachricht",
+  "Escreva uma mensagem de demonstração...":"Demo-Nachricht schreiben...",
+  "Sem mensagens":"Keine Nachrichten",
+  "Simular envio":"Senden simulieren",
+  "Enviar adiciona uma mensagem fictícia à conversa; não contacta o cliente.":"Beim Senden wird eine Beispielnachricht zum Chat hinzugefügt; der Kunde wird nicht kontaktiert.",
+  "Integração da API":"API-Integration",
+  "Ligação segura no servidor":"Sichere Serververbindung",
+  "Estado da ligação":"Verbindungsstatus",
+  "Não configurada":"Nicht eingerichtet",
+  "ID da conta WhatsApp Business (WABA ID)":"WhatsApp-Business-Konto-ID (WABA-ID)",
+  "Aguardando configuração Meta":"Warten auf Meta-Einrichtung",
+  "ID do número de telefone":"Telefonnummern-ID",
+  "Token de acesso permanente":"Dauerhafter Zugriffstoken",
+  "Definido como segredo no servidor":"Als Servergeheimnis festgelegt",
+  "Token de verificação do webhook":"Webhook-Verifizierungstoken",
+  "URL HTTPS do webhook":"HTTPS-Webhook-URL",
+  "Disponível após publicar o endpoint":"Nach Bereitstellung des Endpunkts verfügbar",
+  "Protecção de credenciais.":"Schutz der Zugangsdaten.",
+  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"Die Demo fragt keine Tokens ab und speichert sie nicht im Browser. Für die echte Verbindung ist eine private Serverkonfiguration erforderlich.",
+  "Requisitos para activar a API real":"Voraussetzungen für die echte API",
+  "Conta Meta Business e número WhatsApp Business.":"Meta-Business-Konto und WhatsApp-Business-Nummer.",
+  "WABA ID, ID do número e token de acesso.":"WABA-ID, Telefonnummern-ID und Zugriffstoken.",
+  "Endpoint HTTPS público para receber eventos do webhook.":"Öffentlicher HTTPS-Endpunkt für Webhook-Ereignisse.",
+  "Autenticação real por loja antes de guardar conversas de clientes.":"Echte Authentifizierung je Autohaus, bevor Kundengespräche gespeichert werden.",
+  "Sem mensagens":"Keine Nachrichten",
+  "Ainda não há mensagens nesta conversa.":"In diesem Chat gibt es noch keine Nachrichten.",
+  "Demonstração":"Demo",
+  "Resposta simulada adicionada. Nada foi enviado à Meta.":"Simulierte Antwort hinzugefügt. Es wurde nichts an Meta gesendet.",
+  "Demonstração reposta neste dispositivo.":"Demo auf diesem Gerät zurückgesetzt.",
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulierte Nachricht. Sie wurde nicht über WhatsApp gesendet."
+});
+Object.assign(T.zh, {
+  "Integração WhatsApp Business":"WhatsApp Business 集成",
+  "Demonstração local":"本地演示",
+  "Abrir":"打开",
+  "Chat":"聊天",
+  "WhatsApp Business":"WhatsApp Business",
+  "Conversas e integração WhatsApp Business":"对话与 WhatsApp Business 集成",
+  "Conversas e integração WhatsApp Business.":"对话与 WhatsApp Business 集成。",
+  "Conversas de clientes e configuração da API":"客户对话和 API 设置",
+  "API não ligada":"API 未连接",
+  "Conversas fictícias para experimentar o ecrã. As mensagens ficam neste dispositivo e não são enviadas pelo WhatsApp.":"用于体验界面的示例对话。消息仅保存在此设备上，不会通过 WhatsApp 发送。",
+  "Repor demonstração":"重置演示",
+  "Conversas":"对话",
+  "Caixa de entrada de demonstração":"演示收件箱",
+  "Pesquisar conversas":"搜索对话",
+  "Todas":"全部",
+  "Não lidas":"未读",
+  "Não há conversas por ler.":"没有未读对话。",
+  "Não foram encontradas conversas.":"未找到对话。",
+  "Escolha uma conversa para a pré-visualizar.":"选择一个对话进行预览。",
+  "Não há mensagens nesta demonstração.":"此演示中没有消息。",
+  "As mensagens de demonstração aparecerão aqui.":"演示消息会显示在这里。",
+  "Simulação local":"本地模拟",
+  "Simular resposta recebida":"模拟收到的回复",
+  "Mensagem de demonstração":"演示消息",
+  "Escreva uma mensagem de demonstração...":"输入演示消息...",
+  "Sem mensagens":"没有消息",
+  "Simular envio":"模拟发送",
+  "Enviar adiciona uma mensagem fictícia à conversa; não contacta o cliente.":"发送操作只会向对话添加示例消息，不会联系客户。",
+  "Integração da API":"API 集成",
+  "Ligação segura no servidor":"服务器安全连接",
+  "Estado da ligação":"连接状态",
+  "Não configurada":"未配置",
+  "ID da conta WhatsApp Business (WABA ID)":"WhatsApp Business 账户 ID（WABA ID）",
+  "Aguardando configuração Meta":"等待配置 Meta",
+  "ID do número de telefone":"电话号码 ID",
+  "Token de acesso permanente":"永久访问令牌",
+  "Definido como segredo no servidor":"在服务器上设置为机密",
+  "Token de verificação do webhook":"Webhook 验证令牌",
+  "URL HTTPS do webhook":"Webhook HTTPS 地址",
+  "Disponível após publicar o endpoint":"端点发布后可用",
+  "Protecção de credenciais.":"凭据保护。",
+  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"演示不会请求或在浏览器中保存令牌。实际连接需要在服务器上进行私密配置。",
+  "Requisitos para activar a API real":"启用真实 API 的要求",
+  "Conta Meta Business e número WhatsApp Business.":"Meta Business 账户和 WhatsApp Business 号码。",
+  "WABA ID, ID do número e token de acesso.":"WABA ID、电话号码 ID 和访问令牌。",
+  "Endpoint HTTPS público para receber eventos do webhook.":"用于接收 Webhook 事件的公共 HTTPS 端点。",
+  "Autenticação real por loja antes de guardar conversas de clientes.":"保存客户对话前，需要为每家车行启用真实身份验证。",
+  "Sem mensagens":"没有消息",
+  "Ainda não há mensagens nesta conversa.":"此对话中还没有消息。",
+  "Demonstração":"演示",
+  "Resposta simulada adicionada. Nada foi enviado à Meta.":"已添加模拟回复。没有向 Meta 发送任何内容。",
+  "Demonstração reposta neste dispositivo.":"已在此设备上重置演示。",
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"模拟消息。未通过 WhatsApp 发送。"
 });
 
 /* R136: contagem dinâmica de avisos de lembretes, traduzida por idioma. */
