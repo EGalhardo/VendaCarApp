@@ -1302,19 +1302,38 @@
   }
   @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
     #pg-whatsapp{position:fixed;inset:58px 0 calc(56px + env(safe-area-inset-bottom));z-index:55;
-      height:auto;min-height:0;margin:0;padding:12px;overflow:hidden;background:#fff}
+      height:auto;min-height:0;margin:0;padding:10px 12px;overflow:hidden;background:#fff}
     html[data-tema="escuro"] #pg-whatsapp{background:#040d1f}
-    .wa-page{height:100%;min-height:0;gap:12px}
-    .wa-page-head{align-items:center;gap:10px;padding:0 0 10px}
-    .wa-page-icon{width:38px;height:38px}
-    .wa-page-title h2{font-size:16px}
-    .wa-page-title p{font-size:11px}
-    .wa-page-state{margin-left:auto}
+    .wa-page{height:100%;min-height:0;gap:10px}
+    .wa-page-head{align-items:center;gap:9px;padding:0 0 9px}
+    .wa-page-icon{width:36px;height:36px;border-radius:11px}
+    .wa-page-title{flex:1}
+    .wa-page-title h2{font-size:15px;line-height:1.15}
+    .wa-page-title p{display:none}
+    .wa-page-state{height:28px;margin-left:auto;padding:0 8px;gap:6px;font-size:9px}
     #pg-whatsapp .wa-grid{height:auto;min-height:0;flex:1 1 auto;grid-template-columns:minmax(0,1fr);
-      grid-template-rows:minmax(0,1fr);gap:0}
-    #pg-whatsapp .wa-new-chat{width:40px;height:40px}
+      grid-template-rows:minmax(0,1fr);gap:0;border-radius:15px;
+      box-shadow:0 4px 16px rgba(23,48,32,.055)}
+    html[data-tema="escuro"] #pg-whatsapp .wa-grid{box-shadow:0 6px 18px rgba(0,0,0,.16)}
+    #pg-whatsapp .wa-new-chat{width:38px;height:38px;border-radius:11px}
     #pg-whatsapp .wa-grid>.wa-conversations{height:100%;min-height:0;border-right:0}
-    #pg-whatsapp .wa-conversation-list{flex:1 1 auto;min-height:0;max-height:none}
+    #pg-whatsapp .wa-conversations .wa-panel-head{padding:13px 14px 10px}
+    #pg-whatsapp .wa-conversations .wa-panel-head h3{font-size:13.5px}
+    #pg-whatsapp .wa-conversations .wa-panel-caption{display:none}
+    #pg-whatsapp .wa-panel-actions{gap:6px}
+    #pg-whatsapp .wa-panel-actions .wa-count{min-width:24px;height:24px;padding:0 6px;font-size:10px}
+    #pg-whatsapp .wa-search{padding:0 14px 10px}
+    #pg-whatsapp .wa-search input{height:41px;padding:0 12px;border-radius:11px;font-size:12px}
+    #pg-whatsapp .wa-filter-row{gap:6px;padding:0 14px 10px;scrollbar-width:none}
+    #pg-whatsapp .wa-filter-row::-webkit-scrollbar{display:none}
+    #pg-whatsapp .wa-filter{height:31px;padding:0 11px;font-size:10px}
+    #pg-whatsapp .wa-conversation-list{flex:1 1 auto;min-height:0;max-height:none;gap:3px;
+      padding:0 8px 9px;overscroll-behavior:contain}
+    #pg-whatsapp .wa-conversation{min-height:66px;gap:10px;padding:9px 9px;border-radius:11px}
+    #pg-whatsapp .wa-conversation .wa-avatar{width:42px;height:42px}
+    #pg-whatsapp .wa-conversation-name{font-size:13px}
+    #pg-whatsapp .wa-conversation-time{font-size:9.5px}
+    #pg-whatsapp .wa-conversation-preview{margin-top:3px;font-size:11px}
     #pg-whatsapp .wa-thread{display:none}
     #pg-whatsapp.wa-mobile-thread-open .wa-page-head,
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>[aria-label="Lista de conversas"]{display:none}
@@ -1326,13 +1345,25 @@
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>.wa-thread{
       display:flex;width:100%;height:100%;min-height:0;border:0;border-radius:0
     }
-    #pg-whatsapp.wa-mobile-thread-open .wa-thread-head{padding:10px 12px}
-    #pg-whatsapp.wa-mobile-thread-open .wa-mobile-back{display:inline-flex}
-    #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none;padding:14px 12px}
-    #pg-whatsapp.wa-mobile-thread-open .wa-compose{padding-left:10px;padding-right:10px}
-    #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%;font-size:0}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread{background:#f2eee7}
+    html[data-tema="escuro"] #pg-whatsapp.wa-mobile-thread-open .wa-thread{background:#030a18}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-head{min-height:58px;padding:8px 12px;gap:9px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-mobile-back{display:inline-flex;width:36px;height:36px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-head .wa-avatar{width:38px;height:38px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-contact strong{font-size:13px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-contact span{font-size:10px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-demo-tag{padding:4px 7px;font-size:9px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none;gap:9px;padding:14px 12px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-message{max-width:min(88%,480px);padding:9px 11px;
+      border-radius:14px 14px 14px 5px;font-size:12.5px;line-height:1.48}
+    #pg-whatsapp.wa-mobile-thread-open .wa-message.out{border-radius:14px 14px 5px 14px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-message-meta{gap:4px;font-size:9px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose{gap:7px;padding:8px 10px 6px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-attach-toggle{width:42px;height:42px;border-radius:50%}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose textarea{min-height:42px;padding:10px 13px;font-size:12.5px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn{width:42px;min-width:42px;height:42px;padding:0;border-radius:50%;font-size:0}
     #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn .wa-send-label{display:none}
-    #pg-whatsapp.wa-mobile-thread-open .wa-compose-note{padding:0 12px 8px;text-align:center}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose-note{padding:0 12px 8px;text-align:center;font-size:9.5px;line-height:1.35}
     #pg-whatsapp.wa-mobile-thread-open .wa-attach-menu{left:0;width:min(320px,calc(100vw - 28px))}
     .wa-api-layout{width:100%}
     .wa-api-layout .wa-config-fields{grid-template-columns:1fr}
@@ -1343,12 +1374,19 @@
     #pg-whatsapp.wa-mobile-thread-open{inset:104px 0 calc(53px + env(safe-area-inset-bottom))}
   }
   @media (max-width:380px){
-    .wa-page-head{gap:8px}
-    .wa-page-icon{width:34px;height:34px}
-    .wa-page-title h2{font-size:15px}
-    .wa-page-state{font-size:9px;padding:5px 7px}
-    .wa-attach-toggle{width:40px}
-    .wa-compose .btn{width:auto;padding:0 9px;font-size:11px}
+    #pg-whatsapp{padding-left:10px;padding-right:10px}
+    #pg-whatsapp .wa-page-head{gap:7px}
+    #pg-whatsapp .wa-page-icon{width:34px;height:34px}
+    #pg-whatsapp .wa-page-title h2{font-size:14px}
+    #pg-whatsapp .wa-page-state{height:26px;padding:0 7px;font-size:9px}
+    #pg-whatsapp .wa-conversations .wa-panel-head{padding-left:12px;padding-right:12px}
+    #pg-whatsapp .wa-search{padding-left:12px;padding-right:12px}
+    #pg-whatsapp .wa-filter-row{padding-left:12px;padding-right:12px}
+    #pg-whatsapp .wa-conversation{gap:8px;padding-left:7px;padding-right:7px}
+    #pg-whatsapp .wa-conversation .wa-avatar{width:39px;height:39px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-attach-toggle{width:40px;height:40px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn{width:40px;min-width:40px;height:40px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose textarea{min-height:40px;padding-left:11px;padding-right:11px}
   }
 
   /* ==========================================================
