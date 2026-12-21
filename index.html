@@ -5626,16 +5626,6 @@ function waDadosDemoIniciais(){
   const agora = Date.now(), haMin = n => agora - n * 60000;
   return [
     {
-      id:'demo-maria-joao', nome:'Maria João', telefone:'+244 923 *** 111',
-      carro:'Toyota Corolla 2018', naoLidas:0,
-      mensagens:[
-        {id:'maria-1',direcao:'in',texto:'Boa tarde! O Toyota Corolla 2018 continua disponível?',ts:haMin(52)},
-        {id:'maria-2',direcao:'out',texto:'Boa tarde, Maria! Sim, continua disponível. Posso enviar a simulação de pagamento.',ts:haMin(48)},
-        {id:'maria-3',direcao:'in',texto:'Pode enviar, por favor?',ts:haMin(42)},
-        {id:'maria-4',direcao:'out',tipo:'orcamento',titulo:'Toyota Corolla 2018',resumo:'Total com IVA: 10.602.000 Kz',texto:'Proposta de demonstração',ts:haMin(40)}
-      ]
-    },
-    {
       id:'demo-paulo-manuel', nome:'Paulo Manuel', telefone:'+244 923 *** 222',
       carro:'Mitsubishi Pajero 2017', naoLidas:1,
       mensagens:[
@@ -5743,8 +5733,10 @@ function waCarregarDemo(){
     const guardadas = lsGet(WA_DEMO_STORAGE_KEY);
     if (guardadas) lista = waNormalizarDemo(JSON.parse(guardadas));
   }catch(e){ lista = null; }
-  waDemoConversas = lista && lista.length ? lista : waDadosDemoIniciais();
-  if (!lista || !lista.length) waGuardarDemo();
+  const listaSemMaria = Array.isArray(lista) ? lista.filter(c => c.id !== 'demo-maria-joao') : null;
+  const removeuMaria = Array.isArray(lista) && listaSemMaria.length !== lista.length;
+  waDemoConversas = listaSemMaria && listaSemMaria.length ? listaSemMaria : waDadosDemoIniciais();
+  if (!listaSemMaria || !listaSemMaria.length || removeuMaria) waGuardarDemo();
   waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
   waDemoCarregada = true;
 }
