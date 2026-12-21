@@ -1,0 +1,6 @@
+{
+  "name": "cda-2026",
+  "description": "Correio Digital Angola - Plataforma oficial de correspondência digital Angola 2026",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
