@@ -1132,7 +1132,7 @@
   .wa-filter{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;
     color:var(--muted-2);font:inherit;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
   .wa-filter.on{border-color:#43A047;background:#43A047;color:#fff}
-  .wa-conversations{display:flex;flex-direction:column;height:min(780px,calc(100dvh - 205px));min-height:480px;
+  .wa-conversations{display:flex;flex-direction:column;height:min(820px,calc(100dvh - 165px));min-height:480px;
     border-right:1px solid var(--line)}
   .wa-conversation-list{display:flex;flex:1;flex-direction:column;gap:3px;min-height:0;overflow:auto;padding:0 10px 10px}
   .wa-conversation{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:11px 10px;
@@ -1153,7 +1153,7 @@
     line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
   .wa-unread{min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;
     flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff;font-size:10px;font-weight:800}
-  .wa-thread{display:flex;flex-direction:column;height:min(780px,calc(100dvh - 205px));min-height:480px;overflow:hidden;
+  .wa-thread{display:flex;flex-direction:column;height:min(820px,calc(100dvh - 165px));min-height:480px;overflow:hidden;
     background:#f2eee7}
   .wa-thread-head{display:flex;align-items:center;gap:11px;padding:15px 18px;background:#43A047;color:#fff}
   .wa-thread-head .wa-avatar{width:40px;height:40px;background:rgba(255,255,255,.18);color:#fff}
@@ -1316,7 +1316,7 @@
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
     .wa-grid{grid-template-columns:minmax(230px,.9fr) minmax(0,1.3fr);gap:0}
-    .wa-conversations,.wa-thread{height:min(720px,calc(100dvh - 195px))}
+    .wa-conversations,.wa-thread{height:min(760px,calc(100dvh - 155px))}
   }
   @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
     #pg-whatsapp{position:fixed;inset:58px 0 calc(56px + env(safe-area-inset-bottom));z-index:55;
@@ -1365,13 +1365,13 @@
     }
     #pg-whatsapp.wa-mobile-thread-open .wa-thread{background:#f2eee7}
     html[data-tema="escuro"] #pg-whatsapp.wa-mobile-thread-open .wa-thread{background:#030a18}
-    #pg-whatsapp.wa-mobile-thread-open .wa-thread-head{min-height:58px;padding:8px 12px;gap:9px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-head{min-height:54px;padding:8px 12px;gap:9px}
     #pg-whatsapp.wa-mobile-thread-open .wa-mobile-back{display:inline-flex;width:36px;height:36px}
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-head .wa-avatar{width:38px;height:38px}
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-contact strong{font-size:13px}
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-contact span{font-size:10px}
     #pg-whatsapp.wa-mobile-thread-open .wa-demo-tag{padding:4px 7px;font-size:9px}
-    #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none;gap:9px;padding:14px 12px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none;gap:9px;padding:10px 12px}
     #pg-whatsapp.wa-mobile-thread-open .wa-message{max-width:min(88%,480px);padding:9px 11px;
       border-radius:14px 14px 14px 5px;font-size:12.5px;line-height:1.48}
     #pg-whatsapp.wa-mobile-thread-open .wa-message.out{border-radius:14px 14px 5px 14px}
@@ -1381,7 +1381,7 @@
     #pg-whatsapp.wa-mobile-thread-open .wa-compose textarea{min-height:42px;padding:10px 13px;font-size:12.5px}
     #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn{width:42px;min-width:42px;height:42px;padding:0;border-radius:50%;font-size:0}
     #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn .wa-send-label{display:none}
-    #pg-whatsapp.wa-mobile-thread-open .wa-compose-note{padding:0 12px 8px;text-align:center;font-size:9.5px;line-height:1.35}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose-note{display:none}
     #pg-whatsapp.wa-mobile-thread-open .wa-attach-menu{left:0;width:min(320px,calc(100vw - 28px))}
     .wa-api-layout{width:100%}
     .wa-api-layout .wa-config-fields{grid-template-columns:1fr}
