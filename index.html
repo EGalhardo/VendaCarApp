@@ -1088,11 +1088,13 @@
     font-size:11px;font-weight:800;white-space:nowrap}
   .wa-page-state i{width:7px;height:7px;border-radius:50%;background:#d99b2b}
   .wa-grid{display:grid;grid-template-columns:minmax(270px, .9fr) minmax(0, 1.6fr);
-    gap:16px;align-items:stretch;min-width:0}
+    gap:0;align-items:stretch;min-width:0;min-height:0;border:1px solid var(--gray-line);
+    border-radius:16px;overflow:hidden;background:#fff}
   .wa-api-layout{width:min(100%,860px);margin:0 auto}
   .wa-api-layout .wa-config-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
   .wa-api-layout .wa-config-field:last-child{grid-column:1 / -1}
   .wa-panel{min-width:0;background:#fff;border:1px solid var(--gray-line);border-radius:var(--radius);overflow:hidden}
+  .wa-grid>.wa-panel{border:0;border-radius:0}
   .wa-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 13px}
   .wa-panel-head h3{margin:0;color:var(--ink);font-size:14px;font-weight:800}
   .wa-panel-head>div:first-child{min-width:0}
@@ -1112,7 +1114,8 @@
   .wa-filter{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;
     color:var(--muted-2);font:inherit;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
   .wa-filter.on{border-color:#43A047;background:#43A047;color:#fff}
-  .wa-conversations{display:flex;flex-direction:column;height:min(660px,calc(100dvh - 245px));min-height:480px}
+  .wa-conversations{display:flex;flex-direction:column;height:min(660px,calc(100dvh - 245px));min-height:480px;
+    border-right:1px solid var(--line)}
   .wa-conversation-list{display:flex;flex:1;flex-direction:column;gap:3px;min-height:0;overflow:auto;padding:0 10px 10px}
   .wa-conversation{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:11px 10px;
     border:0;border-radius:11px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
@@ -1132,19 +1135,20 @@
     line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
   .wa-unread{min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;
     flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff;font-size:10px;font-weight:800}
-  .wa-thread{display:flex;flex-direction:column;height:min(660px,calc(100dvh - 245px));min-height:480px;overflow:hidden}
-  .wa-thread-head{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid var(--line-2)}
-  .wa-thread-head .wa-avatar{width:40px;height:40px}
+  .wa-thread{display:flex;flex-direction:column;height:min(660px,calc(100dvh - 245px));min-height:480px;overflow:hidden;
+    background:#f2eee7}
+  .wa-thread-head{display:flex;align-items:center;gap:11px;padding:15px 18px;background:#43A047;color:#fff}
+  .wa-thread-head .wa-avatar{width:40px;height:40px;background:rgba(255,255,255,.18);color:#fff}
   .wa-mobile-back{display:none;width:36px;height:36px;align-items:center;justify-content:center;flex:0 0 auto;
-    border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}
-  .wa-mobile-back:hover{background:#f1f5f2}
+    border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+  .wa-mobile-back:hover{background:rgba(255,255,255,.14)}
   .wa-thread-contact{min-width:0;flex:1}
-  .wa-thread-contact strong{display:block;overflow:hidden;color:var(--ink);font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
-  .wa-thread-contact span{display:block;overflow:hidden;margin-top:3px;color:var(--muted);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
-  .wa-demo-tag{padding:5px 8px;border:1px solid #43A047;border-radius:999px;background:#43A047;
+  .wa-thread-contact strong{display:block;overflow:hidden;color:#fff;font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+  .wa-thread-contact span{display:block;overflow:hidden;margin-top:3px;color:rgba(255,255,255,.82);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+  .wa-demo-tag{padding:5px 8px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(255,255,255,.16);
     color:#fff;font-size:10px;font-weight:850;letter-spacing:.3px}
   .wa-message-list{display:flex;flex:1;flex-direction:column;gap:10px;min-height:0;max-height:none;
-    overflow:auto;padding:18px;background:#f5f8f6}
+    overflow:auto;padding:18px;background:#f2eee7}
   .wa-message{max-width:78%;padding:10px 13px;border:1px solid #e3e9e5;border-radius:13px 13px 13px 4px;
     background:#fff;color:#3b4742;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
   .wa-message.out{align-self:flex-end;border-color:#43A047;border-radius:11px 11px 3px 11px;background:#43A047;color:#fff}
@@ -1159,28 +1163,30 @@
   .wa-quote-copy{min-width:0}
   .wa-quote-copy strong{display:block;color:#33443a;font-size:12px}
   .wa-quote-copy span{display:block;margin-top:3px;color:#75827b;font-size:11px}
-  .wa-thread-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px 0;
-    border-top:1px solid var(--line-2)}
-  .wa-thread-tools span{color:var(--muted);font-size:10.5px}
-  .wa-simulate-reply{border:0;background:transparent;color:#2e7d46;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
-  .wa-compose{display:flex;align-items:flex-end;gap:8px;padding:10px 14px 7px}
-  .wa-compose textarea{height:auto;min-height:44px;max-height:96px;min-width:0;flex:1 1 auto;resize:vertical;padding:11px 12px;
-    font-size:13px;line-height:1.4}
-  .wa-compose .btn{height:44px;flex:0 0 auto;padding:0 14px;font-size:12px}
-  .wa-compose-note{margin:0;padding:0 16px 13px;color:var(--muted);font-size:10px;line-height:1.4}
+  .wa-compose{display:flex;align-items:center;gap:8px;padding:10px 14px 7px;
+    border-top:1px solid var(--line-2);background:#fff}
+  .wa-compose textarea{height:auto;min-height:44px;max-height:96px;min-width:0;flex:1 1 auto;resize:none;padding:11px 14px;
+    border-radius:24px;background:#f8faf9;font-size:13px;line-height:1.4}
+  .wa-compose .btn{height:44px;flex:0 0 auto;padding:0 14px;border-radius:22px;font-size:12px}
+  .wa-compose .btn svg{width:17px;height:17px;flex:0 0 auto}
+  .wa-compose-note{margin:0;padding:0 16px 10px;color:var(--muted);font-size:9.5px;line-height:1.35;background:#fff}
   .wa-attach-wrap{position:relative;flex:0 0 auto}
   .wa-attach-toggle{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
     border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green-ink);cursor:pointer}
   .wa-attach-toggle:hover,.wa-attach-toggle[aria-expanded="true"]{background:#43A047;border-color:#43A047;color:#fff}
   .wa-attach-toggle:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
-  .wa-attach-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:10;width:200px;padding:6px;
-    border:1px solid var(--gray-line);border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(18,35,25,.16)}
+  .wa-attach-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:10;width:min(320px,calc(100vw - 32px));
+    padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+    border:1px solid var(--gray-line);border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(18,35,25,.16)}
   .wa-attach-menu[hidden]{display:none!important}
-  .wa-attach-option{width:100%;min-height:40px;padding:7px 9px;display:flex;align-items:center;gap:9px;
-    border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:11.5px;
-    font-weight:700;text-align:left;cursor:pointer}
-  .wa-attach-option:hover,.wa-attach-option:focus-visible{background:#43A047;color:#fff;outline:none}
-  .wa-attach-option svg{flex:0 0 auto}
+  .wa-attach-option{width:100%;min-width:0;min-height:80px;padding:8px 4px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;background:transparent;
+    color:var(--ink-2);font:inherit;font-size:10.5px;font-weight:700;text-align:center;cursor:pointer;
+    transition:background .15s,color .15s}
+  .wa-attach-option:hover,.wa-attach-option:focus-visible{background:#f3f8f4;color:#246b3c;outline:none}
+  .wa-attach-option svg{width:36px;height:36px;padding:9px;flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff}
+  .wa-attach-option:nth-child(2) svg{background:#167f7a}
+  .wa-attach-option:nth-child(3) svg{background:#8253c7}
   .wa-file-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:9px;
     border:1px solid var(--line);border-radius:10px;background:#f8faf9;color:var(--ink-2)}
   .wa-file-preview{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:7px;background:#fff}
@@ -1240,26 +1246,33 @@
   html[data-tema="escuro"] .wa-conversation-name,html[data-tema="escuro"] .wa-thread-contact strong{color:#eaf1fb}
   html[data-tema="escuro"] .wa-page-title p,html[data-tema="escuro"] .wa-panel-caption,
   html[data-tema="escuro"] .wa-count,html[data-tema="escuro"] .wa-conversation-time,
-  html[data-tema="escuro"] .wa-conversation-preview,html[data-tema="escuro"] .wa-thread-contact span,
-  html[data-tema="escuro"] .wa-thread-tools span,html[data-tema="escuro"] .wa-compose-note,
+  html[data-tema="escuro"] .wa-conversation-preview,
+  html[data-tema="escuro"] .wa-compose-note,
   html[data-tema="escuro"] .wa-requirements ul{color:#93a7c4}
+  html[data-tema="escuro"] .wa-grid{background:#040d1f;border-color:#17375e}
+  html[data-tema="escuro"] .wa-grid>.wa-conversations{border-right-color:#17375e}
   html[data-tema="escuro"] .wa-panel{background:#040d1f;border-color:#17375e}
   html[data-tema="escuro"] .wa-panel-actions .wa-count{background:#071528;color:#93a7c4}
   html[data-tema="escuro"] .wa-config-foot{background:#071528;border-color:#17375e;color:#c6d6ec}
-  html[data-tema="escuro"] .wa-simulate-reply,html[data-tema="escuro"] .wa-requirements summary{color:#63dc92}
+  html[data-tema="escuro"] .wa-requirements summary{color:#63dc92}
   html[data-tema="escuro"] .wa-new-chat{background:#071528;border-color:#17375e;color:#63dc92}
   html[data-tema="escuro"] .wa-new-chat:hover{background:#43A047;border-color:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-page-state{background:#2a1e04;border-color:#4a3608;color:#f0c15c}
   html[data-tema="escuro"] .wa-filter{background:#040d1f;border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .wa-filter.on,html[data-tema="escuro"] .wa-conversation.on,
-  html[data-tema="escuro"] .wa-avatar,html[data-tema="escuro"] .wa-demo-tag,
+  html[data-tema="escuro"] .wa-avatar,
   html[data-tema="escuro"] .wa-quote-icon{background:#43A047;border-color:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-thread-head .wa-avatar{background:rgba(255,255,255,.18);color:#fff}
+  html[data-tema="escuro"] .wa-demo-tag{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.42);color:#fff}
+  html[data-tema="escuro"] .wa-thread-contact span{color:rgba(255,255,255,.82)}
   html[data-tema="escuro"] .wa-conversation:hover:not(.on){background:#071a2e;border-color:#17375e;color:#eaf1fb}
   html[data-tema="escuro"] .wa-thread-head{border-bottom-color:#17375e}
   html[data-tema="escuro"] .wa-message-list{background:#030a18}
   html[data-tema="escuro"] .wa-message{background:#071528;border-color:#17375e;color:#d2e0f2}
   html[data-tema="escuro"] .wa-message.out{background:#43A047;border-color:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-message-meta{color:#93a7c4}
+  html[data-tema="escuro"] .wa-compose{background:#040d1f;border-top-color:#17375e}
+  html[data-tema="escuro"] .wa-compose-note{background:#040d1f}
   html[data-tema="escuro"] .wa-quote-card,html[data-tema="escuro"] .wa-config-state{
     background:#071528;border-color:#17375e
   }
@@ -1274,7 +1287,7 @@
   html[data-tema="escuro"] .wa-attach-toggle:hover,html[data-tema="escuro"] .wa-attach-toggle[aria-expanded="true"]{background:#43A047;border-color:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-attach-menu{background:#040d1f;border-color:#17375e;box-shadow:0 10px 28px rgba(0,0,0,.45)}
   html[data-tema="escuro"] .wa-attach-option{color:#c6d6ec}
-  html[data-tema="escuro"] .wa-attach-option:hover,html[data-tema="escuro"] .wa-attach-option:focus-visible{background:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-attach-option:hover,html[data-tema="escuro"] .wa-attach-option:focus-visible{background:#071a2e;color:#fff}
   html[data-tema="escuro"] .wa-file-card{background:#071528;border-color:#17375e;color:#d2e0f2}
   html[data-tema="escuro"] .wa-file-icon{background:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-quote-option{border-color:#17375e;color:#c6d6ec}
@@ -1284,34 +1297,50 @@
   html[data-tema="escuro"] .wa-quote-empty{border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
-    .wa-grid{grid-template-columns:minmax(230px,.9fr) minmax(0,1.3fr);gap:14px}
+    .wa-grid{grid-template-columns:minmax(230px,.9fr) minmax(0,1.3fr);gap:0}
     .wa-conversations,.wa-thread{height:min(620px,calc(100dvh - 230px))}
   }
   @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
-    .wa-page{gap:12px}
+    #pg-whatsapp{position:fixed;inset:58px 0 calc(56px + env(safe-area-inset-bottom));z-index:55;
+      height:auto;min-height:0;margin:0;padding:12px;overflow:hidden;background:#fff}
+    html[data-tema="escuro"] #pg-whatsapp{background:#040d1f}
+    .wa-page{height:100%;min-height:0;gap:12px}
     .wa-page-head{align-items:center;gap:10px;padding:0 0 10px}
     .wa-page-icon{width:38px;height:38px}
     .wa-page-title h2{font-size:16px}
     .wa-page-title p{font-size:11px}
     .wa-page-state{margin-left:auto}
-    #pg-whatsapp .wa-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+    #pg-whatsapp .wa-grid{height:auto;min-height:0;flex:1 1 auto;grid-template-columns:minmax(0,1fr);
+      grid-template-rows:minmax(0,1fr);gap:0}
     #pg-whatsapp .wa-new-chat{width:40px;height:40px}
-    #pg-whatsapp .wa-conversations{height:auto;min-height:0}
-    #pg-whatsapp .wa-conversation-list{flex:0 1 auto;min-height:140px;max-height:min(58dvh,520px)}
+    #pg-whatsapp .wa-grid>.wa-conversations{height:100%;min-height:0;border-right:0}
+    #pg-whatsapp .wa-conversation-list{flex:1 1 auto;min-height:0;max-height:none}
     #pg-whatsapp .wa-thread{display:none}
     #pg-whatsapp.wa-mobile-thread-open .wa-page-head,
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>[aria-label="Lista de conversas"]{display:none}
+    #pg-whatsapp.wa-mobile-thread-open{inset:58px 0 calc(56px + env(safe-area-inset-bottom));padding:0;background:#f2eee7}
+    html[data-tema="escuro"] #pg-whatsapp.wa-mobile-thread-open{background:#030a18}
+    #pg-whatsapp.wa-mobile-thread-open .wa-page{height:100%;gap:0}
+    #pg-whatsapp.wa-mobile-thread-open .wa-grid{height:100%;min-height:0;flex:1 1 auto;border:0;border-radius:0;
+      background:transparent;overflow:hidden}
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>.wa-thread{
-      display:flex;height:calc(100dvh - 176px);min-height:380px
+      display:flex;width:100%;height:100%;min-height:0;border:0;border-radius:0
     }
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-head{padding:10px 12px}
     #pg-whatsapp.wa-mobile-thread-open .wa-mobile-back{display:inline-flex}
-    #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none}
+    #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none;padding:14px 12px}
     #pg-whatsapp.wa-mobile-thread-open .wa-compose{padding-left:10px;padding-right:10px}
-    #pg-whatsapp.wa-mobile-thread-open .wa-compose-note{padding-left:12px;padding-right:12px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%;font-size:0}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn .wa-send-label{display:none}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose-note{padding:0 12px 8px;text-align:center}
+    #pg-whatsapp.wa-mobile-thread-open .wa-attach-menu{left:0;width:min(320px,calc(100vw - 28px))}
     .wa-api-layout{width:100%}
     .wa-api-layout .wa-config-fields{grid-template-columns:1fr}
     .wa-api-layout .wa-config-field:last-child{grid-column:auto}
+  }
+  @media (max-width:1180px) and (orientation:landscape) and (max-height:600px){
+    #pg-whatsapp{inset:104px 0 calc(53px + env(safe-area-inset-bottom))}
+    #pg-whatsapp.wa-mobile-thread-open{inset:104px 0 calc(53px + env(safe-area-inset-bottom))}
   }
   @media (max-width:380px){
     .wa-page-head{gap:8px}
@@ -3475,10 +3504,6 @@ setTimeout(function(){
             <div class="wa-message-list" id="waMessageList" aria-live="polite">
               <div class="wa-empty">As mensagens de demonstra&#231;&#227;o aparecer&#227;o aqui.</div>
             </div>
-            <div class="wa-thread-tools">
-              <span>Simula&#231;&#227;o local</span>
-              <button type="button" class="wa-simulate-reply" id="waSimulateReply">Simular resposta recebida</button>
-            </div>
             <form class="wa-compose" id="waComposer">
               <label class="hidden" for="waComposerInput">Mensagem de demonstra&#231;&#227;o</label>
               <div class="wa-attach-wrap">
@@ -3504,7 +3529,10 @@ setTimeout(function(){
               <input class="hidden" type="file" id="waFilePicker" multiple>
               <input class="hidden" type="file" id="waGalleryPicker" accept="image/*" multiple>
               <textarea class="inp" id="waComposerInput" rows="1" maxlength="1000" placeholder="Escreva uma mensagem de demonstra&#231;&#227;o..." aria-label="Escreva uma mensagem de demonstra&#231;&#227;o"></textarea>
-              <button type="submit" class="btn">Simular envio</button>
+              <button type="submit" class="btn wa-send" aria-label="Simular envio" title="Simular envio">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>
+                <span class="wa-send-label">Simular envio</span>
+              </button>
             </form>
             <p class="wa-compose-note" id="waDemoStatus">Mensagens e anexos ficam nesta conversa local; nada &#233; enviado ao WhatsApp.</p>
           </section>
@@ -5681,6 +5709,7 @@ const WA_DEMO_STORAGE_KEY = 'vendacar_whatsapp_demo_v1';
 const WA_FILE_DB_PREFIX = 'wa-chat-file:';
 const WA_FILE_MAX_BYTES = 10 * 1024 * 1024;
 const WA_FILE_MAX_BATCH = 5;
+const WA_MAX_CONVERSAS = 40;
 let waDemoConversas = [];
 let waDemoAtivaId = '';
 let waDemoFiltro = 'todas';
@@ -5708,13 +5737,79 @@ function waDadosDemoIniciais(){
         {id:'ana-1',direcao:'out',texto:'Olá, Ana! Segue a proposta para o Suzuki Swift.',ts:haMin(260)},
         {id:'ana-2',direcao:'in',texto:'Obrigada. Vou analisar e depois dou uma resposta.',ts:haMin(240)}
       ]
+    },
+    {
+      id:'demo-catarina-manuel', nome:'Catarina Manuel', telefone:'+244 923 *** 444',
+      carro:'Toyota Corolla 2018', naoLidas:1,
+      mensagens:[
+        {id:'catarina-1',direcao:'in',texto:'Boa tarde! O Toyota Corolla 2018 ainda está disponível?',ts:haMin(16)},
+        {id:'catarina-2',direcao:'out',texto:'Boa tarde, Catarina. Sim, continua disponível.',ts:haMin(12)},
+        {id:'catarina-3',direcao:'in',texto:'Pode enviar as condições de pagamento?',ts:haMin(5)}
+      ]
+    },
+    {
+      id:'demo-jose-pedro', nome:'José Pedro', telefone:'+244 923 *** 555',
+      carro:'Hyundai Tucson 2019', naoLidas:0,
+      mensagens:[
+        {id:'jose-1',direcao:'in',texto:'Gostaria de saber mais sobre o Hyundai Tucson.',ts:haMin(22)},
+        {id:'jose-2',direcao:'out',texto:'Claro, José. Posso preparar uma simulação com entrada e prestações.',ts:haMin(12)}
+      ]
+    },
+    {
+      id:'demo-elisabete-joaquim', nome:'Elisabete Joaquim', telefone:'+244 923 *** 666',
+      carro:'Mitsubishi Pajero 2017', naoLidas:1,
+      mensagens:[
+        {id:'elisabete-1',direcao:'in',texto:'Aceitam retoma de outra viatura?',ts:haMin(31)},
+        {id:'elisabete-2',direcao:'out',texto:'Sim, Elisabete. Podemos avaliar a sua viatura na loja.',ts:haMin(28)},
+        {id:'elisabete-3',direcao:'in',texto:'Perfeito, vou passar amanhã.',ts:haMin(24)}
+      ]
+    },
+    {
+      id:'demo-fernando-mateus', nome:'Fernando Mateus', telefone:'+244 923 *** 777',
+      carro:'Chevrolet Sport 2026', naoLidas:0,
+      mensagens:[
+        {id:'fernando-1',direcao:'in',texto:'Podemos marcar uma visita para sexta-feira?',ts:haMin(42)},
+        {id:'fernando-2',direcao:'out',texto:'Claro, Fernando. Que horário seria melhor para si?',ts:haMin(34)}
+      ]
+    },
+    {
+      id:'demo-lucia-miguel', nome:'Lúcia Miguel', telefone:'+244 923 *** 888',
+      carro:'Kia EV9 2026', naoLidas:1,
+      mensagens:[
+        {id:'lucia-1',direcao:'out',texto:'Olá, Lúcia. Conseguiu analisar a proposta?',ts:haMin(51)},
+        {id:'lucia-2',direcao:'in',texto:'Sim, tenho interesse. Podemos rever a entrada?',ts:haMin(45)}
+      ]
+    },
+    {
+      id:'demo-antonio-paulo', nome:'António Paulo', telefone:'+244 923 *** 999',
+      carro:'Toyota Hilux 2020', naoLidas:0,
+      mensagens:[
+        {id:'antonio-1',direcao:'in',texto:'A Toyota Hilux ainda está disponível?',ts:haMin(64)},
+        {id:'antonio-2',direcao:'out',texto:'Sim, António. Posso enviar-lhe uma proposta actualizada.',ts:haMin(54)}
+      ]
+    },
+    {
+      id:'demo-isabel-santos', nome:'Isabel Santos', telefone:'+244 923 *** 101',
+      carro:'Suzuki Swift 2020', naoLidas:1,
+      mensagens:[
+        {id:'isabel-1',direcao:'out',texto:'Olá, Isabel. Seguem os detalhes do Suzuki Swift.',ts:haMin(73)},
+        {id:'isabel-2',direcao:'in',texto:'Obrigada. Qual é o consumo médio?',ts:haMin(65)}
+      ]
+    },
+    {
+      id:'demo-eduardo-mendes', nome:'Eduardo Mendes', telefone:'+244 923 *** 202',
+      carro:'Toyota Hilux 2020', naoLidas:0,
+      mensagens:[
+        {id:'eduardo-1',direcao:'in',texto:'Recebi a proposta. Posso analisá-la com calma?',ts:haMin(88)},
+        {id:'eduardo-2',direcao:'out',texto:'Com certeza, Eduardo. Estou disponível se tiver dúvidas.',ts:haMin(78)}
+      ]
     }
   ];
 }
 
 function waNormalizarDemo(lista){
   if (!Array.isArray(lista)) return [];
-  return lista.filter(c => c && c.id && c.nome).slice(0,30).map(c => ({
+  return lista.filter(c => c && c.id && c.nome).slice(0,WA_MAX_CONVERSAS).map(c => ({
     id:String(c.id).slice(0,80),
     nome:String(c.nome).slice(0,100),
     telefone:String(c.telefone || '').slice(0,40),
@@ -5803,8 +5898,13 @@ function waCarregarDemo(){
   }catch(e){ lista = null; }
   const listaSemMaria = Array.isArray(lista) ? lista.filter(c => c.id !== 'demo-maria-joao') : null;
   const removeuMaria = Array.isArray(lista) && listaSemMaria.length !== lista.length;
-  waDemoConversas = listaSemMaria && listaSemMaria.length ? listaSemMaria : waDadosDemoIniciais();
-  if (!listaSemMaria || !listaSemMaria.length || removeuMaria) waGuardarDemo();
+  const padroes = waDadosDemoIniciais();
+  const idsGuardados = new Set((listaSemMaria || []).map(c => String(c.id)));
+  const padroesEmFalta = padroes.filter(c => !idsGuardados.has(c.id));
+  waDemoConversas = listaSemMaria && listaSemMaria.length
+    ? listaSemMaria.concat(padroesEmFalta).slice(0,WA_MAX_CONVERSAS)
+    : padroes.slice(0,WA_MAX_CONVERSAS);
+  if (!listaSemMaria || !listaSemMaria.length || removeuMaria || padroesEmFalta.length) waGuardarDemo();
   waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
   waDemoCarregada = true;
 }
@@ -6178,18 +6278,6 @@ if (waPagina){
     }
     const conversa = e.target.closest('[data-wa-conv]');
     if (conversa){ waAbrirConversa(conversa.dataset.waConv); return; }
-    if (e.target.closest('#waSimulateReply')){
-      const respostas = [
-        'Obrigado pela informação. Pode enviar mais detalhes?',
-        'Perfeito. Gostava de marcar uma visita ao automóvel.',
-        'Recebi a proposta. Vou analisar e volto a contactar.'
-      ];
-      const ativa = waDemoConversas.find(c => c.id === waDemoAtivaId);
-      const n = ativa ? ativa.mensagens.filter(m => m.direcao === 'in').length : 0;
-      if (waAdicionarMensagem('in', respostas[n % respostas.length]))
-        toast(textoUI('Resposta simulada adicionada. Nada foi enviado à Meta.'));
-      return;
-    }
   });
   const pesquisa = document.getElementById('waSearch');
   if (pesquisa) pesquisa.addEventListener('input', () => {
@@ -6249,8 +6337,8 @@ if (waPagina){
       campoNovoContactoTelefone.focus();
       return;
     }
-    if (waDemoConversas.length >= 30){
-      toast(textoUI('A lista de demonstração atingiu o limite de 30 contactos.'));
+    if (waDemoConversas.length >= WA_MAX_CONVERSAS){
+      toast(textoUI('A lista de demonstração atingiu o limite de 40 contactos.'));
       return;
     }
     let id;
@@ -10585,7 +10673,7 @@ Object.assign(T.en, {
   "Criar contacto":"Create contact",
   "Indique um número com 7 a 15 dígitos.":"Enter a number with 7 to 15 digits.",
   "Este número já está na lista de conversas.":"This number is already in the conversation list.",
-  "A lista de demonstração atingiu o limite de 30 contactos.":"The demo list has reached the 30-contact limit.",
+  "A lista de demonstração atingiu o limite de 40 contactos.":"The demo list has reached the 40-contact limit.",
   "Contacto adicionado ao Chat.":"Contact added to Chat.",
   "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"Contact added for this session, but not saved on this device.",
   "Voltar à lista de conversas":"Back to conversation list",
@@ -10607,8 +10695,6 @@ Object.assign(T.en, {
   "Escolha uma conversa para a pré-visualizar.":"Choose a conversation to preview.",
   "Não há mensagens nesta demonstração.":"There are no messages in this demo.",
   "As mensagens de demonstração aparecerão aqui.":"Demo messages will appear here.",
-  "Simulação local":"Local simulation",
-  "Simular resposta recebida":"Simulate incoming reply",
   "Mensagem de demonstração":"Demo message",
   "Escreva uma mensagem de demonstração...":"Write a demo message...",
   "Sem mensagens":"No messages",
@@ -10641,7 +10727,6 @@ Object.assign(T.en, {
   "Sem mensagens":"No messages",
   "Ainda não há mensagens nesta conversa.":"There are no messages in this conversation yet.",
   "Demonstração":"Demo",
-  "Resposta simulada adicionada. Nada foi enviado à Meta.":"Simulated reply added. Nothing was sent to Meta.",
   "Demonstração reposta neste dispositivo.":"Demo reset on this device.",
   "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulated message. It was not sent through WhatsApp.",
   "Anexar":"Attach",
@@ -10679,7 +10764,7 @@ Object.assign(T.fr, {
   "Criar contacto":"Créer le contact",
   "Indique um número com 7 a 15 dígitos.":"Saisissez un numéro de 7 à 15 chiffres.",
   "Este número já está na lista de conversas.":"Ce numéro figure déjà dans la liste des conversations.",
-  "A lista de demonstração atingiu o limite de 30 contactos.":"La liste de démo a atteint la limite de 30 contacts.",
+  "A lista de demonstração atingiu o limite de 40 contactos.":"La liste de démo a atteint la limite de 40 contacts.",
   "Contacto adicionado ao Chat.":"Contact ajouté au Chat.",
   "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"Contact ajouté pour cette session, mais non enregistré sur cet appareil.",
   "Voltar à lista de conversas":"Retour à la liste des conversations",
@@ -10701,8 +10786,6 @@ Object.assign(T.fr, {
   "Escolha uma conversa para a pré-visualizar.":"Choisissez une conversation à prévisualiser.",
   "Não há mensagens nesta demonstração.":"Il n’y a aucun message dans cette démo.",
   "As mensagens de demonstração aparecerão aqui.":"Les messages de démo apparaîtront ici.",
-  "Simulação local":"Simulation locale",
-  "Simular resposta recebida":"Simuler une réponse reçue",
   "Mensagem de demonstração":"Message de démo",
   "Escreva uma mensagem de demonstração...":"Écrivez un message de démo...",
   "Sem mensagens":"Aucun message",
@@ -10735,7 +10818,6 @@ Object.assign(T.fr, {
   "Sem mensagens":"Aucun message",
   "Ainda não há mensagens nesta conversa.":"Il n’y a pas encore de messages dans cette conversation.",
   "Demonstração":"Démo",
-  "Resposta simulada adicionada. Nada foi enviado à Meta.":"Réponse simulée ajoutée. Rien n’a été envoyé à Meta.",
   "Demonstração reposta neste dispositivo.":"Démo réinitialisée sur cet appareil.",
   "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Message simulé. Il n’a pas été envoyé par WhatsApp.",
   "Anexar":"Joindre",
@@ -10773,7 +10855,7 @@ Object.assign(T.de, {
   "Criar contacto":"Kontakt erstellen",
   "Indique um número com 7 a 15 dígitos.":"Geben Sie eine Nummer mit 7 bis 15 Ziffern ein.",
   "Este número já está na lista de conversas.":"Diese Nummer steht bereits in der Gesprächsliste.",
-  "A lista de demonstração atingiu o limite de 30 contactos.":"Die Demo-Liste hat die Grenze von 30 Kontakten erreicht.",
+  "A lista de demonstração atingiu o limite de 40 contactos.":"Die Demo-Liste hat die Grenze von 40 Kontakten erreicht.",
   "Contacto adicionado ao Chat.":"Kontakt zum Chat hinzugefügt.",
   "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"Kontakt für diese Sitzung hinzugefügt, aber nicht auf diesem Gerät gespeichert.",
   "Voltar à lista de conversas":"Zurück zur Gesprächsliste",
@@ -10795,8 +10877,6 @@ Object.assign(T.de, {
   "Escolha uma conversa para a pré-visualizar.":"Wählen Sie einen Chat zur Vorschau aus.",
   "Não há mensagens nesta demonstração.":"In dieser Demo gibt es keine Nachrichten.",
   "As mensagens de demonstração aparecerão aqui.":"Demo-Nachrichten erscheinen hier.",
-  "Simulação local":"Lokale Simulation",
-  "Simular resposta recebida":"Eingehende Antwort simulieren",
   "Mensagem de demonstração":"Demo-Nachricht",
   "Escreva uma mensagem de demonstração...":"Demo-Nachricht schreiben...",
   "Sem mensagens":"Keine Nachrichten",
@@ -10829,7 +10909,6 @@ Object.assign(T.de, {
   "Sem mensagens":"Keine Nachrichten",
   "Ainda não há mensagens nesta conversa.":"In diesem Chat gibt es noch keine Nachrichten.",
   "Demonstração":"Demo",
-  "Resposta simulada adicionada. Nada foi enviado à Meta.":"Simulierte Antwort hinzugefügt. Es wurde nichts an Meta gesendet.",
   "Demonstração reposta neste dispositivo.":"Demo auf diesem Gerät zurückgesetzt.",
   "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulierte Nachricht. Sie wurde nicht über WhatsApp gesendet.",
   "Anexar":"Anhängen",
@@ -10867,7 +10946,7 @@ Object.assign(T.zh, {
   "Criar contacto":"创建联系人",
   "Indique um número com 7 a 15 dígitos.":"请输入 7 到 15 位数字的号码。",
   "Este número já está na lista de conversas.":"此号码已在对话列表中。",
-  "A lista de demonstração atingiu o limite de 30 contactos.":"演示列表已达到 30 个联系人的上限。",
+  "A lista de demonstração atingiu o limite de 40 contactos.":"演示列表已达到 40 个联系人的上限。",
   "Contacto adicionado ao Chat.":"联系人已添加到聊天列表。",
   "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"联系人已添加到本次会话，但未保存在此设备上。",
   "Voltar à lista de conversas":"返回对话列表",
@@ -10889,8 +10968,6 @@ Object.assign(T.zh, {
   "Escolha uma conversa para a pré-visualizar.":"选择一个对话进行预览。",
   "Não há mensagens nesta demonstração.":"此演示中没有消息。",
   "As mensagens de demonstração aparecerão aqui.":"演示消息会显示在这里。",
-  "Simulação local":"本地模拟",
-  "Simular resposta recebida":"模拟收到的回复",
   "Mensagem de demonstração":"演示消息",
   "Escreva uma mensagem de demonstração...":"输入演示消息...",
   "Sem mensagens":"没有消息",
@@ -10923,7 +11000,6 @@ Object.assign(T.zh, {
   "Sem mensagens":"没有消息",
   "Ainda não há mensagens nesta conversa.":"此对话中还没有消息。",
   "Demonstração":"演示",
-  "Resposta simulada adicionada. Nada foi enviado à Meta.":"已添加模拟回复。没有向 Meta 发送任何内容。",
   "Demonstração reposta neste dispositivo.":"已在此设备上重置演示。",
   "Mensagem simulada. Não foi enviada pelo WhatsApp.":"模拟消息。未通过 WhatsApp 发送。",
   "Anexar":"添加附件",
