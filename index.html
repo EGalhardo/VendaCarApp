@@ -1101,6 +1101,12 @@
   .wa-panel{min-width:0;background:#fff;border:1px solid var(--gray-line);border-radius:13px;overflow:hidden}
   .wa-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 11px}
   .wa-panel-head h3{margin:0;color:var(--ink);font-size:13px;font-weight:800}
+  .wa-panel-head>div:first-child{min-width:0}
+  .wa-panel-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .wa-new-chat{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid transparent;border-radius:9px;background:transparent;color:var(--green-ink);cursor:pointer}
+  .wa-new-chat:hover{background:#f1f7f2;border-color:#dcebe0}
+  .wa-new-chat:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
   .wa-panel-caption{margin:0;color:var(--muted);font-size:10.5px;line-height:1.4}
   .wa-count{font-size:10px;color:var(--muted);font-weight:700}
   .wa-search{padding:0 12px 10px}
@@ -1192,6 +1198,8 @@
   }
   html[data-tema="escuro"] .wa-demo-copy strong,html[data-tema="escuro"] .wa-demo-reset,
   html[data-tema="escuro"] .wa-simulate-reply,html[data-tema="escuro"] .wa-requirements summary{color:#63dc92}
+  html[data-tema="escuro"] .wa-new-chat{color:#63dc92}
+  html[data-tema="escuro"] .wa-new-chat:hover{background:#071528;border-color:#17375e}
   html[data-tema="escuro"] .wa-page-state{background:#2a1e04;border-color:#4a3608;color:#f0c15c}
   html[data-tema="escuro"] .wa-filter{background:#040d1f;border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .wa-filter.on,html[data-tema="escuro"] .wa-conversation.on,
@@ -1199,7 +1207,7 @@
   html[data-tema="escuro"] .wa-avatar{background:#062a24;color:#63dc92}
   html[data-tema="escuro"] .wa-demo-tag{background:#062a24;border-color:#0a3b30;color:#63dc92}
   html[data-tema="escuro"] .wa-thread-head{border-bottom-color:#17375e}
-  html[data-tema="escuro"] .wa-message-list{background:#fff}
+  html[data-tema="escuro"] .wa-message-list{background:#030a18}
   html[data-tema="escuro"] .wa-message{background:#071528;border-color:#17375e;color:#d2e0f2}
   html[data-tema="escuro"] .wa-message.out{background:#062a24;border-color:#0a3b30;color:#eaf1fb}
   html[data-tema="escuro"] .wa-message-meta{color:#93a7c4}
@@ -1213,7 +1221,7 @@
   html[data-tema="escuro"] .wa-config-field span,html[data-tema="escuro"] .wa-config-foot strong{color:#c6d6ec}
   html[data-tema="escuro"] .wa-api-layout .wa-config-field input{background:#fff;border-color:#d8dedb;color:#65716b;-webkit-text-fill-color:#65716b}
   html[data-tema="escuro"] .wa-api-layout .wa-config-field input:disabled::placeholder{color:#85918b;-webkit-text-fill-color:#85918b}
-  html[data-tema="escuro"] .wa-message-list .wa-empty{color:#526159}
+  html[data-tema="escuro"] .wa-message-list .wa-empty{color:#93a7c4}
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
     .wa-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}
@@ -3326,7 +3334,12 @@ setTimeout(function(){
           <aside class="wa-panel" aria-label="Lista de conversas">
             <div class="wa-panel-head">
               <div><h3>Conversas</h3><p class="wa-panel-caption">Caixa de entrada de demonstra&#231;&#227;o</p></div>
-              <span class="wa-count" id="waConversationCount">0</span>
+              <div class="wa-panel-actions">
+                <span class="wa-count" id="waConversationCount">0</span>
+                <button type="button" class="wa-new-chat" data-go="whatsapp-api" aria-label="Integra&#231;&#227;o da API" title="Integra&#231;&#227;o da API">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
             </div>
             <div class="wa-search">
               <input class="inp" type="search" id="waSearch" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas" autocomplete="off">
@@ -3385,27 +3398,27 @@ setTimeout(function(){
             <div class="wa-config-fields">
               <label class="wa-config-field">
                 <span>ID da conta WhatsApp Business (WABA ID)</span>
-                <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
+                <input class="inp" type="text" placeholder="Introduza o WABA ID" autocomplete="off">
               </label>
               <label class="wa-config-field">
                 <span>ID do n&#250;mero de telefone</span>
-                <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
+                <input class="inp" type="text" placeholder="Introduza o ID do n&#250;mero" autocomplete="off">
               </label>
               <label class="wa-config-field">
                 <span>Token de acesso permanente</span>
-                <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
+                <input class="inp" type="password" placeholder="Introduza o token de acesso Meta" autocomplete="new-password">
               </label>
               <label class="wa-config-field">
                 <span>Token de verifica&#231;&#227;o do webhook</span>
-                <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
+                <input class="inp" type="password" placeholder="Defina o token de verifica&#231;&#227;o do webhook" autocomplete="new-password">
               </label>
               <label class="wa-config-field">
                 <span>URL HTTPS do webhook</span>
-                <input class="inp" type="text" placeholder="Dispon&#237;vel ap&#243;s publicar o endpoint" disabled>
+                <input class="inp" type="url" placeholder="Introduza a URL HTTPS do webhook" autocomplete="url">
               </label>
             </div>
             <div class="wa-config-foot">
-              <strong>Protec&#231;&#227;o de credenciais.</strong> A demonstra&#231;&#227;o n&#227;o pede nem guarda tokens no navegador. A liga&#231;&#227;o real requer configura&#231;&#227;o privada no servidor.
+              <strong>Protec&#231;&#227;o de credenciais.</strong> Os valores introduzidos n&#227;o s&#227;o guardados nem enviados nesta demonstra&#231;&#227;o. Para activar a API real, configure as credenciais de forma segura no servidor.
             </div>
             <details class="wa-requirements">
               <summary>Requisitos para activar a API real</summary>
@@ -10081,14 +10094,19 @@ Object.assign(T.en, {
   "Não configurada":"Not configured",
   "ID da conta WhatsApp Business (WABA ID)":"WhatsApp Business Account ID (WABA ID)",
   "Aguardando configuração Meta":"Waiting for Meta setup",
+  "Introduza o WABA ID":"Enter the WABA ID",
   "ID do número de telefone":"Phone Number ID",
+  "Introduza o ID do número":"Enter the Phone Number ID",
   "Token de acesso permanente":"Permanent access token",
+  "Introduza o token de acesso Meta":"Enter the Meta access token",
   "Definido como segredo no servidor":"Set as a server secret",
   "Token de verificação do webhook":"Webhook verification token",
+  "Defina o token de verificação do webhook":"Set the webhook verification token",
   "URL HTTPS do webhook":"Webhook HTTPS URL",
+  "Introduza a URL HTTPS do webhook":"Enter the webhook HTTPS URL",
   "Disponível após publicar o endpoint":"Available after the endpoint is deployed",
   "Protecção de credenciais.":"Credential protection.",
-  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"The demo does not request or store tokens in the browser. A live connection requires private server configuration.",
+  "Os valores introduzidos não são guardados nem enviados nesta demonstração. Para activar a API real, configure as credenciais de forma segura no servidor.":"Values entered here are not saved or sent by this demo. To activate the live API, configure the credentials securely on the server.",
   "Requisitos para activar a API real":"Requirements to activate the live API",
   "Conta Meta Business e número WhatsApp Business.":"Meta Business account and WhatsApp Business number.",
   "WABA ID, ID do número e token de acesso.":"WABA ID, Phone Number ID and access token.",
@@ -10139,14 +10157,19 @@ Object.assign(T.fr, {
   "Não configurada":"Non configurée",
   "ID da conta WhatsApp Business (WABA ID)":"ID du compte WhatsApp Business (WABA ID)",
   "Aguardando configuração Meta":"En attente de la configuration Meta",
+  "Introduza o WABA ID":"Saisissez le WABA ID",
   "ID do número de telefone":"ID du numéro de téléphone",
+  "Introduza o ID do número":"Saisissez l’ID du numéro",
   "Token de acesso permanente":"Jeton d’accès permanent",
+  "Introduza o token de acesso Meta":"Saisissez le jeton d’accès Meta",
   "Definido como segredo no servidor":"Défini comme secret sur le serveur",
   "Token de verificação do webhook":"Jeton de vérification du webhook",
+  "Defina o token de verificação do webhook":"Définissez le jeton de vérification du webhook",
   "URL HTTPS do webhook":"URL HTTPS du webhook",
+  "Introduza a URL HTTPS do webhook":"Saisissez l’URL HTTPS du webhook",
   "Disponível após publicar o endpoint":"Disponible après la publication du point de terminaison",
   "Protecção de credenciais.":"Protection des identifiants.",
-  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"La démo ne demande ni ne stocke de jetons dans le navigateur. La connexion réelle nécessite une configuration privée sur le serveur.",
+  "Os valores introduzidos não são guardados nem enviados nesta demonstração. Para activar a API real, configure as credenciais de forma segura no servidor.":"Les valeurs saisies ne sont ni enregistrées ni envoyées par cette démo. Pour activer l’API réelle, configurez les identifiants de façon sécurisée sur le serveur.",
   "Requisitos para activar a API real":"Conditions pour activer l’API réelle",
   "Conta Meta Business e número WhatsApp Business.":"Compte Meta Business et numéro WhatsApp Business.",
   "WABA ID, ID do número e token de acesso.":"WABA ID, ID du numéro et jeton d’accès.",
@@ -10197,14 +10220,19 @@ Object.assign(T.de, {
   "Não configurada":"Nicht eingerichtet",
   "ID da conta WhatsApp Business (WABA ID)":"WhatsApp-Business-Konto-ID (WABA-ID)",
   "Aguardando configuração Meta":"Warten auf Meta-Einrichtung",
+  "Introduza o WABA ID":"WABA-ID eingeben",
   "ID do número de telefone":"Telefonnummern-ID",
+  "Introduza o ID do número":"Telefonnummern-ID eingeben",
   "Token de acesso permanente":"Dauerhafter Zugriffstoken",
+  "Introduza o token de acesso Meta":"Meta-Zugriffstoken eingeben",
   "Definido como segredo no servidor":"Als Servergeheimnis festgelegt",
   "Token de verificação do webhook":"Webhook-Verifizierungstoken",
+  "Defina o token de verificação do webhook":"Webhook-Verifizierungstoken festlegen",
   "URL HTTPS do webhook":"HTTPS-Webhook-URL",
+  "Introduza a URL HTTPS do webhook":"HTTPS-Webhook-URL eingeben",
   "Disponível após publicar o endpoint":"Nach Bereitstellung des Endpunkts verfügbar",
   "Protecção de credenciais.":"Schutz der Zugangsdaten.",
-  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"Die Demo fragt keine Tokens ab und speichert sie nicht im Browser. Für die echte Verbindung ist eine private Serverkonfiguration erforderlich.",
+  "Os valores introduzidos não são guardados nem enviados nesta demonstração. Para activar a API real, configure as credenciais de forma segura no servidor.":"Eingegebene Werte werden in dieser Demo weder gespeichert noch gesendet. Für die echte API müssen die Zugangsdaten sicher auf dem Server eingerichtet werden.",
   "Requisitos para activar a API real":"Voraussetzungen für die echte API",
   "Conta Meta Business e número WhatsApp Business.":"Meta-Business-Konto und WhatsApp-Business-Nummer.",
   "WABA ID, ID do número e token de acesso.":"WABA-ID, Telefonnummern-ID und Zugriffstoken.",
@@ -10255,14 +10283,19 @@ Object.assign(T.zh, {
   "Não configurada":"未配置",
   "ID da conta WhatsApp Business (WABA ID)":"WhatsApp Business 账户 ID（WABA ID）",
   "Aguardando configuração Meta":"等待配置 Meta",
+  "Introduza o WABA ID":"输入 WABA ID",
   "ID do número de telefone":"电话号码 ID",
+  "Introduza o ID do número":"输入电话号码 ID",
   "Token de acesso permanente":"永久访问令牌",
+  "Introduza o token de acesso Meta":"输入 Meta 访问令牌",
   "Definido como segredo no servidor":"在服务器上设置为机密",
   "Token de verificação do webhook":"Webhook 验证令牌",
+  "Defina o token de verificação do webhook":"设置 Webhook 验证令牌",
   "URL HTTPS do webhook":"Webhook HTTPS 地址",
+  "Introduza a URL HTTPS do webhook":"输入 Webhook HTTPS 地址",
   "Disponível após publicar o endpoint":"端点发布后可用",
   "Protecção de credenciais.":"凭据保护。",
-  "A demonstração não pede nem guarda tokens no navegador. A ligação real requer configuração privada no servidor.":"演示不会请求或在浏览器中保存令牌。实际连接需要在服务器上进行私密配置。",
+  "Os valores introduzidos não são guardados nem enviados nesta demonstração. Para activar a API real, configure as credenciais de forma segura no servidor.":"此演示不会保存或发送在此输入的值。要启用真实 API，请在服务器上安全配置凭据。",
   "Requisitos para activar a API real":"启用真实 API 的要求",
   "Conta Meta Business e número WhatsApp Business.":"Meta Business 账户和 WhatsApp Business 号码。",
   "WABA ID, ID do número e token de acesso.":"WABA ID、电话号码 ID 和访问令牌。",
