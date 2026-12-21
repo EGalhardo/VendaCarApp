@@ -2364,6 +2364,15 @@
     #btnNovoLembrete svg{width:18px;height:18px}
   }
 
+  /* Chat no menu móvel: seis atalhos sem cortar os rótulos */
+  @media (max-width:600px){
+    .navbar .nav-item{min-width:0;padding-left:1px;padding-right:1px;gap:3px;font-size:10px;line-height:1.1}
+    .navbar .nav-item .ico svg,.navbar .nav-item svg{width:19px;height:19px}
+  }
+  @media (max-width:380px){
+    .navbar .nav-item{font-size:8.5px;gap:2px;padding-top:5px;padding-bottom:5px}
+    .navbar .nav-item .ico svg,.navbar .nav-item svg{width:16px;height:16px}
+  }
 </style>
 </head>
 <body>
@@ -2400,7 +2409,7 @@
     </button>
     <a class="link" id="lnkRegistar">Criar conta</a>
     <p class="nota">Os dados ficam guardados no dispositivo<br>e sincronizam com a nuvem.</p>
-    <p class="versao">VendaCar &#183; vers&#227;o R156</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R159</p>
   </div>
 </div>
 
@@ -2433,7 +2442,7 @@
     <div class="aviso" id="regAviso">Preencha os campos e aceite os termos.</div>
     <button class="btnEntrar" id="btnRegistar">Criar conta</button>
     <a class="link" id="lnkJaTenho">J&#225; tenho conta &#8212; entrar</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R156</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R159</p>
   </div>
 </div>
 
@@ -2458,7 +2467,7 @@
     </div>
     <button class="btnEntrar ghost" id="btnGuardarSenha">Guardar palavra-passe</button>
     <a class="link" id="lnkVoltarLogin2">Voltar ao login</a>
-    <p class="versao">VendaCar &#183; vers&#227;o R156</p>
+    <p class="versao">VendaCar &#183; vers&#227;o R159</p>
   </div>
 </div>
 
@@ -2492,7 +2501,7 @@
 <script>
 window.__arranqueOK = false;
 /* R101: identificacao real do ficheiro (antes dizia sempre R49, de uma versao antiga) */
-window.__VERSAO_APP = 'R156';
+window.__VERSAO_APP = 'R159';
 window.__falhaArranque = function(msg){
   if (window.__arranqueOK) return;
   var cx = document.getElementById('falhaArranque');
@@ -2663,6 +2672,12 @@ setTimeout(function(){
           <path d="M22 21v-2a4 4 0 00-2.8-3.8"/>
         </g></svg></span>
       <span class="tx">Clientes</span><span class="cnt" data-cnt="clientes">4</span>
+    </button>
+    <button class="nav" data-go="whatsapp" aria-label="Abrir Chat WhatsApp Business">
+      <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.6L3 21l1.8-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>
+      </svg></span>
+      <span class="tx">Chat</span>
     </button>
     <button class="nav" data-go="perfil">
       <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -3107,7 +3122,7 @@ setTimeout(function(){
               <td id="perfilLojaZap">&#8212;</td>
               <td style="text-align:right"><button class="edit-mini" data-abrir-loja="whatsapp" aria-label="Editar n&#250;mero do WhatsApp">Editar</button></td>
             </tr>
-            <tr class="editavel">
+            <tr class="editavel" data-go="whatsapp" tabindex="0" role="button" aria-controls="pg-whatsapp">
               <td class="b">Integra&#231;&#227;o WhatsApp Business</td>
               <td><span class="pill pd">Demonstra&#231;&#227;o local</span></td>
               <td style="text-align:right"><button type="button" class="edit-mini" data-go="whatsapp" aria-label="Abrir Chat e integra&#231;&#227;o WhatsApp Business">Abrir</button></td>
@@ -3118,7 +3133,7 @@ setTimeout(function(){
               <td style="text-align:right;white-space:nowrap"><span id="nuvemDetalhe" style="color:#c3ccc8;font-size:12px;margin-right:6px">&#8212;</span><button class="edit-mini" id="btnNuvem" aria-label="Ligar ou desligar a c&#243;pia na nuvem">Desligar</button></td>
             </tr>
             <tr><td class="b">Liga&#231;&#227;o</td><td id="linhaOffline">Online</td><td style="text-align:right;color:#2f9e44" id="linhaOfflineIco">&#10003;</td></tr>
-            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R156</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
+            <tr><td class="b">Vers&#227;o</td><td id="linhaVersao">R159</td><td style="text-align:right;color:#c3ccc8">&#8212;</td></tr>
             <tr id="linhaModeloMsg" class="editavel" data-go="modelosmsg" tabindex="0" role="button" aria-controls="pg-modelosmsg">
               <td class="b">Modelo de Mensagem</td>
               <td id="perfilModeloMsgAtivo">Modelo 1 &#8212; Profissional e directo</td>
@@ -3422,6 +3437,12 @@ setTimeout(function(){
           <path d="M22 21v-2a4 4 0 00-2.8-3.8"/>
         </g></svg></span>
       Clientes
+    </button>
+    <button class="nav-item" data-go="whatsapp" aria-label="Abrir Chat WhatsApp Business">
+      <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.6L3 21l1.8-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>
+      </svg></span>
+      Chat
     </button>
     <button class="nav-item" data-go="perfil">
       <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -5371,7 +5392,7 @@ function ir(page){
   const barSub = document.getElementById('barSub');
   if (barSub) barSub.textContent = TITLES[page][1];
   setTimeout(sincronizarSub, 0);
-  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg' || page === 'whatsapp');
+  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg');
   document.getElementById('btnBack').style.visibility = voltar ? 'visible' : 'hidden';
   document.querySelector('.brand').classList.toggle('com-voltar', voltar);
   document.querySelector('.brand').classList.toggle('planos-voltar', page === 'planos' || page === 'modelosmsg');
@@ -5386,7 +5407,7 @@ function ir(page){
   const raiz = (page === 'detalhe' || page === 'orcamento') ? 'modelos'
              : (page === 'cliente') ? 'clientes'
              : (page === 'orcdetalhe') ? 'listaorc'
-             : (page === 'planos' || page === 'modelosmsg' || page === 'whatsapp') ? 'perfil' : page;
+             : (page === 'planos' || page === 'modelosmsg') ? 'perfil' : page;
   document.querySelectorAll('.nav, .nav-item').forEach(n => {
     const ativo = n.dataset.go === raiz;
     if (ativo && !n.classList.contains('on')) tocarIcone(n);
@@ -6040,7 +6061,7 @@ __btnEncerrar.addEventListener('click', async () => {
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
-  if (paginaAtual() === 'planos' || paginaAtual() === 'modelosmsg' || paginaAtual() === 'whatsapp'){ ir('perfil'); return; }
+  if (paginaAtual() === 'planos' || paginaAtual() === 'modelosmsg'){ ir('perfil'); return; }
   const novaVolta = document.getElementById('pg-cliente').classList.contains('hidden')
     ? 'modelos' : 'clientes';
   ir(novaVolta);
@@ -7760,6 +7781,8 @@ document.getElementById('pg-perfil').addEventListener('click', e => {
 });
 document.getElementById('pg-perfil').addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
+  const whatsappRow = e.target.closest('tr[data-go="whatsapp"]');
+  if (whatsappRow){ e.preventDefault(); ir('whatsapp'); return; }
   const c = e.target.closest('.stat-card[data-perfil]');
   if (!c) return;
   e.preventDefault();
