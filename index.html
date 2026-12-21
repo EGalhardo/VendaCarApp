@@ -1075,93 +1075,101 @@
   }
 
   /* Chat WhatsApp Business — demonstração local até a API Meta ser configurada */
-  .wa-page{display:flex;flex-direction:column;gap:12px;min-width:0}
-  .wa-page-head{display:flex;align-items:center;gap:12px;min-width:0}
-  .wa-page-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;
-    flex:0 0 auto;border-radius:12px;background:#43A047;color:#fff}
+  .wa-page{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .wa-page-head{display:flex;align-items:center;gap:14px;min-width:0;padding:2px 2px 13px;
+    border-bottom:1px solid var(--line-2)}
+  .wa-page-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;border-radius:13px;background:#43A047;color:#fff}
   .wa-page-title{min-width:0}
-  .wa-page-title h2{margin:0;color:var(--ink);font-size:17px;font-weight:800;line-height:1.25}
-  .wa-page-title p{margin:3px 0 0;color:var(--muted);font-size:11.5px;line-height:1.4}
+  .wa-page-title h2{margin:0;color:var(--ink);font-size:18px;font-weight:800;letter-spacing:-.2px;line-height:1.25}
+  .wa-page-title p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
   .wa-page-state{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;
     border:1px solid #f0dcb4;border-radius:999px;background:#fdf6e6;color:#8a6100;
-    font-size:10.5px;font-weight:800;white-space:nowrap}
+    font-size:11px;font-weight:800;white-space:nowrap}
   .wa-page-state i{width:7px;height:7px;border-radius:50%;background:#d99b2b}
-  .wa-grid{display:grid;grid-template-columns:minmax(220px, .82fr) minmax(340px, 1.55fr);
-    gap:12px;align-items:stretch;min-width:0}
+  .wa-grid{display:grid;grid-template-columns:minmax(270px, .9fr) minmax(0, 1.6fr);
+    gap:16px;align-items:stretch;min-width:0}
   .wa-api-layout{width:min(100%,860px);margin:0 auto}
   .wa-api-layout .wa-config-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
   .wa-api-layout .wa-config-field:last-child{grid-column:1 / -1}
-  .wa-panel{min-width:0;background:#fff;border:1px solid var(--gray-line);border-radius:13px;overflow:hidden}
-  .wa-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 11px}
-  .wa-panel-head h3{margin:0;color:var(--ink);font-size:13px;font-weight:800}
+  .wa-panel{min-width:0;background:#fff;border:1px solid var(--gray-line);border-radius:var(--radius);overflow:hidden}
+  .wa-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 13px}
+  .wa-panel-head h3{margin:0;color:var(--ink);font-size:14px;font-weight:800}
   .wa-panel-head>div:first-child{min-width:0}
   .wa-panel-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
-  .wa-new-chat{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid transparent;border-radius:9px;background:transparent;color:var(--green-ink);cursor:pointer}
+  .wa-new-chat{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:10px;background:#f8faf9;color:var(--green-ink);cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s}
   .wa-new-chat:hover{background:#43A047;border-color:#43A047;color:#fff}
   .wa-new-chat:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
-  .wa-panel-caption{margin:0;color:var(--muted);font-size:10.5px;line-height:1.4}
-  .wa-count{font-size:10px;color:var(--muted);font-weight:700}
-  .wa-search{padding:0 12px 10px}
-  .wa-search input{height:37px;padding:0 11px;font-size:12px}
-  .wa-filter-row{display:flex;gap:5px;padding:0 12px 10px;overflow-x:auto}
-  .wa-filter{height:28px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:#fff;
-    color:var(--muted-2);font:inherit;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer}
+  .wa-panel-caption{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.4}
+  .wa-count{font-size:11px;color:var(--muted);font-weight:700}
+  .wa-panel-actions .wa-count{min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;
+    padding:0 7px;border-radius:999px;background:#f1f5f2;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .wa-search{padding:0 16px 12px}
+  .wa-search input{height:40px;padding:0 12px;font-size:13px}
+  .wa-filter-row{display:flex;gap:7px;padding:0 16px 12px;overflow-x:auto}
+  .wa-filter{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;
+    color:var(--muted-2);font:inherit;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
   .wa-filter.on{border-color:#43A047;background:#43A047;color:#fff}
-  .wa-conversation-list{display:flex;flex-direction:column;max-height:490px;overflow:auto;padding:0 7px 8px}
-  .wa-conversation{display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:10px 8px;
-    border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .wa-conversations{display:flex;flex-direction:column;height:min(660px,calc(100dvh - 245px));min-height:480px}
+  .wa-conversation-list{display:flex;flex:1;flex-direction:column;gap:3px;min-height:0;overflow:auto;padding:0 10px 10px}
+  .wa-conversation{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:11px 10px;
+    border:0;border-radius:11px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+    transition:background .15s,color .15s}
   .wa-conversation:hover{background:#f6f9f7}
   .wa-conversation.on{background:#43A047;color:#fff}
   .wa-conversation.on .wa-conversation-name,.wa-conversation.on .wa-conversation-time,
   .wa-conversation.on .wa-conversation-preview{color:#fff}
-  .wa-avatar{width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  .wa-conversation.on .wa-avatar{background:rgba(255,255,255,.18);color:#fff}
+  .wa-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
     border-radius:50%;background:#43A047;color:#fff;font-size:10px;font-weight:850}
   .wa-conversation-copy{min-width:0;flex:1}
   .wa-conversation-top,.wa-conversation-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .wa-conversation-name{overflow:hidden;color:var(--ink);font-size:11.5px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
-  .wa-conversation-time{flex:0 0 auto;color:var(--muted);font-size:9px}
-  .wa-conversation-preview{display:block;overflow:hidden;margin-top:3px;color:var(--muted-2);font-size:10px;
-    line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
-  .wa-unread{min-width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;
-    flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff;font-size:9px;font-weight:800}
-  .wa-thread{display:flex;flex-direction:column;min-height:540px}
-  .wa-thread-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-2)}
-  .wa-thread-head .wa-avatar{width:38px;height:38px}
+  .wa-conversation-name{overflow:hidden;color:var(--ink);font-size:13px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+  .wa-conversation-time{flex:0 0 auto;color:var(--muted);font-size:10px}
+  .wa-conversation-preview{display:block;overflow:hidden;margin-top:4px;color:var(--muted-2);font-size:11px;
+    line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+  .wa-unread{min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff;font-size:10px;font-weight:800}
+  .wa-thread{display:flex;flex-direction:column;height:min(660px,calc(100dvh - 245px));min-height:480px;overflow:hidden}
+  .wa-thread-head{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid var(--line-2)}
+  .wa-thread-head .wa-avatar{width:40px;height:40px}
   .wa-mobile-back{display:none;width:36px;height:36px;align-items:center;justify-content:center;flex:0 0 auto;
     border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}
   .wa-mobile-back:hover{background:#f1f5f2}
   .wa-thread-contact{min-width:0;flex:1}
-  .wa-thread-contact strong{display:block;overflow:hidden;color:var(--ink);font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
-  .wa-thread-contact span{display:block;overflow:hidden;margin-top:2px;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
-  .wa-demo-tag{padding:4px 7px;border:1px solid #43A047;border-radius:999px;background:#43A047;
-    color:#fff;font-size:9px;font-weight:850;letter-spacing:.3px}
-  .wa-message-list{display:flex;flex:1;flex-direction:column;gap:9px;min-height:255px;max-height:410px;
-    overflow:auto;padding:14px;background:#fff}
-  .wa-message{max-width:82%;padding:9px 11px;border:1px solid #e3e9e5;border-radius:11px 11px 11px 3px;
-    background:#fff;color:#3b4742;font-size:11.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+  .wa-thread-contact strong{display:block;overflow:hidden;color:var(--ink);font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+  .wa-thread-contact span{display:block;overflow:hidden;margin-top:3px;color:var(--muted);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+  .wa-demo-tag{padding:5px 8px;border:1px solid #43A047;border-radius:999px;background:#43A047;
+    color:#fff;font-size:10px;font-weight:850;letter-spacing:.3px}
+  .wa-message-list{display:flex;flex:1;flex-direction:column;gap:10px;min-height:0;max-height:none;
+    overflow:auto;padding:18px;background:#f5f8f6}
+  .wa-message{max-width:78%;padding:10px 13px;border:1px solid #e3e9e5;border-radius:13px 13px 13px 4px;
+    background:#fff;color:#3b4742;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
   .wa-message.out{align-self:flex-end;border-color:#43A047;border-radius:11px 11px 3px 11px;background:#43A047;color:#fff}
   .wa-message.out .wa-message-meta{color:rgba(255,255,255,.82)}
   .wa-message-text{display:block}
   .wa-message-meta{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:4px;
-    color:#91a098;font-size:9px}
+    color:#91a098;font-size:10px}
   .wa-quote-card{display:flex;align-items:center;gap:9px;margin:0;padding:9px 10px;
     border:1px solid #d7e7da;border-radius:9px;background:#fff}
-  .wa-quote-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  .wa-quote-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;
     flex:0 0 auto;border-radius:8px;background:#43A047;color:#fff}
   .wa-quote-copy{min-width:0}
-  .wa-quote-copy strong{display:block;color:#33443a;font-size:10.5px}
-  .wa-quote-copy span{display:block;margin-top:2px;color:#75827b;font-size:9.5px}
-  .wa-thread-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 0}
-  .wa-thread-tools span{color:var(--muted);font-size:9.5px}
-  .wa-simulate-reply{border:0;background:transparent;color:#2e7d46;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
-  .wa-compose{display:flex;align-items:flex-end;gap:8px;padding:9px 12px 6px}
-  .wa-compose textarea{height:auto;min-height:40px;max-height:96px;min-width:0;flex:1 1 auto;resize:vertical;padding:10px 11px;
-    font-size:12px;line-height:1.4}
-  .wa-compose .btn{height:40px;flex:0 0 auto;padding:0 12px;font-size:11px}
-  .wa-compose-note{margin:0;padding:0 12px 11px;color:var(--muted);font-size:9.5px;line-height:1.35}
+  .wa-quote-copy strong{display:block;color:#33443a;font-size:12px}
+  .wa-quote-copy span{display:block;margin-top:3px;color:#75827b;font-size:11px}
+  .wa-thread-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px 0;
+    border-top:1px solid var(--line-2)}
+  .wa-thread-tools span{color:var(--muted);font-size:10.5px}
+  .wa-simulate-reply{border:0;background:transparent;color:#2e7d46;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+  .wa-compose{display:flex;align-items:flex-end;gap:8px;padding:10px 14px 7px}
+  .wa-compose textarea{height:auto;min-height:44px;max-height:96px;min-width:0;flex:1 1 auto;resize:vertical;padding:11px 12px;
+    font-size:13px;line-height:1.4}
+  .wa-compose .btn{height:44px;flex:0 0 auto;padding:0 14px;font-size:12px}
+  .wa-compose-note{margin:0;padding:0 16px 13px;color:var(--muted);font-size:10px;line-height:1.4}
   .wa-attach-wrap{position:relative;flex:0 0 auto}
-  .wa-attach-toggle{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  .wa-attach-toggle{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
     border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green-ink);cursor:pointer}
   .wa-attach-toggle:hover,.wa-attach-toggle[aria-expanded="true"]{background:#43A047;border-color:#43A047;color:#fff}
   .wa-attach-toggle:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
@@ -1227,6 +1235,7 @@
   .wa-requirements ul{margin:8px 0 0;padding-left:17px;color:var(--muted);font-size:10px;line-height:1.55}
   .wa-requirements code{font-size:9px}
   html[data-tema="escuro"] .wa-page-icon{background:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-page-head{border-bottom-color:#17375e}
   html[data-tema="escuro"] .wa-page-title h2,html[data-tema="escuro"] .wa-panel-head h3,
   html[data-tema="escuro"] .wa-conversation-name,html[data-tema="escuro"] .wa-thread-contact strong{color:#eaf1fb}
   html[data-tema="escuro"] .wa-page-title p,html[data-tema="escuro"] .wa-panel-caption,
@@ -1235,9 +1244,10 @@
   html[data-tema="escuro"] .wa-thread-tools span,html[data-tema="escuro"] .wa-compose-note,
   html[data-tema="escuro"] .wa-requirements ul{color:#93a7c4}
   html[data-tema="escuro"] .wa-panel{background:#040d1f;border-color:#17375e}
+  html[data-tema="escuro"] .wa-panel-actions .wa-count{background:#071528;color:#93a7c4}
   html[data-tema="escuro"] .wa-config-foot{background:#071528;border-color:#17375e;color:#c6d6ec}
   html[data-tema="escuro"] .wa-simulate-reply,html[data-tema="escuro"] .wa-requirements summary{color:#63dc92}
-  html[data-tema="escuro"] .wa-new-chat{color:#63dc92}
+  html[data-tema="escuro"] .wa-new-chat{background:#071528;border-color:#17375e;color:#63dc92}
   html[data-tema="escuro"] .wa-new-chat:hover{background:#43A047;border-color:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-page-state{background:#2a1e04;border-color:#4a3608;color:#f0c15c}
   html[data-tema="escuro"] .wa-filter{background:#040d1f;border-color:#17375e;color:#93a7c4}
@@ -1274,23 +1284,31 @@
   html[data-tema="escuro"] .wa-quote-empty{border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
-    .wa-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}
+    .wa-grid{grid-template-columns:minmax(230px,.9fr) minmax(0,1.3fr);gap:14px}
+    .wa-conversations,.wa-thread{height:min(620px,calc(100dvh - 230px))}
   }
   @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
-    .wa-page-head{align-items:flex-start}
+    .wa-page{gap:12px}
+    .wa-page-head{align-items:center;gap:10px;padding:0 0 10px}
+    .wa-page-icon{width:38px;height:38px}
+    .wa-page-title h2{font-size:16px}
+    .wa-page-title p{font-size:11px}
     .wa-page-state{margin-left:auto}
-    #pg-whatsapp .wa-grid{grid-template-columns:minmax(0,1fr)}
+    #pg-whatsapp .wa-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+    #pg-whatsapp .wa-new-chat{width:40px;height:40px}
+    #pg-whatsapp .wa-conversations{height:auto;min-height:0}
+    #pg-whatsapp .wa-conversation-list{flex:0 1 auto;min-height:140px;max-height:min(58dvh,520px)}
     #pg-whatsapp .wa-thread{display:none}
-    #pg-whatsapp .wa-conversation-list{max-height:min(58dvh,520px)}
-    #pg-whatsapp.wa-mobile-thread-open .page-head,
     #pg-whatsapp.wa-mobile-thread-open .wa-page-head,
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>[aria-label="Lista de conversas"]{display:none}
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>.wa-thread{
-      display:flex;min-height:calc(100dvh - 180px)
+      display:flex;height:calc(100dvh - 176px);min-height:380px
     }
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-head{padding:10px 12px}
     #pg-whatsapp.wa-mobile-thread-open .wa-mobile-back{display:inline-flex}
     #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose{padding-left:10px;padding-right:10px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-compose-note{padding-left:12px;padding-right:12px}
     .wa-api-layout{width:100%}
     .wa-api-layout .wa-config-fields{grid-template-columns:1fr}
     .wa-api-layout .wa-config-field:last-child{grid-column:auto}
@@ -1300,8 +1318,8 @@
     .wa-page-icon{width:34px;height:34px}
     .wa-page-title h2{font-size:15px}
     .wa-page-state{font-size:9px;padding:5px 7px}
-    .wa-attach-toggle{width:36px}
-    .wa-compose .btn{width:auto;padding:0 9px}
+    .wa-attach-toggle{width:40px}
+    .wa-compose .btn{width:auto;padding:0 9px;font-size:11px}
   }
 
   /* ==========================================================
@@ -3344,15 +3362,6 @@ setTimeout(function(){
 
     <!-- ---------- CHAT WHATSAPP BUSINESS ---------- -->
     <section id="pg-whatsapp" class="hidden" aria-labelledby="ttWhatsAppChat">
-      <div class="page-head">
-        <div><p class="sub">Conversas WhatsApp Business.</p></div>
-        <div class="right">
-          <button type="button" class="btn ghost" data-go="perfil">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Voltar ao Perfil
-          </button>
-        </div>
-      </div>
       <div class="wa-page">
         <div class="wa-page-head">
           <div class="wa-page-icon" aria-hidden="true">
@@ -3369,7 +3378,7 @@ setTimeout(function(){
         </div>
 
         <div class="wa-grid">
-          <aside class="wa-panel" aria-label="Lista de conversas">
+          <aside class="wa-panel wa-conversations" aria-label="Lista de conversas">
             <div class="wa-panel-head">
               <div><h3>Conversas</h3><p class="wa-panel-caption">Caixa de entrada de demonstra&#231;&#227;o</p></div>
               <div class="wa-panel-actions">
