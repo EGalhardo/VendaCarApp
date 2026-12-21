@@ -1180,6 +1180,9 @@
   .wa-config-foot{margin:11px 0 0;padding:10px;border:1px solid #e7ece9;border-radius:9px;
     background:#f8faf9;color:var(--muted-2);font-size:10px;line-height:1.45}
   .wa-config-foot strong{color:var(--ink-3)}
+  .wa-contact-note{margin:0 0 16px;padding:10px 12px;border:1px solid #cfe6d4;border-radius:10px;
+    background:#f4fbf5;color:var(--ink-3);font-size:11px;line-height:1.45}
+  html[data-tema="escuro"] .wa-contact-note{background:#071528;border-color:#17375e;color:#c6d6ec}
   .wa-requirements{margin-top:10px;border-top:1px solid var(--line-2);padding-top:9px}
   .wa-requirements summary{color:#367448;font-size:10px;font-weight:800;cursor:pointer}
   .wa-requirements ul{margin:8px 0 0;padding-left:17px;color:var(--muted);font-size:10px;line-height:1.55}
@@ -3336,7 +3339,7 @@ setTimeout(function(){
               <div><h3>Conversas</h3><p class="wa-panel-caption">Caixa de entrada de demonstra&#231;&#227;o</p></div>
               <div class="wa-panel-actions">
                 <span class="wa-count" id="waConversationCount">0</span>
-                <button type="button" class="wa-new-chat" data-go="whatsapp-api" aria-label="Integra&#231;&#227;o da API" title="Integra&#231;&#227;o da API">
+                <button type="button" class="wa-new-chat" id="waAddContact" aria-label="Adicionar contacto" title="Adicionar contacto">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </div>
@@ -3500,6 +3503,42 @@ setTimeout(function(){
       Perfil
     </button>
   </nav>
+</div>
+
+<!-- ================= MODAL: ADICIONAR CONTACTO AO CHAT ================= -->
+<div class="ov" id="mWaNovoContacto">
+  <form class="modal narrow wa-contact-modal" id="formWaNovoContacto" role="dialog" aria-modal="true" aria-labelledby="ttWaNovoContacto">
+    <div class="head">
+      <div class="ic" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M19 8v6M16 11h6"/>
+        </svg>
+      </div>
+      <div><h3 id="ttWaNovoContacto">Novo contacto</h3><div class="sub">Adicione um contacto à lista do Chat.</div></div>
+      <button type="button" class="x" data-close="mWaNovoContacto" aria-label="Fechar">&#215;</button>
+    </div>
+    <div class="body">
+      <p class="wa-contact-note" id="waNovoContactoAjuda">Será adicionado à lista local de conversas. Não será enviado ao WhatsApp.</p>
+      <div class="fg">
+        <label class="lbl" for="waNovoContactoNome">Nome do contacto</label>
+        <input class="inp" id="waNovoContactoNome" type="text" maxlength="100" required autocomplete="name">
+      </div>
+      <div class="fg">
+        <label class="lbl" for="waNovoContactoTelefone">Telefone</label>
+        <input class="inp" id="waNovoContactoTelefone" type="tel" maxlength="25" inputmode="tel" required autocomplete="tel" placeholder="+244 923 456 789">
+      </div>
+      <div class="fg">
+        <label class="lbl" for="waNovoContactoCarro">Veículo de interesse (opcional)</label>
+        <input class="inp" id="waNovoContactoCarro" type="text" maxlength="120" autocomplete="off">
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close="mWaNovoContacto">Cancelar</button>
+      <button type="submit" class="btn" id="btnCriarWaContacto">Criar contacto</button>
+    </div>
+  </form>
 </div>
 
 <!-- ================= PAINEL: LEMBRETE DE CLIENTE ================= -->
@@ -5569,7 +5608,9 @@ function waHora(ts){
 }
 
 function waHoraLista(ts){
-  const data = new Date(Number(ts) || Date.now());
+  const milissegundos = Number(ts);
+  if (!Number.isFinite(milissegundos) || milissegundos <= 0) return '';
+  const data = new Date(milissegundos);
   if (isNaN(data.getTime())) return '';
   const agora = new Date();
   if (data.toDateString() === agora.toDateString()) return waHora(data.getTime());
@@ -5649,6 +5690,8 @@ function waRenderThread(){
     return;
   }
 
+  const dadosContacto = waEscape(conversa.telefone) +
+    (conversa.carro ? ' &#183; ' + waEscape(conversa.carro) : '');
   cabecalho.innerHTML =
     '<button type="button" class="wa-mobile-back" data-wa-back aria-label="' +
       waEscape(textoUI('Voltar à lista de conversas')) + '">' +
@@ -5656,7 +5699,7 @@ function waRenderThread(){
     '</button>' +
     '<span class="wa-avatar" aria-hidden="true">' + waEscape(waIniciais(conversa.nome)) + '</span>' +
     '<span class="wa-thread-contact"><strong>' + waEscape(textoUI(conversa.nome)) + '</strong>' +
-    '<span>' + waEscape(conversa.telefone) + ' &#183; ' + waEscape(conversa.carro) + '</span></span>' +
+    '<span>' + dadosContacto + '</span></span>' +
     '<span class="wa-demo-tag">DEMO</span>';
 
   mensagens.innerHTML = conversa.mensagens.map(m => {
@@ -5679,6 +5722,23 @@ function renderWhatsAppDemo(){
     waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
   waRenderLista();
   waRenderThread();
+}
+
+function waAbrirModalContacto(){
+  const modal = document.getElementById('mWaNovoContacto');
+  const form = document.getElementById('formWaNovoContacto');
+  const telefone = document.getElementById('waNovoContactoTelefone');
+  const nome = document.getElementById('waNovoContactoNome');
+  if (!modal || !form) return;
+  form.reset();
+  if (telefone) telefone.setCustomValidity('');
+  if (nome) nome.setCustomValidity('');
+  modal.classList.add('open');
+  reiniciarScroll(modal);
+  setTimeout(() => {
+    const nome = document.getElementById('waNovoContactoNome');
+    if (nome) nome.focus();
+  }, 80);
 }
 
 function waAbrirConversa(id){
@@ -5714,6 +5774,10 @@ function waAdicionarMensagem(direcao,texto,extra){
 const waPagina = document.getElementById('pg-whatsapp');
 if (waPagina){
   waPagina.addEventListener('click', e => {
+    if (e.target.closest('#waAddContact')){
+      waAbrirModalContacto();
+      return;
+    }
     if (e.target.closest('[data-wa-back]')){
       waPagina.classList.remove('wa-mobile-thread-open');
       return;
@@ -5766,6 +5830,62 @@ if (waPagina){
       campo.value = '';
       toast(textoUI('Mensagem simulada. Não foi enviada pelo WhatsApp.'));
     }
+  });
+  const formNovoContacto = document.getElementById('formWaNovoContacto');
+  const campoNovoContactoTelefone = document.getElementById('waNovoContactoTelefone');
+  const campoNovoContactoNome = document.getElementById('waNovoContactoNome');
+  if (campoNovoContactoTelefone) campoNovoContactoTelefone.addEventListener('input', () => campoNovoContactoTelefone.setCustomValidity(''));
+  if (campoNovoContactoNome) campoNovoContactoNome.addEventListener('input', () => campoNovoContactoNome.setCustomValidity(''));
+  if (formNovoContacto) formNovoContacto.addEventListener('submit', e => {
+    e.preventDefault();
+    waCarregarDemo();
+    const nome = String(campoNovoContactoNome.value || '').trim();
+    const telefone = String(campoNovoContactoTelefone.value || '').trim().replace(/\s+/g, ' ');
+    const digitos = telefone.replace(/\D/g, '');
+    const carro = String(document.getElementById('waNovoContactoCarro').value || '').trim();
+    if (!nome){
+      campoNovoContactoNome.setCustomValidity(textoUI('Indique o nome do contacto.'));
+      campoNovoContactoNome.reportValidity();
+      return;
+    }
+    if (digitos.length < 7 || digitos.length > 15){
+      campoNovoContactoTelefone.setCustomValidity(textoUI('Indique um número com 7 a 15 dígitos.'));
+      campoNovoContactoTelefone.reportValidity();
+      return;
+    }
+    const existente = waDemoConversas.find(c =>
+      !String(c.telefone || '').includes('*') && String(c.telefone || '').replace(/\D/g, '') === digitos
+    );
+    if (existente){
+      toast(textoUI('Este número já está na lista de conversas.'));
+      campoNovoContactoTelefone.focus();
+      return;
+    }
+    if (waDemoConversas.length >= 30){
+      toast(textoUI('A lista de demonstração atingiu o limite de 30 contactos.'));
+      return;
+    }
+    let id;
+    do{
+      id = 'contacto-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
+    }while(waDemoConversas.some(c => c.id === id));
+    waDemoConversas.push({
+      id:id,
+      nome:nome,
+      telefone:telefone,
+      carro:carro,
+      naoLidas:0,
+      mensagens:[]
+    });
+    waDemoFiltro = 'todas';
+    waDemoPesquisa = '';
+    const pesquisa = document.getElementById('waSearch');
+    if (pesquisa) pesquisa.value = '';
+    const guardado = waGuardarDemo();
+    document.getElementById('mWaNovoContacto').classList.remove('open');
+    formNovoContacto.reset();
+    waAbrirConversa(id);
+    toast(textoUI(guardado ? 'Contacto adicionado ao Chat.' : 'Contacto adicionado nesta sessão, mas não guardado no dispositivo.'));
   });
 }
 
@@ -10062,6 +10182,19 @@ Object.assign(T.en, {
   "Abrir":"Open",
   "Chat":"Chat",
   "WhatsApp Business":"WhatsApp Business",
+  "Adicionar contacto":"Add contact",
+  "Novo contacto":"New contact",
+  "Adicione um contacto à lista do Chat.":"Add a contact to the Chat list.",
+  "Será adicionado à lista local de conversas. Não será enviado ao WhatsApp.":"It will be added to this device's local conversation list. It will not be sent to WhatsApp.",
+  "Nome do contacto":"Contact name",
+  "Indique o nome do contacto.":"Enter the contact name.",
+  "Veículo de interesse (opcional)":"Vehicle of interest (optional)",
+  "Criar contacto":"Create contact",
+  "Indique um número com 7 a 15 dígitos.":"Enter a number with 7 to 15 digits.",
+  "Este número já está na lista de conversas.":"This number is already in the conversation list.",
+  "A lista de demonstração atingiu o limite de 30 contactos.":"The demo list has reached the 30-contact limit.",
+  "Contacto adicionado ao Chat.":"Contact added to Chat.",
+  "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"Contact added for this session, but not saved on this device.",
   "Voltar à lista de conversas":"Back to conversation list",
   "Conversas WhatsApp Business.":"WhatsApp Business conversations.",
   "Conversas de clientes em demonstração":"Customer conversations in demo",
@@ -10125,6 +10258,19 @@ Object.assign(T.fr, {
   "Abrir":"Ouvrir",
   "Chat":"Discussion",
   "WhatsApp Business":"WhatsApp Business",
+  "Adicionar contacto":"Ajouter un contact",
+  "Novo contacto":"Nouveau contact",
+  "Adicione um contacto à lista do Chat.":"Ajoutez un contact à la liste du Chat.",
+  "Será adicionado à lista local de conversas. Não será enviado ao WhatsApp.":"Il sera ajouté à la liste locale des conversations sur cet appareil. Il ne sera pas envoyé sur WhatsApp.",
+  "Nome do contacto":"Nom du contact",
+  "Indique o nome do contacto.":"Saisissez le nom du contact.",
+  "Veículo de interesse (opcional)":"Véhicule d’intérêt (facultatif)",
+  "Criar contacto":"Créer le contact",
+  "Indique um número com 7 a 15 dígitos.":"Saisissez un numéro de 7 à 15 chiffres.",
+  "Este número já está na lista de conversas.":"Ce numéro figure déjà dans la liste des conversations.",
+  "A lista de demonstração atingiu o limite de 30 contactos.":"La liste de démo a atteint la limite de 30 contacts.",
+  "Contacto adicionado ao Chat.":"Contact ajouté au Chat.",
+  "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"Contact ajouté pour cette session, mais non enregistré sur cet appareil.",
   "Voltar à lista de conversas":"Retour à la liste des conversations",
   "Conversas WhatsApp Business.":"Conversations WhatsApp Business.",
   "Conversas de clientes em demonstração":"Conversations clients de démonstration",
@@ -10188,6 +10334,19 @@ Object.assign(T.de, {
   "Abrir":"Öffnen",
   "Chat":"Chat",
   "WhatsApp Business":"WhatsApp Business",
+  "Adicionar contacto":"Kontakt hinzufügen",
+  "Novo contacto":"Neuer Kontakt",
+  "Adicione um contacto à lista do Chat.":"Einen Kontakt zur Chat-Liste hinzufügen.",
+  "Será adicionado à lista local de conversas. Não será enviado ao WhatsApp.":"Der Kontakt wird der lokalen Gesprächsliste auf diesem Gerät hinzugefügt und nicht an WhatsApp gesendet.",
+  "Nome do contacto":"Kontaktname",
+  "Indique o nome do contacto.":"Geben Sie den Kontaktnamen ein.",
+  "Veículo de interesse (opcional)":"Interessierendes Fahrzeug (optional)",
+  "Criar contacto":"Kontakt erstellen",
+  "Indique um número com 7 a 15 dígitos.":"Geben Sie eine Nummer mit 7 bis 15 Ziffern ein.",
+  "Este número já está na lista de conversas.":"Diese Nummer steht bereits in der Gesprächsliste.",
+  "A lista de demonstração atingiu o limite de 30 contactos.":"Die Demo-Liste hat die Grenze von 30 Kontakten erreicht.",
+  "Contacto adicionado ao Chat.":"Kontakt zum Chat hinzugefügt.",
+  "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"Kontakt für diese Sitzung hinzugefügt, aber nicht auf diesem Gerät gespeichert.",
   "Voltar à lista de conversas":"Zurück zur Gesprächsliste",
   "Conversas WhatsApp Business.":"WhatsApp-Business-Gespräche.",
   "Conversas de clientes em demonstração":"Kundengespräche in der Demo",
@@ -10251,6 +10410,19 @@ Object.assign(T.zh, {
   "Abrir":"打开",
   "Chat":"聊天",
   "WhatsApp Business":"WhatsApp Business",
+  "Adicionar contacto":"添加联系人",
+  "Novo contacto":"新联系人",
+  "Adicione um contacto à lista do Chat.":"将联系人添加到聊天列表。",
+  "Será adicionado à lista local de conversas. Não será enviado ao WhatsApp.":"此联系人将添加到本设备的本地对话列表，不会发送到 WhatsApp。",
+  "Nome do contacto":"联系人姓名",
+  "Indique o nome do contacto.":"请输入联系人姓名。",
+  "Veículo de interesse (opcional)":"感兴趣的车辆（可选）",
+  "Criar contacto":"创建联系人",
+  "Indique um número com 7 a 15 dígitos.":"请输入 7 到 15 位数字的号码。",
+  "Este número já está na lista de conversas.":"此号码已在对话列表中。",
+  "A lista de demonstração atingiu o limite de 30 contactos.":"演示列表已达到 30 个联系人的上限。",
+  "Contacto adicionado ao Chat.":"联系人已添加到聊天列表。",
+  "Contacto adicionado nesta sessão, mas não guardado no dispositivo.":"联系人已添加到本次会话，但未保存在此设备上。",
   "Voltar à lista de conversas":"返回对话列表",
   "Conversas WhatsApp Business.":"WhatsApp Business 对话。",
   "Conversas de clientes em demonstração":"客户对话演示",
