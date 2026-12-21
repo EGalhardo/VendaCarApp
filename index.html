@@ -1093,8 +1093,11 @@
   .wa-demo-copy strong{display:block;margin-bottom:1px;color:#28663a;font-size:11.5px}
   .wa-demo-reset{flex:0 0 auto;border:0;background:transparent;color:#2e7d46;font:inherit;
     font-size:10.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-  .wa-grid{display:grid;grid-template-columns:minmax(220px, .78fr) minmax(340px, 1.55fr) minmax(270px, 1fr);
+  .wa-grid{display:grid;grid-template-columns:minmax(220px, .82fr) minmax(340px, 1.55fr);
     gap:12px;align-items:stretch;min-width:0}
+  .wa-api-layout{width:min(100%,860px);margin:0 auto}
+  .wa-api-layout .wa-config-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+  .wa-api-layout .wa-config-field:last-child{grid-column:1 / -1}
   .wa-panel{min-width:0;background:#fff;border:1px solid var(--gray-line);border-radius:13px;overflow:hidden}
   .wa-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 11px}
   .wa-panel-head h3{margin:0;color:var(--ink);font-size:13px;font-weight:800}
@@ -1207,8 +1210,6 @@
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
     .wa-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}
-    .wa-config-panel{grid-column:1 / -1}
-    .wa-config-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   }
   @media (max-width:680px){
     .wa-page-head{align-items:flex-start}
@@ -1216,11 +1217,12 @@
     .wa-demo-banner{align-items:flex-start;flex-wrap:wrap}
     .wa-demo-reset{margin-left:38px}
     .wa-grid{grid-template-columns:1fr}
-    .wa-config-panel{grid-column:auto}
     .wa-conversation-list{max-height:250px}
     .wa-thread{min-height:480px}
     .wa-message-list{min-height:220px;max-height:330px}
-    .wa-config-fields{grid-template-columns:1fr}
+    .wa-api-layout{width:100%}
+    .wa-api-layout .wa-config-fields{grid-template-columns:1fr}
+    .wa-api-layout .wa-config-field:last-child{grid-column:auto}
   }
   @media (max-width:380px){
     .wa-page-head{gap:8px}
@@ -3122,10 +3124,10 @@ setTimeout(function(){
               <td id="perfilLojaZap">&#8212;</td>
               <td style="text-align:right"><button class="edit-mini" data-abrir-loja="whatsapp" aria-label="Editar n&#250;mero do WhatsApp">Editar</button></td>
             </tr>
-            <tr class="editavel" data-go="whatsapp" tabindex="0" role="button" aria-controls="pg-whatsapp">
-              <td class="b">Integra&#231;&#227;o WhatsApp Business</td>
+            <tr class="editavel" data-go="whatsapp-api" tabindex="0" role="button" aria-controls="pg-whatsapp-api">
+              <td class="b">Integra&#231;&#227;o da API</td>
               <td><span class="pill pd">Demonstra&#231;&#227;o local</span></td>
-              <td style="text-align:right"><button type="button" class="edit-mini" data-go="whatsapp" aria-label="Abrir Chat e integra&#231;&#227;o WhatsApp Business">Abrir</button></td>
+              <td style="text-align:right"><button type="button" class="edit-mini" data-go="whatsapp-api">Abrir</button></td>
             </tr>
             <tr id="linhaNuvem" class="editavel" data-estado="inativo" title="C&#243;pia autom&#225;tica dos dados na nuvem">
               <td class="b">C&#243;pia na nuvem</td>
@@ -3272,7 +3274,7 @@ setTimeout(function(){
     <!-- ---------- CHAT WHATSAPP BUSINESS ---------- -->
     <section id="pg-whatsapp" class="hidden" aria-labelledby="ttWhatsAppChat">
       <div class="page-head">
-        <div><p class="sub">Conversas e integra&#231;&#227;o WhatsApp Business.</p></div>
+        <div><p class="sub">Conversas WhatsApp Business.</p></div>
         <div class="right">
           <button type="button" class="btn ghost" data-go="perfil">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -3290,7 +3292,7 @@ setTimeout(function(){
           </div>
           <div class="wa-page-title">
             <h2 id="ttWhatsAppChat">WhatsApp Business</h2>
-            <p>Conversas de clientes e configura&#231;&#227;o da API</p>
+            <p>Conversas de clientes em demonstra&#231;&#227;o</p>
           </div>
           <span class="wa-page-state"><i aria-hidden="true"></i>API n&#227;o ligada</span>
         </div>
@@ -3341,50 +3343,65 @@ setTimeout(function(){
             <p class="wa-compose-note" id="waDemoStatus">Enviar adiciona uma mensagem fict&#237;cia &#224; conversa; n&#227;o contacta o cliente.</p>
           </section>
 
-          <aside class="wa-panel wa-config-panel" aria-labelledby="ttWaConfig">
-            <div class="wa-panel-head">
-              <div><h3 id="ttWaConfig">Integra&#231;&#227;o da API</h3><p class="wa-panel-caption">Liga&#231;&#227;o segura no servidor</p></div>
-              <span class="wa-count">Pendente</span>
-            </div>
-            <div class="wa-config-body">
-              <div class="wa-config-state"><span>Estado da liga&#231;&#227;o</span><strong>N&#227;o configurada</strong></div>
-              <div class="wa-config-fields">
-                <label class="wa-config-field">
-                  <span>ID da conta WhatsApp Business (WABA ID)</span>
-                  <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
-                </label>
-                <label class="wa-config-field">
-                  <span>ID do n&#250;mero de telefone</span>
-                  <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
-                </label>
-                <label class="wa-config-field">
-                  <span>Token de acesso permanente</span>
-                  <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
-                </label>
-                <label class="wa-config-field">
-                  <span>Token de verifica&#231;&#227;o do webhook</span>
-                  <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
-                </label>
-                <label class="wa-config-field">
-                  <span>URL HTTPS do webhook</span>
-                  <input class="inp" type="text" placeholder="Dispon&#237;vel ap&#243;s publicar o endpoint" disabled>
-                </label>
-              </div>
-              <div class="wa-config-foot">
-                <strong>Protec&#231;&#227;o de credenciais.</strong> A demonstra&#231;&#227;o n&#227;o pede nem guarda tokens no navegador. A liga&#231;&#227;o real requer configura&#231;&#227;o privada no servidor.
-              </div>
-              <details class="wa-requirements">
-                <summary>Requisitos para activar a API real</summary>
-                <ul>
-                  <li>Conta Meta Business e n&#250;mero WhatsApp Business.</li>
-                  <li>WABA ID, ID do n&#250;mero e token de acesso.</li>
-                  <li>Endpoint HTTPS p&#250;blico para receber eventos do webhook.</li>
-                  <li>Autentica&#231;&#227;o real por loja antes de guardar conversas de clientes.</li>
-                </ul>
-              </details>
-            </div>
-          </aside>
         </div>
+      </div>
+    </section>
+
+    <!-- ---------- INTEGRAÇÃO DA API (acesso através do Perfil) ---------- -->
+    <section id="pg-whatsapp-api" class="hidden" aria-labelledby="ttWaConfig">
+      <div class="page-head">
+        <div><p class="sub">Liga&#231;&#227;o segura no servidor</p></div>
+        <div class="right">
+          <button type="button" class="btn ghost" data-go="perfil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar ao Perfil
+          </button>
+        </div>
+      </div>
+      <div class="wa-api-layout">
+        <aside class="wa-panel wa-config-panel" aria-labelledby="ttWaConfig">
+          <div class="wa-panel-head">
+            <div><h3 id="ttWaConfig">Integra&#231;&#227;o da API</h3><p class="wa-panel-caption">Liga&#231;&#227;o segura no servidor</p></div>
+            <span class="wa-count">Pendente</span>
+          </div>
+          <div class="wa-config-body">
+            <div class="wa-config-state"><span>Estado da liga&#231;&#227;o</span><strong>N&#227;o configurada</strong></div>
+            <div class="wa-config-fields">
+              <label class="wa-config-field">
+                <span>ID da conta WhatsApp Business (WABA ID)</span>
+                <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
+              </label>
+              <label class="wa-config-field">
+                <span>ID do n&#250;mero de telefone</span>
+                <input class="inp" type="text" placeholder="Aguardando configura&#231;&#227;o Meta" disabled>
+              </label>
+              <label class="wa-config-field">
+                <span>Token de acesso permanente</span>
+                <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
+              </label>
+              <label class="wa-config-field">
+                <span>Token de verifica&#231;&#227;o do webhook</span>
+                <input class="inp" type="password" placeholder="Definido como segredo no servidor" disabled>
+              </label>
+              <label class="wa-config-field">
+                <span>URL HTTPS do webhook</span>
+                <input class="inp" type="text" placeholder="Dispon&#237;vel ap&#243;s publicar o endpoint" disabled>
+              </label>
+            </div>
+            <div class="wa-config-foot">
+              <strong>Protec&#231;&#227;o de credenciais.</strong> A demonstra&#231;&#227;o n&#227;o pede nem guarda tokens no navegador. A liga&#231;&#227;o real requer configura&#231;&#227;o privada no servidor.
+            </div>
+            <details class="wa-requirements">
+              <summary>Requisitos para activar a API real</summary>
+              <ul>
+                <li>Conta Meta Business e n&#250;mero WhatsApp Business.</li>
+                <li>WABA ID, ID do n&#250;mero e token de acesso.</li>
+                <li>Endpoint HTTPS p&#250;blico para receber eventos do webhook.</li>
+                <li>Autentica&#231;&#227;o real por loja antes de guardar conversas de clientes.</li>
+              </ul>
+            </details>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -4221,7 +4238,7 @@ function definirValores(mapa, recomecar){
 
 /* p\u00E1gina vis\u00EDvel neste momento */
 function paginaAtual(){
-  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg','whatsapp']
+  const p = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg','whatsapp','whatsapp-api']
     .find(x => { const el = document.getElementById('pg-' + x); return el && !el.classList.contains('hidden'); });
   return p || 'modelos';
 }
@@ -5361,9 +5378,10 @@ const TITLES = {
   perfil:['Perfil','Dados da loja e prefer\u00EAncias'],
   planos:['Planos','Compare os planos e escolha o mais adequado à sua loja.'],
   modelosmsg:['Modelos de Mensagem','Escolha o modelo de mensagem usado nos or\u00E7amentos e envios do app.'],
-  whatsapp:['Chat','Conversas e integra\u00E7\u00E3o WhatsApp Business']
+  whatsapp:['Chat','Conversas WhatsApp Business.'],
+  'whatsapp-api':['Integra\u00E7\u00E3o da API','Liga\u00E7\u00E3o segura no servidor']
 };
-const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg','whatsapp'];
+const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg','whatsapp','whatsapp-api'];
 
 /* cabecalhos de p\u00E1gina sem bot\u00F5es ficam vazios no desktop (o t\u00EDtulo j\u00E1 est\u00E1 na appbar) */
 function marcarCabecalhosVazios(){
@@ -5392,7 +5410,7 @@ function ir(page){
   const barSub = document.getElementById('barSub');
   if (barSub) barSub.textContent = TITLES[page][1];
   setTimeout(sincronizarSub, 0);
-  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg');
+  const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg' || page === 'whatsapp-api');
   document.getElementById('btnBack').style.visibility = voltar ? 'visible' : 'hidden';
   document.querySelector('.brand').classList.toggle('com-voltar', voltar);
   document.querySelector('.brand').classList.toggle('planos-voltar', page === 'planos' || page === 'modelosmsg');
@@ -5407,7 +5425,7 @@ function ir(page){
   const raiz = (page === 'detalhe' || page === 'orcamento') ? 'modelos'
              : (page === 'cliente') ? 'clientes'
              : (page === 'orcdetalhe') ? 'listaorc'
-             : (page === 'planos' || page === 'modelosmsg') ? 'perfil' : page;
+             : (page === 'planos' || page === 'modelosmsg' || page === 'whatsapp-api') ? 'perfil' : page;
   document.querySelectorAll('.nav, .nav-item').forEach(n => {
     const ativo = n.dataset.go === raiz;
     if (ativo && !n.classList.contains('on')) tocarIcone(n);
@@ -6061,7 +6079,7 @@ __btnEncerrar.addEventListener('click', async () => {
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
-  if (paginaAtual() === 'planos' || paginaAtual() === 'modelosmsg'){ ir('perfil'); return; }
+  if (paginaAtual() === 'planos' || paginaAtual() === 'modelosmsg' || paginaAtual() === 'whatsapp-api'){ ir('perfil'); return; }
   const novaVolta = document.getElementById('pg-cliente').classList.contains('hidden')
     ? 'modelos' : 'clientes';
   ir(novaVolta);
@@ -7781,8 +7799,8 @@ document.getElementById('pg-perfil').addEventListener('click', e => {
 });
 document.getElementById('pg-perfil').addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
-  const whatsappRow = e.target.closest('tr[data-go="whatsapp"]');
-  if (whatsappRow){ e.preventDefault(); ir('whatsapp'); return; }
+  const integrationRow = e.target.closest('tr[data-go="whatsapp-api"]');
+  if (integrationRow){ e.preventDefault(); ir(integrationRow.dataset.go); return; }
   const c = e.target.closest('.stat-card[data-perfil]');
   if (!c) return;
   e.preventDefault();
@@ -10000,6 +10018,8 @@ Object.assign(T.en, {
   "Abrir":"Open",
   "Chat":"Chat",
   "WhatsApp Business":"WhatsApp Business",
+  "Conversas WhatsApp Business.":"WhatsApp Business conversations.",
+  "Conversas de clientes em demonstração":"Customer conversations in demo",
   "Conversas e integração WhatsApp Business":"Conversations and WhatsApp Business integration",
   "Conversas e integração WhatsApp Business.":"Conversations and WhatsApp Business integration.",
   "Conversas de clientes e configuração da API":"Customer conversations and API setup",
@@ -10055,6 +10075,8 @@ Object.assign(T.fr, {
   "Abrir":"Ouvrir",
   "Chat":"Discussion",
   "WhatsApp Business":"WhatsApp Business",
+  "Conversas WhatsApp Business.":"Conversations WhatsApp Business.",
+  "Conversas de clientes em demonstração":"Conversations clients de démonstration",
   "Conversas e integração WhatsApp Business":"Conversations et intégration WhatsApp Business",
   "Conversas e integração WhatsApp Business.":"Conversations et intégration WhatsApp Business.",
   "Conversas de clientes e configuração da API":"Conversations clients et configuration de l’API",
@@ -10110,6 +10132,8 @@ Object.assign(T.de, {
   "Abrir":"Öffnen",
   "Chat":"Chat",
   "WhatsApp Business":"WhatsApp Business",
+  "Conversas WhatsApp Business.":"WhatsApp-Business-Gespräche.",
+  "Conversas de clientes em demonstração":"Kundengespräche in der Demo",
   "Conversas e integração WhatsApp Business":"Chats und WhatsApp-Business-Integration",
   "Conversas e integração WhatsApp Business.":"Chats und WhatsApp-Business-Integration.",
   "Conversas de clientes e configuração da API":"Kundengespräche und API-Einrichtung",
@@ -10165,6 +10189,8 @@ Object.assign(T.zh, {
   "Abrir":"打开",
   "Chat":"聊天",
   "WhatsApp Business":"WhatsApp Business",
+  "Conversas WhatsApp Business.":"WhatsApp Business 对话。",
+  "Conversas de clientes em demonstração":"客户对话演示",
   "Conversas e integração WhatsApp Business":"对话与 WhatsApp Business 集成",
   "Conversas e integração WhatsApp Business.":"对话与 WhatsApp Business 集成。",
   "Conversas de clientes e configuração da API":"客户对话和 API 设置",
