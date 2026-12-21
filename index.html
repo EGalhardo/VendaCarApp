@@ -196,7 +196,7 @@
        --vh e' medido em JS com a altura realmente visivel */
     height:calc(var(--vh, 1vh) * 100);
     height:100dvh;      /* R87/R89: navegadores modernos, ainda mais preciso */
-    display:grid;
+    display:grid;background:#fff;
     grid-template-columns:250px 1fr;
     grid-template-rows:64px 1fr;
     grid-template-areas:
@@ -1754,7 +1754,7 @@
 
   /* ajustes manuais do modo escuro  paleta azul-marinho da referencia */
   html[data-tema="escuro"]{--green:#16c25a;--green-dark:#12ab4e;--green-ink:#63dc92}
-  html[data-tema="escuro"] .brand,html[data-tema="escuro"] .bar,
+  html[data-tema="escuro"] .app,html[data-tema="escuro"] .brand,html[data-tema="escuro"] .bar,
   html[data-tema="escuro"] .side,html[data-tema="escuro"] .content,
   html[data-tema="escuro"] .navbar{background:#040d1f}
   /* contornos visiveis em todos os paineis (a imagem usa borda azul) */
