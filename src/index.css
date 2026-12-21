@@ -1,0 +1,903 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #020617;
+  --color-muted: #475569;
+  --color-line: #cbd5e1;
+  --color-primary: #0e2b64;
+  --color-secondary: #0c5a53;
+  --color-success: #19a56f;
+  --color-warning: #f59e0b;
+  
+  --color-slate-150: #f1f5f9;
+  --color-slate-650: #475569;
+  --color-slate-955: #020617;
+  --color-red-650: #dc2626;
+  --color-rose-650: #e11d48;
+  --color-indigo-650: #4f46e5;
+  --color-emerald-650: #059669;
+
+  --radius-xl: 28px;
+  --radius-lg: 18px;
+}
+
+@layer base {
+  html {
+    font-size: 10.5px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 640px) {
+    html {
+      font-size: 13px;
+    }
+  }
+  body {
+    @apply bg-bg text-text font-sans m-0 antialiased text-base leading-relaxed;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .cda-micro-label {
+    @apply text-[10px] font-black uppercase tracking-widest text-slate-500;
+  }
+
+  .cda-secondary-text {
+    @apply text-[11px] text-slate-600 font-semibold leading-relaxed;
+  }
+
+  .cda-support-text {
+    @apply text-slate-500 font-medium;
+  }
+
+  .cda-link-text {
+    @apply text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors cursor-pointer;
+  }
+
+  .cda-soft-panel {
+    @apply bg-slate-50 border border-slate-200 rounded-[24px];
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes slide {
+  from { transform: translateX(-140%); }
+  to { transform: translateX(260%); }
+}
+
+@keyframes cdaFaceBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes scan-motion {
+  0%, 100% { top: 5%; opacity: 0.3; }
+  50% { top: 95%; opacity: 0.9; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Global contrast refinement for secondary typography without altering layout */
+.text-slate-400 {
+  color: #64748b !important;
+}
+
+.text-slate-500 {
+  color: #475569 !important;
+}
+
+.animate-float {
+  animation: float 2.4s ease-in-out infinite;
+}
+
+.animate-slide {
+  animation: slide 1.6s linear infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.splash-gradient {
+  background: linear-gradient(180deg, #091f46 0%, #0e2b64 50%, #0c5a53 100%);
+}
+
+.hero-gradient {
+  background: linear-gradient(180deg, #0e2b64 0%, #0c5a53 100%);
+}
+
+.info-gradient {
+  background: linear-gradient(90deg, rgba(14, 43, 100, 0.08), rgba(12, 90, 83, 0.08));
+}
+
+.panel-gradient {
+  background: linear-gradient(135deg, #0e2b64 0%, #0c5a53 100%);
+}
+
+.qr-overlay {
+  @apply border border-line rounded-[16px] bg-white p-[10px];
+}
+
+.custom-scrollbar::-webkit-scrollbar, .custom-scrollbar-h::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track, .custom-scrollbar-h::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb, .custom-scrollbar-h::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover, .custom-scrollbar-h::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+.mobile-data-table {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .mobile-data-table {
+    display: table;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-safe-panel {
+    border-radius: 24px !important;
+  }
+
+  .mobile-touch-target {
+    min-height: 44px;
+  }
+}
+
+/* ==========================================
+   CDA DARK MODE ARCHITECTURE (100% REPLICA)
+   ========================================== */
+
+/* Light Mode Border Optimization (E2E8F0 instead of black or dark gray) */
+html:not(.dark) {
+  --color-slate-100: #E2E8F0 !important;
+  --color-slate-200: #E2E8F0 !important;
+  --color-slate-300: #E2E8F0 !important;
+  --color-gray-200: #E2E8F0 !important;
+  --color-border: #E2E8F0 !important;
+  --color-line: #E2E8F0 !important;
+}
+
+html:not(.dark) .border,
+html:not(.dark) .border-t,
+html:not(.dark) .border-b,
+html:not(.dark) .border-l,
+html:not(.dark) .border-r,
+html:not(.dark) .border-2,
+html:not(.dark) .md\:border-2 {
+  border-color: #E2E8F0 !important;
+}
+
+html:not(.dark) .border-slate-100,
+html:not(.dark) .border-slate-200,
+html:not(.dark) .border-slate-300,
+html:not(.dark) .border-slate-400,
+html:not(.dark) .border-slate-200\/60,
+html:not(.dark) .border-\[\#D1D5DB\],
+html:not(.dark) .border-\[\#E2E8F0\],
+html:not(.dark) .md\:border-slate-200,
+html:not(.dark) .md\:border-\[\#E2E8F0\] {
+  border-color: #E2E8F0 !important;
+}
+
+/* Dark Mode Overrides (With enhanced visible borders) */
+html.dark {
+  --color-bg: rgb(9, 17, 36) !important;
+  --color-surface: rgb(9, 17, 36) !important;
+  --color-text: #f1f5f9 !important;
+  --color-muted: #94a3b8 !important;
+  --color-line: rgb(38, 52, 85) !important;
+  --color-primary: #3b82f6 !important;
+  --color-secondary: #0d9488 !important;
+  --color-success: #10b981 !important;
+  --color-warning: #f59e0b !important;
+  
+  --color-slate-50: rgb(9, 17, 36) !important;
+  --color-slate-100: rgb(9, 17, 36) !important;
+  --color-slate-150: rgb(9, 17, 36) !important;
+  --color-slate-200: rgb(38, 52, 85) !important;
+  --color-slate-300: rgb(38, 52, 85) !important;
+  --color-slate-400: #cbd5e1 !important;
+  --color-slate-500: #e2e8f0 !important;
+  --color-slate-600: #f1f5f9 !important;
+  --color-slate-650: #cbd5e1 !important;
+  --color-slate-700: #f1f5f9 !important;
+  --color-slate-800: #f8fafc !important;
+  --color-slate-900: #ffffff !important;
+  --color-slate-955: #ffffff !important;
+  
+  --color-border: rgb(38, 52, 85) !important;
+  --color-gray-200: rgb(38, 52, 85) !important;
+
+  /* Disable all shadows in dark mode */
+  --shadow-3xs: none !important;
+  --shadow-2xs: none !important;
+  --shadow-xs: none !important;
+  --shadow-sm: none !important;
+  --shadow-md: none !important;
+  --shadow-lg: none !important;
+  --shadow-xl: none !important;
+  --shadow-2xl: none !important;
+  --shadow-inner: none !important;
+}
+
+/* Ensure body dark mode is properly set */
+html.dark body {
+  background-color: rgb(9, 17, 36) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Standard class typography override for dark mode to maximize text visibility */
+html.dark .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800 {
+  color: #ffffff !important;
+}
+
+html.dark .text-slate-900 {
+  color: #ffffff !important;
+}
+
+html.dark .text-slate-950 {
+  color: #ffffff !important;
+}
+
+html.dark .text-slate-955 {
+  color: #ffffff !important;
+}
+
+html.dark .text-black {
+  color: #ffffff !important;
+}
+
+/* Override custom blue / black text and other deep navy / black color classes in dark mode */
+html.dark .text-\[\#0c2340\] {
+  color: #ffffff !important;
+}
+
+html.dark .text-\[\#0f172a\] {
+  color: #ffffff !important;
+}
+
+html.dark .text-\[\#0a2342\] {
+  color: #ffffff !important;
+}
+
+html.dark .text-\[\#1e293b\] {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-\[\#334155\] {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-\[\#1e3a8a\] {
+  color: #93c5fd !important;
+}
+
+html.dark .text-primary {
+  color: #3b82f6 !important;
+}
+
+/* Also support transparent background content inputs and texts that might use these colors with opacity */
+html.dark .text-\[\#0c2340\]\/60 {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+html.dark .text-\[\#0c2340\]\/80 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.dark .text-\[\#0c2340\]\/50 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+html.dark .text-slate-900\/60 {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Panel Background Overrides */
+html.dark .bg-white,
+html.dark .md\:bg-white,
+html.dark .lg\:bg-white {
+  background-color: rgb(9, 17, 36) !important;
+}
+
+/* v37.41 — variantes translúcidas de branco usadas em botões/overlays
+   (ex.: «Mudar Foto»); no escuro ficam brancas sobre texto branco. */
+html.dark .bg-white\/80,
+html.dark .bg-white\/70,
+html.dark .bg-white\/90 {
+  background-color: rgba(9, 17, 36, 0.85) !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .md\:bg-slate-50,
+html.dark .lg\:bg-slate-50 {
+  background-color: rgb(9, 17, 36) !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .md\:bg-slate-100,
+html.dark .lg\:bg-slate-100 {
+  background-color: rgb(9, 17, 36) !important;
+}
+
+/* v37.41 — chips que combinam fundo escuro + texto branco (ex.: badge
+   `bg-slate-900 text-white`): no escuro o override global tornava o FUNDO
+   branco (texto branco sobre branco). Repomos o fundo escuro para manter o
+   contraste. */
+html.dark .bg-slate-900,
+html.dark .bg-slate-800,
+html.dark .bg-slate-950 {
+  background-color: rgb(15, 23, 42) !important;
+}
+
+/* v37.41 — azul-marinho personalizado fica ilegível sobre fundo escuro no
+   modo escuro; clareamos para um azul claro. */
+html.dark .text-\[\#0E2B64\],
+html.dark .text-\[\#0e2b64\],
+html.dark .text-\[\#12305e\],
+html.dark .text-\[\#0c2340\]\/90 {
+  color: #9db8ff !important;
+}
+
+html.dark .bg-slate-50\/80 {
+  background-color: rgba(9, 17, 36, 0.8) !important;
+}
+
+html.dark .bg-slate-50\/50 {
+  background-color: rgba(9, 17, 36, 0.5) !important;
+}
+
+html.dark .bg-\[\#f0f4f9\] {
+  background-color: rgb(20, 29, 49) !important;
+}
+
+html.dark .bg-\[\#f1f5f9\] {
+  background-color: rgb(20, 29, 49) !important;
+}
+
+/* 2026-09-11 — SETA DE VOLTAR das subpáginas (<BotaoVoltar />) no modo escuro:
+   fundo/linha da paleta escura e seta em azul claro (#9db8ff). */
+html.dark .cda-btn-voltar {
+  background-color: rgb(15, 26, 51) !important;
+  border-color: rgb(38, 52, 85) !important;
+  color: #9db8ff !important;
+  box-shadow: none !important;
+}
+html.dark .cda-btn-voltar:hover {
+  background-color: rgb(24, 38, 70) !important;
+  color: #e2e8f0 !important;
+}
+
+/* 2026-09-11 — NAVBAR MOBILE (barra inferior) no modo escuro: mesmas cores do
+   AppBar mobile (fundo rgb(9,17,36), linha rgb(38,52,85)); sem sombra; item
+   activo em azul claro (#9db8ff, o mesmo dos títulos azul-marinho no escuro),
+   inactivos em cinza claro; itens sem acesso mantêm a opacidade reduzida. */
+html.dark .cda-mobile-nav {
+  background-color: rgba(9, 17, 36, 0.95) !important;
+  border-color: rgb(38, 52, 85) !important;
+  box-shadow: none !important;
+}
+html.dark .cda-mobile-nav-item,
+html.dark .cda-mobile-nav-item span,
+html.dark .cda-mobile-nav-item svg {
+  color: #94a3b8 !important;
+}
+html.dark .cda-mobile-nav-item:hover:not([data-inativo]),
+html.dark .cda-mobile-nav-item:hover:not([data-inativo]) span,
+html.dark .cda-mobile-nav-item:hover:not([data-inativo]) svg {
+  color: #e2e8f0 !important;
+}
+html.dark .cda-mobile-nav-item[data-ativo],
+html.dark .cda-mobile-nav-item[data-ativo] span,
+html.dark .cda-mobile-nav-item[data-ativo] svg {
+  color: #4F39F6 !important;
+}
+html.dark .cda-mobile-nav-item .text-red-500 {
+  color: #f87171 !important;
+}
+html.dark .cda-mobile-nav-indicador {
+  background-color: #4F39F6 !important;
+}
+
+/* Border Overrides in dark mode (using more visible rgb(38, 52, 85)) */
+html.dark .border-slate-100 {
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-slate-200 {
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-slate-300 {
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-slate-400 {
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-line\/5 {
+  border-color: rgba(38, 52, 85, 0.4) !important;
+}
+
+html.dark .border-\[\#D1D5DB\] {
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-\[\#E2E8F0\] {
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border {
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-t {
+  border-top-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-b {
+  border-bottom-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-l {
+  border-left-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .border-r {
+  border-right-color: rgb(38, 52, 85) !important;
+}
+
+/* Shadow Neutralizations */
+html.dark .shadow-sm,
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-xl,
+html.dark .shadow-2xl,
+html.dark .shadow-3xs,
+html.dark .shadow-2xs {
+  box-shadow: none !important;
+}
+
+/* Custom panel gradients in dark mode */
+html.dark .panel-gradient {
+  background: linear-gradient(135deg, rgb(20, 29, 49) 0%, rgb(9, 17, 36) 100%) !important;
+}
+
+html.dark .info-gradient {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.08), rgba(20, 29, 49, 0.2)) !important;
+}
+
+/* Specific main layout panel borders on desktop */
+html.dark .md\:border-2 {
+  border-width: 1px !important;
+  border-color: rgb(38, 52, 85) !important;
+}
+
+html.dark .md\:shadow-xl {
+  box-shadow: none !important;
+}
+
+/* Custom scrollbar in dark mode */
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb, 
+html.dark .custom-scrollbar-h::-webkit-scrollbar-thumb {
+  background: rgb(38, 52, 85) !important;
+}
+
+
+
+/* ==========================================
+   CDA — VideoAtendimento: "Atendimentos Disponíveis" (acabamento premium dark)
+   ==========================================
+   Aplicado apenas no modo escuro (html.dark), apenas ao container da agenda.
+   Modo claro permanece 100% inalterado (nenhuma regra fora de html.dark).
+   Fundo #091124 + cards com glassmorphism discreto, bordas sutis e
+   rótulos de estado coloridos (verde=Disponível, azul=Agendada, vermelho=Em Curso).
+   ========================================== */
+html.dark .cda-video-agenda {
+  background-color: #091124 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .cda-video-agenda-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+html.dark .cda-video-agenda-card:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05)) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+html.dark .cda-video-agenda-title {
+  color: #ffffff !important;
+}
+
+html.dark .cda-video-agenda-meta {
+  color: #94a3b8 !important;
+}
+
+/* Rótulos de estado coloridos (cores preservadas em dark) */
+html.dark .cda-video-agenda-label.cda-st-disponivel { color: #34d399 !important; }
+html.dark .cda-video-agenda-label.cda-st-agendada { color: #60a5fa !important; }
+html.dark .cda-video-agenda-label.cda-st-em_curso { color: #f87171 !important; }
+
+/* ==========================================
+   CDA — Relatório (Admin): dark premium na área central
+   ==========================================
+   Aplicado apenas no modo escuro (html.dark), apenas aos containers da
+   página Relatório. Modo claro permanece 100% inalterado.
+   Fundo #091124 + cards azul-marinho muito escuro, bordas finas,
+   cantos arredondados, profundidade suave, gráficos e tabela legíveis.
+   ========================================== */
+html.dark {
+  /* Variáveis de gráfico (usadas via var(--cda-chart-*) nos componentes) */
+  --cda-chart-grid: rgba(148, 163, 184, 0.25);
+  --cda-chart-tooltip-bg: #0e1a35;
+  --cda-chart-tooltip-border: rgba(255, 255, 255, 0.15);
+  --cda-chart-tooltip-text: #f1f5f9;
+}
+
+/* Header central do relatório */
+html.dark .cda-rel-header {
+  background-color: #091124 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Navegação lateral de relatórios (dentro da área central) */
+html.dark .cda-rel-nav {
+  background-color: #0b1428 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Cards de estatísticas (KPI) */
+html.dark .cda-rel-kpi {
+  background: linear-gradient(180deg, rgba(30, 58, 138, 0.35), rgba(11, 20, 40, 0.6)) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+html.dark .cda-rel-kpi:hover {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Painel de gráficos */
+html.dark .cda-rel-charts {
+  background-color: #0b1428 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Container da tabela */
+html.dark .cda-rel-table {
+  background-color: #0b1428 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.dark .cda-rel-table-title {
+  color: #f1f5f9 !important;
+}
+html.dark .cda-rel-tbody {
+  color: #e2e8f0 !important;
+}
+html.dark .cda-rel-tbody tr {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+html.dark .cda-rel-tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Seletor de período (segmentado) */
+html.dark .cda-rel-seg {
+  background-color: #0b1428 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Placeholder de carregamento */
+html.dark .cda-rel-loading {
+  background-color: #0b1428 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Tooltip de gráfico — rótulo */
+html.dark .cda-chart-tooltip-label {
+  color: #f1f5f9 !important;
+}
+
+/* Botões "Exportar CSV" (claro → dark) e inputs de data dentro da área central */
+html.dark .cda-rel-charts button.bg-white,
+html.dark .cda-rel-header button.bg-white {
+  background-color: #0e1a35 !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+html.dark .cda-rel-header select,
+html.dark .cda-rel-header input {
+  background-color: #0e1a35 !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ============================================================================
+ * Acessibilidade — área mínima de toque (K10 da auditoria A–L)
+ * ----------------------------------------------------------------------------
+ * Em ecrãs TÁCTEIS (pointer: coarse) todos os botões ganham pelo menos 44px
+ * de altura (guia de acessibilidade). Em desktop/rato nada muda — o layout
+ * permanece idêntico; apenas a área de toque em telemóvel/tablet melhora.
+ * ========================================================================== */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  a.cda-link-text,
+  .cda-link-text {
+    min-height: 44px;
+  }
+  /* Botões de ícone puro (sem texto) também ganham largura mínima de toque */
+  button:has(svg):not(:has(span)):not(:has(div)) {
+    min-width: 44px;
+  }
+}
+
+/* v37.48 — Detalhe de Correspondência: perguntas/opções do inquérito legíveis no modo escuro.
+   O cabeçalho do cartão de sondagem usa um gradiente claro que o dark não remapeava;
+   o override global tornava o texto branco => invisível sobre fundo claro. Scopado ao cartão. */
+html.dark .cda-sondagem .bg-gradient-to-r {
+  background-image: linear-gradient(to right, #182448, #0b1226) !important;
+}
+html.dark .cda-sondagem .bg-indigo-100 { background-color: rgba(79,70,229,.30) !important; }
+html.dark .cda-sondagem .text-indigo-500 { color: #a5b4fc !important; }
+html.dark .cda-sondagem .text-indigo-600 { color: #c7d2fe !important; }
+html.dark .cda-sondagem .border-indigo-100 { border-color: rgba(71,85,105,.6) !important; }
+html.dark .cda-sondagem .bg-blue-50\/70 { background-color: rgba(37,99,235,.28) !important; }
+html.dark .cda-sondagem .border-slate-200 { border-color: rgba(71,85,105,.6) !important; }
+html.dark .cda-sondagem .border-slate-300 { border-color: rgba(100,116,139,.7) !important; }
+html.dark .cda-sondagem .hover\:bg-slate-50:hover { background-color: rgba(30,41,59,.7) !important; }
+
+/* v37.60 — «Assistente do Documento»: visibilidade no modo escuro.
+   O modo escuro da app é por classe html.dark + overrides globais; as cores
+   índigo/âmbar deste painel não estavam cobertas → elementos ficavam invisíveis.
+   (bg-white e text-slate-* já são tratados pelos overrides globais.) */
+html.dark .cda-assistente-doc { background-color: rgba(30,41,59,.55) !important; border-color: rgba(99,102,241,.35) !important; }
+html.dark .cda-assistente-doc .text-indigo-950 { color: #e0e7ff !important; }
+html.dark .cda-assistente-doc .text-indigo-800 { color: #c7d2fe !important; }
+html.dark .cda-assistente-doc .text-indigo-700 { color: #c7d2fe !important; }
+html.dark .cda-assistente-doc .text-indigo-600 { color: #a5b4fc !important; }
+html.dark .cda-assistente-doc .text-indigo-500 { color: #a5b4fc !important; }
+html.dark .cda-assistente-doc .text-indigo-400 { color: #a5b4fc !important; }
+html.dark .cda-assistente-doc .bg-indigo-100\/60,
+html.dark .cda-assistente-doc .bg-indigo-100\/50,
+html.dark .cda-assistente-doc .bg-indigo-50 { background-color: rgba(99,102,241,.22) !important; }
+html.dark .cda-assistente-doc .border-indigo-200,
+html.dark .cda-assistente-doc .border-indigo-100,
+html.dark .cda-assistente-doc .border-indigo-50 { border-color: rgba(99,102,241,.35) !important; }
+html.dark .cda-assistente-doc .hover\:bg-indigo-100:hover,
+html.dark .cda-assistente-doc .hover\:bg-indigo-100\/50:hover { background-color: rgba(99,102,241,.32) !important; }
+html.dark .cda-assistente-doc .text-amber-800 { color: #fcd34d !important; }
+html.dark .cda-assistente-doc .bg-amber-50 { background-color: rgba(180,83,9,.28) !important; }
+html.dark .cda-assistente-doc .border-amber-200 { border-color: rgba(180,83,9,.5) !important; }
+
+/* 2026-09-11 — Data de Expiração (compositor «Nova Mensagem»): o input nativo
+   type=date herda text-slate-800 e ficava ilegível no modo escuro. */
+html.dark #input-data-expiracao {
+  color: #e2e8f0 !important;
+  color-scheme: dark;
+}
+html.dark [data-testid="compositor-data-expiracao"].bg-blue-50 {
+  background: rgb(15, 26, 51) !important;
+  border-color: rgb(59, 130, 246) !important;
+  color: #9db8ff !important;
+}
+
+/* 2026-09-11 (T45) — Data de Expiração no Detalhe / Ver detalhes Completos:
+   as regras globais html.dark .bg-* pintavam o selo de cinzento claro. */
+html.dark [data-testid="completo-data-expiracao"] {
+  background: rgb(15, 26, 51) !important;
+  border-color: rgba(224, 82, 82, 0.55) !important;
+}
+html.dark [data-testid="completo-data-expiracao"] span,
+html.dark [data-testid="detalhe-data-expiracao"] span.font-mono,
+html.dark [data-testid="detalhe-grelha-data-expiracao"] .font-bold {
+  color: #f87171 !important;
+}
+html.dark [data-testid="completo-data-expiracao"] span.text-slate-400,
+html.dark [data-testid="detalhe-data-expiracao"] span.text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* 2026-09-12 (T52) — popup «Enviar Mensagem» (modalidade de envio): a opção
+   realçada usa bg-blue-50/60, que a regra global html.dark .bg-* pintava de
+   cinzento claro (texto ilegível). Mesma paleta do selo Data de Expiração. */
+html.dark [data-testid="popup-enviar-mensagem"] button[aria-pressed="true"] {
+  background: rgb(15, 26, 51) !important;
+  border-color: rgb(59, 130, 246) !important;
+}
+html.dark [data-testid="popup-enviar-mensagem"] button[aria-pressed="true"] h4 {
+  color: #e2e8f0 !important;
+}
+
+/* ==========================================
+   CDA — Painel de Indicadores Nacionais (Admin): Modo Escuro
+   ========================================== */
+html.dark .cda-indicador-card {
+  background-color: rgb(13, 24, 46) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .cda-indicador-card.cda-indicador-ativo-ocorrencias {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgb(13, 24, 46)) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+html.dark .cda-indicador-card.cda-indicador-ativo-denuncias {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.15), rgb(13, 24, 46)) !important;
+  border-color: rgba(244, 63, 94, 0.45) !important;
+}
+
+html.dark .cda-indicador-card.cda-indicador-ativo-inqueritos {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgb(13, 24, 46)) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+html.dark .cda-indicador-card.cda-indicador-ativo-video {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgb(13, 24, 46)) !important;
+  border-color: rgba(99, 102, 241, 0.45) !important;
+}
+
+/* Badges de topo */
+html.dark .cda-indicador-badge-territorial {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+  color: #fcd34d !important;
+}
+
+html.dark .cda-indicador-badge-integridade {
+  background-color: rgba(244, 63, 94, 0.22) !important;
+  border-color: rgba(244, 63, 94, 0.5) !important;
+  color: #fda4af !important;
+}
+
+html.dark .cda-indicador-badge-participacao {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+  color: #6ee7b7 !important;
+}
+
+html.dark .cda-indicador-badge-telepresenca {
+  background-color: rgba(99, 102, 241, 0.22) !important;
+  border-color: rgba(99, 102, 241, 0.5) !important;
+  color: #a5b4fc !important;
+}
+
+/* Pílulas internas (Resolvidas, Em Análise, Abertas, etc.) */
+html.dark .cda-pill-resolvidas,
+html.dark .cda-pill-concluidas {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+html.dark .cda-pill-resolvidas span,
+html.dark .cda-pill-concluidas span {
+  color: #6ee7b7 !important;
+}
+
+html.dark .cda-pill-analise,
+html.dark .cda-pill-agendadas {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(59, 130, 246, 0.4) !important;
+}
+html.dark .cda-pill-analise span,
+html.dark .cda-pill-agendadas span {
+  color: #93c5fd !important;
+}
+
+html.dark .cda-pill-abertas {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+html.dark .cda-pill-abertas span {
+  color: #fcd34d !important;
+}
+
+html.dark .cda-pill-triagem,
+html.dark .cda-pill-emcurso {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+  border-color: rgba(244, 63, 94, 0.4) !important;
+}
+html.dark .cda-pill-triagem span,
+html.dark .cda-pill-emcurso span {
+  color: #fda4af !important;
+}
+
+html.dark .cda-pill-votos {
+  background-color: rgba(20, 184, 166, 0.16) !important;
+  border-color: rgba(20, 184, 166, 0.4) !important;
+}
+html.dark .cda-pill-votos span {
+  color: #5eead4 !important;
+}
+
+html.dark .cda-indicador-btn-oco {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+  color: #fde68a !important;
+}
+html.dark .cda-indicador-btn-oco:hover {
+  background-color: rgba(245, 158, 11, 0.35) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   2026-09-12 (T55) — Correio: botões de acção em ícone (Abrir · Eliminar ·
+   Restaurar) da tabela de correspondência — variante escura harmonizada
+   (sem disco branco). Selecção por data-acao para não tocar noutros botões.
+   ========================================================================== */
+html.dark [data-testid="acoes-linha"] [data-acao="abrir"] { background-color: rgba(99,102,241,.16) !important; border-color: rgba(129,140,248,.35) !important; color: #a5b4fc !important; }
+html.dark [data-testid="acoes-linha"] [data-acao="abrir"]:hover { background-color: #4f46e5 !important; border-color: #4f46e5 !important; color: #fff !important; }
+html.dark [data-testid="acoes-linha"] [data-acao="eliminar"] { background-color: rgba(244,63,94,.14) !important; border-color: rgba(251,113,133,.35) !important; color: #fda4af !important; }
+html.dark [data-testid="acoes-linha"] [data-acao="eliminar"]:hover { background-color: #e11d48 !important; border-color: #e11d48 !important; color: #fff !important; }
+html.dark [data-testid="acoes-linha"] [data-acao="restaurar"] { background-color: rgba(16,185,129,.14) !important; border-color: rgba(52,211,153,.35) !important; color: #6ee7b7 !important; }
+html.dark [data-testid="acoes-linha"] [data-acao="restaurar"]:hover { background-color: #059669 !important; border-color: #059669 !important; color: #fff !important; }
