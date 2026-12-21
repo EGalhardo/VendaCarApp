@@ -1078,7 +1078,7 @@
   .wa-page{display:flex;flex-direction:column;gap:12px;min-width:0}
   .wa-page-head{display:flex;align-items:center;gap:12px;min-width:0}
   .wa-page-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;
-    flex:0 0 auto;border-radius:12px;background:#e8f5e9;color:#218c4b}
+    flex:0 0 auto;border-radius:12px;background:#43A047;color:#fff}
   .wa-page-title{min-width:0}
   .wa-page-title h2{margin:0;color:var(--ink);font-size:17px;font-weight:800;line-height:1.25}
   .wa-page-title p{margin:3px 0 0;color:var(--muted);font-size:11.5px;line-height:1.4}
@@ -1086,13 +1086,6 @@
     border:1px solid #f0dcb4;border-radius:999px;background:#fdf6e6;color:#8a6100;
     font-size:10.5px;font-weight:800;white-space:nowrap}
   .wa-page-state i{width:7px;height:7px;border-radius:50%;background:#d99b2b}
-  .wa-demo-banner{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #cfe6d4;
-    border-radius:11px;background:#f4fbf5;color:var(--ink-3);font-size:11.5px;line-height:1.45}
-  .wa-demo-banner svg{flex:0 0 auto;color:#2e8b49}
-  .wa-demo-copy{min-width:0;flex:1}
-  .wa-demo-copy strong{display:block;margin-bottom:1px;color:#28663a;font-size:11.5px}
-  .wa-demo-reset{flex:0 0 auto;border:0;background:transparent;color:#2e7d46;font:inherit;
-    font-size:10.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
   .wa-grid{display:grid;grid-template-columns:minmax(220px, .82fr) minmax(340px, 1.55fr);
     gap:12px;align-items:stretch;min-width:0}
   .wa-api-layout{width:min(100%,860px);margin:0 auto}
@@ -1105,7 +1098,7 @@
   .wa-panel-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
   .wa-new-chat{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;
     border:1px solid transparent;border-radius:9px;background:transparent;color:var(--green-ink);cursor:pointer}
-  .wa-new-chat:hover{background:#f1f7f2;border-color:#dcebe0}
+  .wa-new-chat:hover{background:#43A047;border-color:#43A047;color:#fff}
   .wa-new-chat:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
   .wa-panel-caption{margin:0;color:var(--muted);font-size:10.5px;line-height:1.4}
   .wa-count{font-size:10px;color:var(--muted);font-weight:700}
@@ -1114,14 +1107,16 @@
   .wa-filter-row{display:flex;gap:5px;padding:0 12px 10px;overflow-x:auto}
   .wa-filter{height:28px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:#fff;
     color:var(--muted-2);font:inherit;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer}
-  .wa-filter.on{border-color:#b9dbc0;background:#edf7ef;color:#28733d}
+  .wa-filter.on{border-color:#43A047;background:#43A047;color:#fff}
   .wa-conversation-list{display:flex;flex-direction:column;max-height:490px;overflow:auto;padding:0 7px 8px}
   .wa-conversation{display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:10px 8px;
     border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
   .wa-conversation:hover{background:#f6f9f7}
-  .wa-conversation.on{background:#edf7ef}
+  .wa-conversation.on{background:#43A047;color:#fff}
+  .wa-conversation.on .wa-conversation-name,.wa-conversation.on .wa-conversation-time,
+  .wa-conversation.on .wa-conversation-preview{color:#fff}
   .wa-avatar{width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
-    border-radius:50%;background:#e8f5e9;color:#2e7d46;font-size:10px;font-weight:850}
+    border-radius:50%;background:#43A047;color:#fff;font-size:10px;font-weight:850}
   .wa-conversation-copy{min-width:0;flex:1}
   .wa-conversation-top,.wa-conversation-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .wa-conversation-name{overflow:hidden;color:var(--ink);font-size:11.5px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
@@ -1129,7 +1124,7 @@
   .wa-conversation-preview{display:block;overflow:hidden;margin-top:3px;color:var(--muted-2);font-size:10px;
     line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
   .wa-unread{min-width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;
-    flex:0 0 auto;border-radius:50%;background:#2ea85c;color:#fff;font-size:9px;font-weight:800}
+    flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff;font-size:9px;font-weight:800}
   .wa-thread{display:flex;flex-direction:column;min-height:540px}
   .wa-thread-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-2)}
   .wa-thread-head .wa-avatar{width:38px;height:38px}
@@ -1139,20 +1134,21 @@
   .wa-thread-contact{min-width:0;flex:1}
   .wa-thread-contact strong{display:block;overflow:hidden;color:var(--ink);font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
   .wa-thread-contact span{display:block;overflow:hidden;margin-top:2px;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
-  .wa-demo-tag{padding:4px 7px;border:1px solid #d6e7da;border-radius:999px;background:#f4fbf5;
-    color:#347c48;font-size:9px;font-weight:850;letter-spacing:.3px}
+  .wa-demo-tag{padding:4px 7px;border:1px solid #43A047;border-radius:999px;background:#43A047;
+    color:#fff;font-size:9px;font-weight:850;letter-spacing:.3px}
   .wa-message-list{display:flex;flex:1;flex-direction:column;gap:9px;min-height:255px;max-height:410px;
     overflow:auto;padding:14px;background:#fff}
   .wa-message{max-width:82%;padding:9px 11px;border:1px solid #e3e9e5;border-radius:11px 11px 11px 3px;
     background:#fff;color:#3b4742;font-size:11.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-  .wa-message.out{align-self:flex-end;border-color:#cfe6d4;border-radius:11px 11px 3px 11px;background:#eaf6ed;color:#294b33}
+  .wa-message.out{align-self:flex-end;border-color:#43A047;border-radius:11px 11px 3px 11px;background:#43A047;color:#fff}
+  .wa-message.out .wa-message-meta{color:rgba(255,255,255,.82)}
   .wa-message-text{display:block}
   .wa-message-meta{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:4px;
     color:#91a098;font-size:9px}
   .wa-quote-card{display:flex;align-items:center;gap:9px;margin:0;padding:9px 10px;
     border:1px solid #d7e7da;border-radius:9px;background:#fff}
   .wa-quote-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;
-    flex:0 0 auto;border-radius:8px;background:#e8f5e9;color:#287c43}
+    flex:0 0 auto;border-radius:8px;background:#43A047;color:#fff}
   .wa-quote-copy{min-width:0}
   .wa-quote-copy strong{display:block;color:#33443a;font-size:10.5px}
   .wa-quote-copy span{display:block;margin-top:2px;color:#75827b;font-size:9.5px}
@@ -1160,10 +1156,52 @@
   .wa-thread-tools span{color:var(--muted);font-size:9.5px}
   .wa-simulate-reply{border:0;background:transparent;color:#2e7d46;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
   .wa-compose{display:flex;align-items:flex-end;gap:8px;padding:9px 12px 6px}
-  .wa-compose textarea{height:auto;min-height:40px;max-height:96px;resize:vertical;padding:10px 11px;
+  .wa-compose textarea{height:auto;min-height:40px;max-height:96px;min-width:0;flex:1 1 auto;resize:vertical;padding:10px 11px;
     font-size:12px;line-height:1.4}
   .wa-compose .btn{height:40px;flex:0 0 auto;padding:0 12px;font-size:11px}
   .wa-compose-note{margin:0;padding:0 12px 11px;color:var(--muted);font-size:9.5px;line-height:1.35}
+  .wa-attach-wrap{position:relative;flex:0 0 auto}
+  .wa-attach-toggle{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green-ink);cursor:pointer}
+  .wa-attach-toggle:hover,.wa-attach-toggle[aria-expanded="true"]{background:#43A047;border-color:#43A047;color:#fff}
+  .wa-attach-toggle:focus-visible{outline:3px solid rgba(76,175,80,.28);outline-offset:2px}
+  .wa-attach-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:10;width:200px;padding:6px;
+    border:1px solid var(--gray-line);border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(18,35,25,.16)}
+  .wa-attach-menu[hidden]{display:none!important}
+  .wa-attach-option{width:100%;min-height:40px;padding:7px 9px;display:flex;align-items:center;gap:9px;
+    border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:11.5px;
+    font-weight:700;text-align:left;cursor:pointer}
+  .wa-attach-option:hover,.wa-attach-option:focus-visible{background:#43A047;color:#fff;outline:none}
+  .wa-attach-option svg{flex:0 0 auto}
+  .wa-file-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:9px;
+    border:1px solid var(--line);border-radius:10px;background:#f8faf9;color:var(--ink-2)}
+  .wa-file-preview{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:7px;background:#fff}
+  .wa-file-preview[hidden]{display:none}
+  .wa-file-card-row{display:flex;align-items:center;gap:9px;min-width:0}
+  .wa-file-icon{width:31px;height:31px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    border-radius:8px;background:#43A047;color:#fff}
+  .wa-file-copy{min-width:0;flex:1}
+  .wa-file-copy strong{display:block;overflow:hidden;color:var(--ink-2);font-size:10.5px;text-overflow:ellipsis;white-space:nowrap}
+  .wa-file-copy span{display:block;margin-top:2px;color:var(--muted);font-size:9.5px}
+  .wa-file-open{min-height:30px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:transparent;
+    color:var(--green-ink);font:inherit;font-size:9.5px;font-weight:800;cursor:pointer}
+  .wa-message.out .wa-file-card{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3);color:#fff}
+  .wa-message.out .wa-file-copy strong,.wa-message.out .wa-file-copy span{color:#fff}
+  .wa-message.out .wa-file-icon{background:rgba(255,255,255,.18);color:#fff}
+  .wa-message.out .wa-file-open{border-color:rgba(255,255,255,.55);color:#fff}
+  .wa-quote-note{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.45}
+  .wa-quote-list{display:flex;flex-direction:column;gap:7px}
+  .wa-quote-option{width:100%;padding:10px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;text-align:left;cursor:pointer}
+  .wa-quote-option:hover,.wa-quote-option:focus-visible{border-color:#43A047;background:#43A047;color:#fff;outline:none}
+  .wa-quote-option-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .wa-quote-option-copy strong{overflow:hidden;color:var(--ink);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+  .wa-quote-option-copy span{color:var(--muted);font-size:10px}
+  .wa-quote-option-total{flex:0 0 auto;color:var(--green-ink);font-size:10.5px;font-weight:800;white-space:nowrap}
+  .wa-quote-option:hover .wa-quote-option-copy strong,.wa-quote-option:hover .wa-quote-option-copy span,
+  .wa-quote-option:hover .wa-quote-option-total,.wa-quote-option:focus-visible .wa-quote-option-copy strong,
+  .wa-quote-option:focus-visible .wa-quote-option-copy span,.wa-quote-option:focus-visible .wa-quote-option-total{color:#fff}
+  .wa-quote-empty{padding:20px 10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:11px;text-align:center}
   .wa-empty{margin:auto;padding:24px 16px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center}
   .wa-config-body{padding:0 14px 14px}
   .wa-config-state{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;
@@ -1180,14 +1218,15 @@
   .wa-config-foot{margin:11px 0 0;padding:10px;border:1px solid #e7ece9;border-radius:9px;
     background:#f8faf9;color:var(--muted-2);font-size:10px;line-height:1.45}
   .wa-config-foot strong{color:var(--ink-3)}
-  .wa-contact-note{margin:0 0 16px;padding:10px 12px;border:1px solid #cfe6d4;border-radius:10px;
-    background:#f4fbf5;color:var(--ink-3);font-size:11px;line-height:1.45}
-  html[data-tema="escuro"] .wa-contact-note{background:#071528;border-color:#17375e;color:#c6d6ec}
+  .wa-contact-note{margin:0 0 16px;padding:10px 12px;border:1px solid #43A047;border-radius:10px;
+    background:#43A047;color:#fff;font-size:11px;line-height:1.45}
+  html[data-tema="escuro"] .wa-contact-note{background:#43A047;border-color:#43A047;color:#fff}
+  #mWaNovoContacto .modal .head .ic,#mWaBudgetPicker .modal .head .ic{background:#43A047;color:#fff}
   .wa-requirements{margin-top:10px;border-top:1px solid var(--line-2);padding-top:9px}
   .wa-requirements summary{color:#367448;font-size:10px;font-weight:800;cursor:pointer}
   .wa-requirements ul{margin:8px 0 0;padding-left:17px;color:var(--muted);font-size:10px;line-height:1.55}
   .wa-requirements code{font-size:9px}
-  html[data-tema="escuro"] .wa-page-icon{background:#062a24;color:#63dc92}
+  html[data-tema="escuro"] .wa-page-icon{background:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-page-title h2,html[data-tema="escuro"] .wa-panel-head h3,
   html[data-tema="escuro"] .wa-conversation-name,html[data-tema="escuro"] .wa-thread-contact strong{color:#eaf1fb}
   html[data-tema="escuro"] .wa-page-title p,html[data-tema="escuro"] .wa-panel-caption,
@@ -1196,35 +1235,43 @@
   html[data-tema="escuro"] .wa-thread-tools span,html[data-tema="escuro"] .wa-compose-note,
   html[data-tema="escuro"] .wa-requirements ul{color:#93a7c4}
   html[data-tema="escuro"] .wa-panel{background:#040d1f;border-color:#17375e}
-  html[data-tema="escuro"] .wa-demo-banner,html[data-tema="escuro"] .wa-config-foot{
-    background:#071528;border-color:#17375e;color:#c6d6ec
-  }
-  html[data-tema="escuro"] .wa-demo-copy strong,html[data-tema="escuro"] .wa-demo-reset,
+  html[data-tema="escuro"] .wa-config-foot{background:#071528;border-color:#17375e;color:#c6d6ec}
   html[data-tema="escuro"] .wa-simulate-reply,html[data-tema="escuro"] .wa-requirements summary{color:#63dc92}
   html[data-tema="escuro"] .wa-new-chat{color:#63dc92}
-  html[data-tema="escuro"] .wa-new-chat:hover{background:#071528;border-color:#17375e}
+  html[data-tema="escuro"] .wa-new-chat:hover{background:#43A047;border-color:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-page-state{background:#2a1e04;border-color:#4a3608;color:#f0c15c}
   html[data-tema="escuro"] .wa-filter{background:#040d1f;border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .wa-filter.on,html[data-tema="escuro"] .wa-conversation.on,
-  html[data-tema="escuro"] .wa-conversation:hover{background:#071a2e;border-color:#17375e;color:#eaf1fb}
-  html[data-tema="escuro"] .wa-avatar{background:#062a24;color:#63dc92}
-  html[data-tema="escuro"] .wa-demo-tag{background:#062a24;border-color:#0a3b30;color:#63dc92}
+  html[data-tema="escuro"] .wa-avatar,html[data-tema="escuro"] .wa-demo-tag,
+  html[data-tema="escuro"] .wa-quote-icon{background:#43A047;border-color:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-conversation:hover:not(.on){background:#071a2e;border-color:#17375e;color:#eaf1fb}
   html[data-tema="escuro"] .wa-thread-head{border-bottom-color:#17375e}
   html[data-tema="escuro"] .wa-message-list{background:#030a18}
   html[data-tema="escuro"] .wa-message{background:#071528;border-color:#17375e;color:#d2e0f2}
-  html[data-tema="escuro"] .wa-message.out{background:#062a24;border-color:#0a3b30;color:#eaf1fb}
+  html[data-tema="escuro"] .wa-message.out{background:#43A047;border-color:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-message-meta{color:#93a7c4}
   html[data-tema="escuro"] .wa-quote-card,html[data-tema="escuro"] .wa-config-state{
     background:#071528;border-color:#17375e
   }
   html[data-tema="escuro"] .wa-quote-copy strong{color:#eaf1fb}
   html[data-tema="escuro"] .wa-quote-copy span,html[data-tema="escuro"] .wa-config-state span{color:#93a7c4}
-  html[data-tema="escuro"] .wa-quote-icon{background:#062a24;color:#63dc92}
   html[data-tema="escuro"] .wa-config-state strong{color:#f0c15c}
   html[data-tema="escuro"] .wa-config-field span,html[data-tema="escuro"] .wa-config-foot strong{color:#c6d6ec}
   html[data-tema="escuro"] .wa-api-layout .wa-config-field input{background:#fff;border-color:#d8dedb;color:#65716b;-webkit-text-fill-color:#65716b}
   html[data-tema="escuro"] .wa-api-layout .wa-config-field input:disabled::placeholder{color:#85918b;-webkit-text-fill-color:#85918b}
   html[data-tema="escuro"] .wa-message-list .wa-empty{color:#93a7c4}
+  html[data-tema="escuro"] .wa-attach-toggle{background:#071528;border-color:#17375e;color:#c6d6ec}
+  html[data-tema="escuro"] .wa-attach-toggle:hover,html[data-tema="escuro"] .wa-attach-toggle[aria-expanded="true"]{background:#43A047;border-color:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-attach-menu{background:#040d1f;border-color:#17375e;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+  html[data-tema="escuro"] .wa-attach-option{color:#c6d6ec}
+  html[data-tema="escuro"] .wa-attach-option:hover,html[data-tema="escuro"] .wa-attach-option:focus-visible{background:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-file-card{background:#071528;border-color:#17375e;color:#d2e0f2}
+  html[data-tema="escuro"] .wa-file-icon{background:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-quote-option{border-color:#17375e;color:#c6d6ec}
+  html[data-tema="escuro"] .wa-quote-option:hover,html[data-tema="escuro"] .wa-quote-option:focus-visible{background:#43A047;border-color:#43A047;color:#fff}
+  html[data-tema="escuro"] .wa-quote-option-copy strong{color:#eaf1fb}
+  html[data-tema="escuro"] .wa-quote-option-copy span{color:#93a7c4}
+  html[data-tema="escuro"] .wa-quote-empty{border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
     .wa-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}
@@ -1232,14 +1279,11 @@
   @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
     .wa-page-head{align-items:flex-start}
     .wa-page-state{margin-left:auto}
-    .wa-demo-banner{align-items:flex-start;flex-wrap:wrap}
-    .wa-demo-reset{margin-left:38px}
     #pg-whatsapp .wa-grid{grid-template-columns:minmax(0,1fr)}
     #pg-whatsapp .wa-thread{display:none}
     #pg-whatsapp .wa-conversation-list{max-height:min(58dvh,520px)}
     #pg-whatsapp.wa-mobile-thread-open .page-head,
     #pg-whatsapp.wa-mobile-thread-open .wa-page-head,
-    #pg-whatsapp.wa-mobile-thread-open .wa-demo-banner{display:none}
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>[aria-label="Lista de conversas"]{display:none}
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>.wa-thread{
       display:flex;min-height:calc(100dvh - 180px)
@@ -1256,8 +1300,8 @@
     .wa-page-icon{width:34px;height:34px}
     .wa-page-title h2{font-size:15px}
     .wa-page-state{font-size:9px;padding:5px 7px}
-    .wa-compose{align-items:stretch;flex-direction:column}
-    .wa-compose .btn{width:100%}
+    .wa-attach-toggle{width:36px}
+    .wa-compose .btn{width:auto;padding:0 9px}
   }
 
   /* ==========================================================
@@ -3324,15 +3368,6 @@ setTimeout(function(){
           <span class="wa-page-state"><i aria-hidden="true"></i>API n&#227;o ligada</span>
         </div>
 
-        <div class="wa-demo-banner" role="status" aria-live="polite">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          <div class="wa-demo-copy">
-            <strong>Demonstra&#231;&#227;o local</strong>
-            Conversas fict&#237;cias para experimentar o ecr&#227;. As mensagens ficam neste dispositivo e n&#227;o s&#227;o enviadas pelo WhatsApp.
-          </div>
-          <button type="button" class="wa-demo-reset" id="waDemoReset">Repor demonstra&#231;&#227;o</button>
-        </div>
-
         <div class="wa-grid">
           <aside class="wa-panel" aria-label="Lista de conversas">
             <div class="wa-panel-head">
@@ -3369,10 +3404,32 @@ setTimeout(function(){
             </div>
             <form class="wa-compose" id="waComposer">
               <label class="hidden" for="waComposerInput">Mensagem de demonstra&#231;&#227;o</label>
+              <div class="wa-attach-wrap">
+                <button type="button" class="wa-attach-toggle" id="waAttachToggle" aria-label="Anexar" title="Anexar"
+                  aria-controls="waAttachMenu" aria-haspopup="menu" aria-expanded="false">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.9 8.9a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2L9.9 17.4a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg>
+                </button>
+                <div class="wa-attach-menu" id="waAttachMenu" role="menu" hidden>
+                  <button type="button" class="wa-attach-option" data-wa-attach="orcamento" role="menuitem">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/><path d="M8 12h8M8 16h6"/></svg>
+                    <span>Or&#231;amento</span>
+                  </button>
+                  <button type="button" class="wa-attach-option" data-wa-attach="ficheiros" role="menuitem">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+                    <span>Ficheiros</span>
+                  </button>
+                  <button type="button" class="wa-attach-option" data-wa-attach="galeria" role="menuitem">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span>Galeria</span>
+                  </button>
+                </div>
+              </div>
+              <input class="hidden" type="file" id="waFilePicker" multiple>
+              <input class="hidden" type="file" id="waGalleryPicker" accept="image/*" multiple>
               <textarea class="inp" id="waComposerInput" rows="1" maxlength="1000" placeholder="Escreva uma mensagem de demonstra&#231;&#227;o..." aria-label="Escreva uma mensagem de demonstra&#231;&#227;o"></textarea>
               <button type="submit" class="btn">Simular envio</button>
             </form>
-            <p class="wa-compose-note" id="waDemoStatus">Enviar adiciona uma mensagem fict&#237;cia &#224; conversa; n&#227;o contacta o cliente.</p>
+            <p class="wa-compose-note" id="waDemoStatus">Mensagens e anexos ficam nesta conversa local; nada &#233; enviado ao WhatsApp.</p>
           </section>
 
         </div>
@@ -3539,6 +3596,28 @@ setTimeout(function(){
       <button type="submit" class="btn" id="btnCriarWaContacto">Criar contacto</button>
     </div>
   </form>
+</div>
+
+<!-- ================= MODAL: ESCOLHER ORÇAMENTO PARA O CHAT ================= -->
+<div class="ov" id="mWaBudgetPicker">
+  <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="ttWaBudgetPicker">
+    <div class="head">
+      <div class="ic" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/><path d="M8 12h8M8 16h6"/></svg>
+      </div>
+      <div><h3 id="ttWaBudgetPicker">Escolher orçamento</h3><div class="sub">Selecione o orçamento a anexar à conversa.</div></div>
+      <button type="button" class="x" data-close="mWaBudgetPicker" aria-label="Fechar">&#215;</button>
+    </div>
+    <div class="body">
+      <p class="wa-quote-note">O orçamento será adicionado à conversa local como anexo de demonstração.</p>
+      <div class="wa-quote-list" id="waQuoteList">
+        <div class="wa-empty">A carregar orçamentos...</div>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close="mWaBudgetPicker">Cancelar</button>
+    </div>
+  </div>
 </div>
 
 <!-- ================= PAINEL: LEMBRETE DE CLIENTE ================= -->
@@ -5522,11 +5601,17 @@ function ir(page){
 
 /* WhatsApp Business — caixa de demonstração local, sem chamadas à Meta */
 const WA_DEMO_STORAGE_KEY = 'vendacar_whatsapp_demo_v1';
+const WA_FILE_DB_PREFIX = 'wa-chat-file:';
+const WA_FILE_MAX_BYTES = 10 * 1024 * 1024;
+const WA_FILE_MAX_BATCH = 5;
 let waDemoConversas = [];
 let waDemoAtivaId = '';
 let waDemoFiltro = 'todas';
 let waDemoPesquisa = '';
 let waDemoCarregada = false;
+let waThreadRenderRevision = 0;
+const waAnexosEmMemoria = new Map();
+const waAnexosURLs = new Map();
 
 function waDadosDemoIniciais(){
   const agora = Date.now(), haMin = n => agora - n * 60000;
@@ -5568,20 +5653,78 @@ function waNormalizarDemo(lista){
     telefone:String(c.telefone || '').slice(0,40),
     carro:String(c.carro || '').slice(0,120),
     naoLidas:Math.max(0,Math.min(99,Number(c.naoLidas) || 0)),
-    mensagens:(Array.isArray(c.mensagens) ? c.mensagens : []).filter(m => m && typeof m === 'object').slice(-100).map((m,i) => ({
-      id:String(m.id || ('msg-' + i)).slice(0,100),
-      direcao:m.direcao === 'out' ? 'out' : 'in',
-      tipo:m.tipo === 'orcamento' ? 'orcamento' : 'texto',
-      texto:String(m.texto || '').slice(0,1000),
-      titulo:String(m.titulo || '').slice(0,160),
-      resumo:String(m.resumo || '').slice(0,240),
-      ts:Number(m.ts) || Date.now()
-    }))
+    mensagens:(Array.isArray(c.mensagens) ? c.mensagens : []).filter(m => m && typeof m === 'object').slice(-100).map((m,i) => {
+      const anexoValido = m.anexo && typeof m.anexo === 'object' && m.anexo.id;
+      const tipo = m.tipo === 'orcamento' ? 'orcamento' : m.tipo === 'anexo' && anexoValido ? 'anexo' : 'texto';
+      const anexo = tipo === 'anexo' ? {
+        id:String(m.anexo.id || '').slice(0,120),
+        categoria:m.anexo.categoria === 'galeria' ? 'galeria' : 'ficheiro',
+        nome:String(m.anexo.nome || 'Anexo').slice(0,180),
+        mime:String(m.anexo.mime || 'application/octet-stream').slice(0,120),
+        tamanho:Math.max(0,Math.min(20 * 1024 * 1024,Number(m.anexo.tamanho) || 0))
+      } : null;
+      return {
+        id:String(m.id || ('msg-' + i)).slice(0,100),
+        direcao:m.direcao === 'out' ? 'out' : 'in',
+        tipo:tipo,
+        texto:String(m.texto || '').slice(0,1000),
+        titulo:String(m.titulo || '').slice(0,160),
+        resumo:String(m.resumo || '').slice(0,240),
+        anexo:anexo,
+        ts:Number(m.ts) || Date.now()
+      };
+    })
   }));
 }
 
 function waGuardarDemo(){
   return lsSet(WA_DEMO_STORAGE_KEY, JSON.stringify(waDemoConversas));
+}
+
+function waGuardarBlobAnexo(id, ficheiro){
+  waAnexosEmMemoria.set(id, ficheiro);
+  return abrirFotoDB().then(db => new Promise(resolve => {
+    let tx;
+    try{
+      tx = db.transaction(COFRE_STORE, 'readwrite');
+      tx.objectStore(COFRE_STORE).put(ficheiro, WA_FILE_DB_PREFIX + id);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+      tx.onabort = () => resolve(false);
+    }catch(e){ resolve(false); }
+  })).then(guardado => {
+    if (guardado) waAnexosEmMemoria.delete(id);
+    return guardado;
+  }).catch(() => false);
+}
+
+function waLerBlobAnexo(id){
+  if (waAnexosEmMemoria.has(id)) return Promise.resolve(waAnexosEmMemoria.get(id));
+  return abrirFotoDB().then(db => new Promise(resolve => {
+    let pedido;
+    try{
+      pedido = db.transaction(COFRE_STORE, 'readonly').objectStore(COFRE_STORE).get(WA_FILE_DB_PREFIX + id);
+      pedido.onsuccess = () => resolve(pedido.result || null);
+      pedido.onerror = () => resolve(null);
+    }catch(e){ resolve(null); }
+  })).catch(() => null);
+}
+
+function waObterUrlAnexo(id){
+  if (waAnexosURLs.has(id)) return Promise.resolve(waAnexosURLs.get(id));
+  return waLerBlobAnexo(id).then(blob => {
+    if (!blob) return '';
+    const url = URL.createObjectURL(blob);
+    waAnexosURLs.set(id, url);
+    return url;
+  }).catch(() => '');
+}
+
+function waTamanhoFicheiro(bytes){
+  const tamanho = Math.max(0, Number(bytes) || 0);
+  if (!tamanho) return '0 KB';
+  if (tamanho < 1024 * 1024) return Math.max(1, Math.round(tamanho / 1024)) + ' KB';
+  return (tamanho / (1024 * 1024)).toFixed(tamanho < 10 * 1024 * 1024 ? 1 : 0) + ' MB';
 }
 
 function waCarregarDemo(){
@@ -5664,7 +5807,11 @@ function waRenderLista(){
   lista.innerHTML = visiveis.map(c => {
     const ultima = waUltimaMensagem(c);
     const resumo = ultima
-      ? (ultima.tipo === 'orcamento' ? waEscape(textoUI('Orçamento')) + ': ' + waEscape(textoUI(ultima.titulo)) : waEscape(textoUI(ultima.texto)))
+      ? (ultima.tipo === 'orcamento'
+        ? waEscape(textoUI('Orçamento')) + ': ' + waEscape(textoUI(ultima.titulo))
+        : ultima.tipo === 'anexo'
+          ? waEscape(textoUI('Anexo')) + ': ' + waEscape(ultima.anexo ? ultima.anexo.nome : ultima.texto)
+          : waEscape(textoUI(ultima.texto)))
       : waEscape(textoUI('Sem mensagens'));
     const ativa = c.id === waDemoAtivaId;
     return '<button type="button" class="wa-conversation' + (ativa ? ' on' : '') +
@@ -5679,10 +5826,48 @@ function waRenderLista(){
   }).join('');
 }
 
+function waHtmlAnexo(anexo){
+  const ficheiro = anexo || {};
+  const id = waEscape(ficheiro.id || '');
+  const nome = waEscape(ficheiro.nome || textoUI('Anexo'));
+  const eImagem = /^image\//i.test(String(ficheiro.mime || ''));
+  const categoria = ficheiro.categoria === 'galeria' ? 'Galeria' : 'Ficheiro';
+  const preview = eImagem
+    ? '<img class="wa-file-preview" data-wa-file-preview="' + id + '" alt="' + nome + '" hidden>'
+    : '';
+  const iconeFicheiro =
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>';
+  const iconeTransferir =
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>';
+  return '<div class="wa-file-card">' + preview +
+    '<div class="wa-file-card-row"><span class="wa-file-icon" data-wa-file-icon>' + iconeFicheiro + '</span>' +
+    '<span class="wa-file-copy"><strong>' + nome + '</strong><span>' +
+    waEscape(textoUI(categoria)) + ' · ' + waTamanhoFicheiro(ficheiro.tamanho) + '</span></span>' +
+    '<button type="button" class="wa-file-open" data-wa-file-open="' + id + '" aria-label="' +
+      waEscape(textoUI('Transferir anexo')) + '" title="' + waEscape(textoUI('Transferir anexo')) + '">' +
+      iconeTransferir + '</button></div></div>';
+}
+
+function waHidratarPreviewsAnexos(revisao){
+  const imagens = Array.from(document.querySelectorAll('#waMessageList [data-wa-file-preview]'));
+  imagens.forEach(img => {
+    const id = img.dataset.waFilePreview;
+    waObterUrlAnexo(id).then(url => {
+      if (!url || revisao !== waThreadRenderRevision || !img.isConnected) return;
+      img.src = url;
+      img.hidden = false;
+      const cartao = img.closest('.wa-file-card');
+      const icone = cartao ? cartao.querySelector('[data-wa-file-icon]') : null;
+      if (icone) icone.hidden = true;
+    });
+  });
+}
+
 function waRenderThread(){
   const cabecalho = document.getElementById('waThreadHeader');
   const mensagens = document.getElementById('waMessageList');
   if (!cabecalho || !mensagens) return;
+  const revisao = ++waThreadRenderRevision;
   const conversa = waDemoConversas.find(c => c.id === waDemoAtivaId);
   if (!conversa){
     cabecalho.innerHTML = '<div class="wa-empty">' + waEscape(textoUI('Escolha uma conversa para a pré-visualizar.')) + '</div>';
@@ -5704,7 +5889,9 @@ function waRenderThread(){
 
   mensagens.innerHTML = conversa.mensagens.map(m => {
     const classe = m.direcao === 'out' ? ' out' : '';
-    const conteudo = m.tipo === 'orcamento'
+    const conteudo = m.tipo === 'anexo'
+      ? waHtmlAnexo(m.anexo)
+      : m.tipo === 'orcamento'
       ? '<div class="wa-quote-card"><span class="wa-quote-icon" aria-hidden="true">' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6zM15 2v5h5M9 12h8M9 16h8"/></svg></span>' +
         '<span class="wa-quote-copy"><strong>' + waEscape(textoUI(m.titulo)) + '</strong><span>' + waEscape(textoUI(m.resumo)) + '</span></span></div>' +
@@ -5714,6 +5901,7 @@ function waRenderThread(){
       '<span class="wa-message-meta">' + waHora(m.ts) + ' &#183; ' + waEscape(textoUI('Demonstração')) + '</span></div>';
   }).join('') || '<div class="wa-empty">' + waEscape(textoUI('Ainda não há mensagens nesta conversa.')) + '</div>';
   mensagens.scrollTop = mensagens.scrollHeight;
+  waHidratarPreviewsAnexos(revisao);
 }
 
 function renderWhatsAppDemo(){
@@ -5754,8 +5942,8 @@ function waAbrirConversa(id){
   if (pagina) pagina.classList.add('wa-mobile-thread-open');
 }
 
-function waAdicionarMensagem(direcao,texto,extra){
-  const conversa = waDemoConversas.find(c => c.id === waDemoAtivaId);
+function waAdicionarMensagem(direcao,texto,extra,conversaId){
+  const conversa = waDemoConversas.find(c => c.id === (conversaId || waDemoAtivaId));
   if (!conversa) return false;
   const mensagem = Object.assign({
     id:'demo-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7),
@@ -5767,15 +5955,146 @@ function waAdicionarMensagem(direcao,texto,extra){
   conversa.naoLidas = 0;
   waGuardarDemo();
   waRenderLista();
-  waRenderThread();
+  if (conversa.id === waDemoAtivaId) waRenderThread();
   return true;
+}
+
+function waFecharMenuAnexos(){
+  const menu = document.getElementById('waAttachMenu');
+  const botao = document.getElementById('waAttachToggle');
+  if (menu) menu.hidden = true;
+  if (botao) botao.setAttribute('aria-expanded','false');
+}
+
+function waRenderSeletorOrcamentos(){
+  const lista = document.getElementById('waQuoteList');
+  if (!lista) return;
+  const orcamentos = (Array.isArray(ORCAMENTOS) ? ORCAMENTOS.slice() : [])
+    .sort((a,b) => (Number(b.data) || 0) - (Number(a.data) || 0));
+  if (!orcamentos.length){
+    lista.innerHTML = '<div class="wa-quote-empty">' + waEscape(textoUI('Não há orçamentos disponíveis para anexar.')) + '</div>';
+    return;
+  }
+  lista.innerHTML = orcamentos.map(o =>
+    '<button type="button" class="wa-quote-option" data-wa-quote-id="' + waEscape(o.id) + '">' +
+      '<span class="wa-quote-option-copy"><strong>' + waEscape(nomeDoCarro(o)) + '</strong>' +
+      '<span>' + waEscape(textoUI('Cliente')) + ': ' + waEscape(o.nome || '') + ' · ' + waEscape(o.estado || '') + '</span></span>' +
+      '<span class="wa-quote-option-total">' + waEscape(fmt(totalOrc(o))) + '</span>' +
+    '</button>'
+  ).join('');
+}
+
+function waAbrirSeletorOrcamentos(){
+  waFecharMenuAnexos();
+  waRenderSeletorOrcamentos();
+  const modal = document.getElementById('mWaBudgetPicker');
+  if (modal){ modal.classList.add('open'); reiniciarScroll(modal); }
+}
+
+function waAnexarOrcamento(id){
+  const orcamento = ORCAMENTOS.find(o => String(o.id) === String(id));
+  if (!orcamento) return;
+  const mensagem = 'Orçamento anexado à conversa.';
+  const adicionado = waAdicionarMensagem('out', mensagem, {
+    tipo:'orcamento',
+    titulo:nomeDoCarro(orcamento),
+    resumo:'Total com IVA: ' + fmt(totalOrc(orcamento))
+  });
+  document.getElementById('mWaBudgetPicker').classList.remove('open');
+  if (adicionado) toast(textoUI(mensagem));
+}
+
+function waIdFicheiroNovo(){
+  let id;
+  do{
+    id = 'wa-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,9);
+  }while(waAnexosURLs.has(id) || waAnexosEmMemoria.has(id));
+  return id;
+}
+
+async function waAnexarFicheiros(ficheiros,categoria){
+  const conversaId = waDemoAtivaId;
+  if (!waDemoConversas.some(c => c.id === conversaId)) return;
+  const lista = Array.from(ficheiros || []);
+  if (!lista.length) return;
+  if (lista.length > WA_FILE_MAX_BATCH){
+    toast(textoUI('Seleccione até 5 ficheiros de cada vez.'));
+    return;
+  }
+  let anexados = 0, falhasTamanho = 0, apenasSessao = 0;
+  for (const ficheiro of lista){
+    if (ficheiro.size > WA_FILE_MAX_BYTES){ falhasTamanho++; continue; }
+    const id = waIdFicheiroNovo();
+    const guardado = await waGuardarBlobAnexo(id, ficheiro);
+    const anexo = {
+      id:id,
+      categoria:categoria === 'galeria' ? 'galeria' : 'ficheiro',
+      nome:String(ficheiro.name || 'Anexo').slice(0,180),
+      mime:String(ficheiro.type || 'application/octet-stream').slice(0,120),
+      tamanho:Number(ficheiro.size) || 0
+    };
+    const ok = waAdicionarMensagem('out', anexo.nome, { tipo:'anexo', anexo:anexo }, conversaId);
+    if (ok){ anexados++; if (!guardado) apenasSessao++; }
+  }
+  if (anexados) toast(textoUI(apenasSessao ? 'Anexos disponíveis apenas nesta sessão.' : 'Anexos adicionados à conversa.'));
+  if (falhasTamanho) toast(textoUI('Ficheiros acima de 10 MB foram ignorados.'));
+}
+
+function waMetaAnexo(id){
+  for (const conversa of waDemoConversas){
+    const mensagem = conversa.mensagens.find(m => m.tipo === 'anexo' && m.anexo && m.anexo.id === id);
+    if (mensagem) return mensagem.anexo;
+  }
+  return null;
+}
+
+async function waAbrirFicheiroAnexado(id){
+  const anexo = waMetaAnexo(id);
+  const blob = await waLerBlobAnexo(id);
+  if (!anexo || !blob){
+    toast(textoUI('Ficheiro indisponível neste dispositivo.'));
+    return;
+  }
+  const url = await waObterUrlAnexo(id);
+  if (!url) return;
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = anexo.nome || 'anexo';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
 const waPagina = document.getElementById('pg-whatsapp');
 if (waPagina){
   waPagina.addEventListener('click', e => {
+    if (!e.target.closest('.wa-attach-wrap')) waFecharMenuAnexos();
     if (e.target.closest('#waAddContact')){
       waAbrirModalContacto();
+      return;
+    }
+    if (e.target.closest('#waAttachToggle')){
+      const menu = document.getElementById('waAttachMenu');
+      const botao = document.getElementById('waAttachToggle');
+      const abrir = !!menu && menu.hidden;
+      if (menu) menu.hidden = !abrir;
+      if (botao) botao.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      return;
+    }
+    const acaoAnexo = e.target.closest('[data-wa-attach]');
+    if (acaoAnexo){
+      const tipoAnexo = acaoAnexo.dataset.waAttach;
+      waFecharMenuAnexos();
+      if (tipoAnexo === 'orcamento') waAbrirSeletorOrcamentos();
+      else{
+        const seletor = document.getElementById(tipoAnexo === 'galeria' ? 'waGalleryPicker' : 'waFilePicker');
+        if (seletor) seletor.click();
+      }
+      return;
+    }
+    const abrirAnexo = e.target.closest('[data-wa-file-open]');
+    if (abrirAnexo){
+      waAbrirFicheiroAnexado(abrirAnexo.dataset.waFileOpen);
       return;
     }
     if (e.target.closest('[data-wa-back]')){
@@ -5802,18 +6121,6 @@ if (waPagina){
         toast(textoUI('Resposta simulada adicionada. Nada foi enviado à Meta.'));
       return;
     }
-    if (e.target.closest('#waDemoReset')){
-      waDemoConversas = waDadosDemoIniciais();
-      waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
-      waDemoFiltro = 'todas';
-      waDemoPesquisa = '';
-      const pesquisa = document.getElementById('waSearch');
-      if (pesquisa) pesquisa.value = '';
-      waGuardarDemo();
-      waRenderLista();
-      waRenderThread();
-      toast(textoUI('Demonstração reposta neste dispositivo.'));
-    }
   });
   const pesquisa = document.getElementById('waSearch');
   if (pesquisa) pesquisa.addEventListener('input', () => {
@@ -5830,6 +6137,18 @@ if (waPagina){
       campo.value = '';
       toast(textoUI('Mensagem simulada. Não foi enviada pelo WhatsApp.'));
     }
+  });
+  const ficheiroPicker = document.getElementById('waFilePicker');
+  const galeriaPicker = document.getElementById('waGalleryPicker');
+  if (ficheiroPicker) ficheiroPicker.addEventListener('change', async () => {
+    const ficheiros = Array.from(ficheiroPicker.files || []);
+    ficheiroPicker.value = '';
+    await waAnexarFicheiros(ficheiros, 'ficheiro');
+  });
+  if (galeriaPicker) galeriaPicker.addEventListener('change', async () => {
+    const ficheiros = Array.from(galeriaPicker.files || []);
+    galeriaPicker.value = '';
+    await waAnexarFicheiros(ficheiros, 'galeria');
   });
   const formNovoContacto = document.getElementById('formWaNovoContacto');
   const campoNovoContactoTelefone = document.getElementById('waNovoContactoTelefone');
@@ -5888,6 +6207,11 @@ if (waPagina){
     toast(textoUI(guardado ? 'Contacto adicionado ao Chat.' : 'Contacto adicionado nesta sessão, mas não guardado no dispositivo.'));
   });
 }
+const waBudgetPicker = document.getElementById('mWaBudgetPicker');
+if (waBudgetPicker) waBudgetPicker.addEventListener('click', e => {
+  const orcamento = e.target.closest('[data-wa-quote-id]');
+  if (orcamento) waAnexarOrcamento(orcamento.dataset.waQuoteId);
+});
 
 /* "toque" no \u00EDcone: anima\u00E7\u00E3o curta de confirma\u00E7\u00E3o */
 function tocarIcone(el){
@@ -10250,7 +10574,25 @@ Object.assign(T.en, {
   "Demonstração":"Demo",
   "Resposta simulada adicionada. Nada foi enviado à Meta.":"Simulated reply added. Nothing was sent to Meta.",
   "Demonstração reposta neste dispositivo.":"Demo reset on this device.",
-  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulated message. It was not sent through WhatsApp."
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulated message. It was not sent through WhatsApp.",
+  "Anexar":"Attach",
+  "Ficheiros":"Files",
+  "Galeria":"Gallery",
+  "Imagem":"Image",
+  "Ficheiro":"File",
+  "Anexo":"Attachment",
+  "Transferir anexo":"Download attachment",
+  "Escolher orçamento":"Choose a quote",
+  "Selecione o orçamento a anexar à conversa.":"Select a quote to attach to this conversation.",
+  "O orçamento será adicionado à conversa local como anexo de demonstração.":"The quote will be added to this local conversation as a demo attachment.",
+  "Não há orçamentos disponíveis para anexar.":"No quotes are available to attach.",
+  "Orçamento anexado à conversa.":"Quote attached to the conversation.",
+  "Anexos adicionados à conversa.":"Attachments added to the conversation.",
+  "Anexos disponíveis apenas nesta sessão.":"Attachments are available for this session only.",
+  "Seleccione até 5 ficheiros de cada vez.":"Select up to 5 files at a time.",
+  "Ficheiros acima de 10 MB foram ignorados.":"Files larger than 10 MB were skipped.",
+  "Ficheiro indisponível neste dispositivo.":"File unavailable on this device.",
+  "Mensagens e anexos ficam nesta conversa local; nada é enviado ao WhatsApp.":"Messages and attachments stay in this local conversation; nothing is sent to WhatsApp."
 });
 Object.assign(T.fr, {
   "Integração WhatsApp Business":"Intégration WhatsApp Business",
@@ -10326,7 +10668,25 @@ Object.assign(T.fr, {
   "Demonstração":"Démo",
   "Resposta simulada adicionada. Nada foi enviado à Meta.":"Réponse simulée ajoutée. Rien n’a été envoyé à Meta.",
   "Demonstração reposta neste dispositivo.":"Démo réinitialisée sur cet appareil.",
-  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Message simulé. Il n’a pas été envoyé par WhatsApp."
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Message simulé. Il n’a pas été envoyé par WhatsApp.",
+  "Anexar":"Joindre",
+  "Ficheiros":"Fichiers",
+  "Galeria":"Galerie",
+  "Imagem":"Image",
+  "Ficheiro":"Fichier",
+  "Anexo":"Pièce jointe",
+  "Transferir anexo":"Télécharger la pièce jointe",
+  "Escolher orçamento":"Choisir un devis",
+  "Selecione o orçamento a anexar à conversa.":"Sélectionnez un devis à joindre à cette conversation.",
+  "O orçamento será adicionado à conversa local como anexo de demonstração.":"Le devis sera ajouté à cette conversation locale comme pièce jointe de démonstration.",
+  "Não há orçamentos disponíveis para anexar.":"Aucun devis disponible à joindre.",
+  "Orçamento anexado à conversa.":"Devis joint à la conversation.",
+  "Anexos adicionados à conversa.":"Pièces jointes ajoutées à la conversation.",
+  "Anexos disponíveis apenas nesta sessão.":"Pièces jointes disponibles uniquement pour cette session.",
+  "Seleccione até 5 ficheiros de cada vez.":"Sélectionnez jusqu’à 5 fichiers à la fois.",
+  "Ficheiros acima de 10 MB foram ignorados.":"Les fichiers de plus de 10 Mo ont été ignorés.",
+  "Ficheiro indisponível neste dispositivo.":"Fichier indisponible sur cet appareil.",
+  "Mensagens e anexos ficam nesta conversa local; nada é enviado ao WhatsApp.":"Les messages et pièces jointes restent dans cette conversation locale ; rien n’est envoyé à WhatsApp."
 });
 Object.assign(T.de, {
   "Integração WhatsApp Business":"WhatsApp-Business-Integration",
@@ -10402,7 +10762,25 @@ Object.assign(T.de, {
   "Demonstração":"Demo",
   "Resposta simulada adicionada. Nada foi enviado à Meta.":"Simulierte Antwort hinzugefügt. Es wurde nichts an Meta gesendet.",
   "Demonstração reposta neste dispositivo.":"Demo auf diesem Gerät zurückgesetzt.",
-  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulierte Nachricht. Sie wurde nicht über WhatsApp gesendet."
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"Simulierte Nachricht. Sie wurde nicht über WhatsApp gesendet.",
+  "Anexar":"Anhängen",
+  "Ficheiros":"Dateien",
+  "Galeria":"Galerie",
+  "Imagem":"Bild",
+  "Ficheiro":"Datei",
+  "Anexo":"Anhang",
+  "Transferir anexo":"Anhang herunterladen",
+  "Escolher orçamento":"Angebot auswählen",
+  "Selecione o orçamento a anexar à conversa.":"Wählen Sie ein Angebot zum Anhängen an diese Unterhaltung.",
+  "O orçamento será adicionado à conversa local como anexo de demonstração.":"Das Angebot wird dieser lokalen Unterhaltung als Demo-Anhang hinzugefügt.",
+  "Não há orçamentos disponíveis para anexar.":"Keine Angebote zum Anhängen verfügbar.",
+  "Orçamento anexado à conversa.":"Angebot an die Unterhaltung angehängt.",
+  "Anexos adicionados à conversa.":"Anhänge zur Unterhaltung hinzugefügt.",
+  "Anexos disponíveis apenas nesta sessão.":"Anhänge sind nur in dieser Sitzung verfügbar.",
+  "Seleccione até 5 ficheiros de cada vez.":"Wählen Sie höchstens 5 Dateien gleichzeitig aus.",
+  "Ficheiros acima de 10 MB foram ignorados.":"Dateien über 10 MB wurden übersprungen.",
+  "Ficheiro indisponível neste dispositivo.":"Datei auf diesem Gerät nicht verfügbar.",
+  "Mensagens e anexos ficam nesta conversa local; nada é enviado ao WhatsApp.":"Nachrichten und Anhänge bleiben in dieser lokalen Unterhaltung; es wird nichts an WhatsApp gesendet."
 });
 Object.assign(T.zh, {
   "Integração WhatsApp Business":"WhatsApp Business 集成",
@@ -10478,7 +10856,25 @@ Object.assign(T.zh, {
   "Demonstração":"演示",
   "Resposta simulada adicionada. Nada foi enviado à Meta.":"已添加模拟回复。没有向 Meta 发送任何内容。",
   "Demonstração reposta neste dispositivo.":"已在此设备上重置演示。",
-  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"模拟消息。未通过 WhatsApp 发送。"
+  "Mensagem simulada. Não foi enviada pelo WhatsApp.":"模拟消息。未通过 WhatsApp 发送。",
+  "Anexar":"添加附件",
+  "Ficheiros":"文件",
+  "Galeria":"图库",
+  "Imagem":"图片",
+  "Ficheiro":"文件",
+  "Anexo":"附件",
+  "Transferir anexo":"下载附件",
+  "Escolher orçamento":"选择报价单",
+  "Selecione o orçamento a anexar à conversa.":"选择要附加到此对话的报价单。",
+  "O orçamento será adicionado à conversa local como anexo de demonstração.":"报价单将作为演示附件添加到本地对话。",
+  "Não há orçamentos disponíveis para anexar.":"没有可附加的报价单。",
+  "Orçamento anexado à conversa.":"报价单已附加到对话。",
+  "Anexos adicionados à conversa.":"附件已添加到对话。",
+  "Anexos disponíveis apenas nesta sessão.":"附件仅在本次会话中可用。",
+  "Seleccione até 5 ficheiros de cada vez.":"每次最多选择 5 个文件。",
+  "Ficheiros acima de 10 MB foram ignorados.":"已跳过大于 10 MB 的文件。",
+  "Ficheiro indisponível neste dispositivo.":"此设备上无法使用该文件。",
+  "Mensagens e anexos ficam nesta conversa local; nada é enviado ao WhatsApp.":"消息和附件保留在本地对话中，不会发送到 WhatsApp。"
 });
 
 /* R136: contagem dinâmica de avisos de lembretes, traduzida por idioma. */
