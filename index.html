@@ -1952,6 +1952,9 @@
     .orc-top img.orc-foto{aspect-ratio:auto;height:200px;object-fit:cover}
   }
 
+  @media (max-width:460px){
+    .status-ligacao-texto{display:none}
+  }
   /* telemovel estreito (ate 400 px) */
   @media (max-width:400px){
     /* R128: icone + texto dos botoes de envio sempre dentro do botao */
@@ -1961,6 +1964,7 @@
     .bar{padding:0 8px;gap:4px}
     .brand{padding:0 6px 0 10px}
     .bar-tit h1{font-size:13px}
+    .who .oi{display:none}
     .status-ligacao{gap:4px;font-size:10px}
     .status-ligacao-visual{width:14px;height:14px;flex-basis:14px}
     .status-ligacao .vneg-timer-dot{top:3px;left:3px}
@@ -1972,6 +1976,10 @@
     .funil-top h3{font-size:13px}
     .etapa .l{font-size:10px}
     .etapa .n{font-size:16px}
+  }
+
+  @media (max-width:380px){
+    .bar-tit h1{font-size:12px}
   }
 
   /* barra de titulos das tabelas: em ecras estreitos liberta-se a coluna
@@ -1986,8 +1994,7 @@
   @media (max-width:340px){
     .brand .logo{height:20px;max-width:70px}
     .bar-tit h1{font-size:12px}
-    .status-ligacao-texto{display:none}
-    .who .oi{max-width:62px;font-size:8px}
+    .bar-acoes{gap:3px}
     .funil-grid{grid-template-columns:1fr}
     .etapa .l{min-height:0}
     .cars{grid-template-columns:1fr}
