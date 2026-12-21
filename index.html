@@ -247,32 +247,13 @@
     color:#168b55;font-size:12px;font-weight:800;letter-spacing:.4px;line-height:1;white-space:nowrap;
   }
   .status-ligacao-visual{position:relative;display:block;width:16px;height:16px;flex:0 0 16px}
-  .status-ligacao-halo{
-    position:absolute;inset:2px;border:2px solid currentColor;border-radius:50%;
-    opacity:0;transform:scale(.65);animation:statusLigacaoPulse 1s ease-in-out infinite;
+  .status-ligacao .vneg-timer-dot{
+    position:absolute;z-index:1;top:4px;left:4px;width:8px;height:8px;flex:0 0 8px;
   }
-  .status-ligacao-halo.atrasado{animation-delay:.4s}
-  .status-ligacao-fundo{
-    position:absolute;z-index:0;top:-10px;left:-10px;width:36px;height:36px;border-radius:50%;
-    background:radial-gradient(circle,var(--status-ligacao-aura) 0%,transparent 100%);
-  }
-  .status-ligacao-ponto{
-    position:absolute;z-index:2;top:4px;left:4px;width:8px;height:8px;border-radius:50%;
-    background:currentColor;
-  }
-  .status-ligacao[data-rede="on"]{--status-ligacao-aura:rgba(47,158,68,.24)}
-  .status-ligacao[data-rede="off"]{color:#d64545;--status-ligacao-aura:rgba(214,69,69,.2)}
-  .status-ligacao[data-rede="off"] .status-ligacao-halo{display:none;animation:none}
-  html[data-tema="escuro"] .status-ligacao[data-rede="on"]{color:#34d97a;--status-ligacao-aura:rgba(52,217,122,.26)}
-  html[data-tema="escuro"] .status-ligacao[data-rede="off"]{color:#f2726b;--status-ligacao-aura:rgba(242,114,107,.22)}
-  @keyframes statusLigacaoPulse{
-    0%{opacity:0;transform:scale(.65)}
-    18%{opacity:.42;transform:scale(.9)}
-    100%{opacity:0;transform:scale(1.9)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .status-ligacao-halo{animation:none;opacity:0}
-  }
+  .status-ligacao[data-rede="off"]{color:#d64545}
+  .status-ligacao[data-rede="off"] .vneg-timer-dot{color:currentColor;background:currentColor}
+  html[data-tema="escuro"] .status-ligacao[data-rede="on"]{color:#34d97a}
+  html[data-tema="escuro"] .status-ligacao[data-rede="off"]{color:#f2726b}
   /* aviso rapido (toast) */
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
@@ -1982,9 +1963,7 @@
     .bar-tit h1{font-size:13px}
     .status-ligacao{gap:4px;font-size:10px}
     .status-ligacao-visual{width:14px;height:14px;flex-basis:14px}
-    .status-ligacao-fundo{top:-11px;left:-11px}
-    .status-ligacao-halo{inset:1px}
-    .status-ligacao-ponto{top:3px;left:3px}
+    .status-ligacao .vneg-timer-dot{top:3px;left:3px}
     .who .av{width:28px;height:28px;font-size:10.5px}
     .who .oi{font-size:8.5px;max-width:84px}
     .bar-sep{height:20px}
@@ -2413,10 +2392,7 @@ setTimeout(function(){
       <!-- R113: o globo deixou de ser o indicador de rede e passou a abrir o menu de idiomas -->
       <div class="status-ligacao" id="statusLigacao" data-rede="on" role="status" aria-live="polite" aria-label="Ligação online">
         <span class="status-ligacao-visual" aria-hidden="true">
-          <span class="status-ligacao-halo"></span>
-          <span class="status-ligacao-halo atrasado"></span>
-          <span class="status-ligacao-fundo"></span>
-          <span class="status-ligacao-ponto"></span>
+          <span class="vneg-timer-dot"></span>
         </span>
         <span class="status-ligacao-texto" id="statusLigacaoTexto">ONLINE</span>
       </div>
