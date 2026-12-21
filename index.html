@@ -1127,13 +1127,16 @@
   .wa-thread{display:flex;flex-direction:column;min-height:540px}
   .wa-thread-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-2)}
   .wa-thread-head .wa-avatar{width:38px;height:38px}
+  .wa-mobile-back{display:none;width:36px;height:36px;align-items:center;justify-content:center;flex:0 0 auto;
+    border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}
+  .wa-mobile-back:hover{background:#f1f5f2}
   .wa-thread-contact{min-width:0;flex:1}
   .wa-thread-contact strong{display:block;overflow:hidden;color:var(--ink);font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
   .wa-thread-contact span{display:block;overflow:hidden;margin-top:2px;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
   .wa-demo-tag{padding:4px 7px;border:1px solid #d6e7da;border-radius:999px;background:#f4fbf5;
     color:#347c48;font-size:9px;font-weight:850;letter-spacing:.3px}
   .wa-message-list{display:flex;flex:1;flex-direction:column;gap:9px;min-height:255px;max-height:410px;
-    overflow:auto;padding:14px;background:#f7f9f8}
+    overflow:auto;padding:14px;background:#fff}
   .wa-message{max-width:82%;padding:9px 11px;border:1px solid #e3e9e5;border-radius:11px 11px 11px 3px;
     background:#fff;color:#3b4742;font-size:11.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
   .wa-message.out{align-self:flex-end;border-color:#cfe6d4;border-radius:11px 11px 3px 11px;background:#eaf6ed;color:#294b33}
@@ -1165,7 +1168,9 @@
   .wa-config-field{display:flex;flex-direction:column;gap:5px;min-width:0}
   .wa-config-field span{color:var(--ink-3);font-size:10px;font-weight:750;line-height:1.3}
   .wa-config-field input{height:36px;padding:0 10px;font-size:10.5px}
-  .wa-config-field input:disabled{opacity:1;background:#f5f7f6;color:#9aa7a1;cursor:not-allowed}
+  .wa-config-field input:disabled{opacity:1;background:#fff;color:#7e8a84;cursor:not-allowed}
+  .wa-api-layout .wa-config-field input{background:#fff}
+  .wa-api-layout .wa-config-field input:disabled::placeholder{color:#85918b;opacity:1}
   .wa-config-foot{margin:11px 0 0;padding:10px;border:1px solid #e7ece9;border-radius:9px;
     background:#f8faf9;color:var(--muted-2);font-size:10px;line-height:1.45}
   .wa-config-foot strong{color:var(--ink-3)}
@@ -1194,7 +1199,7 @@
   html[data-tema="escuro"] .wa-avatar{background:#062a24;color:#63dc92}
   html[data-tema="escuro"] .wa-demo-tag{background:#062a24;border-color:#0a3b30;color:#63dc92}
   html[data-tema="escuro"] .wa-thread-head{border-bottom-color:#17375e}
-  html[data-tema="escuro"] .wa-message-list{background:#030a18}
+  html[data-tema="escuro"] .wa-message-list{background:#fff}
   html[data-tema="escuro"] .wa-message{background:#071528;border-color:#17375e;color:#d2e0f2}
   html[data-tema="escuro"] .wa-message.out{background:#062a24;border-color:#0a3b30;color:#eaf1fb}
   html[data-tema="escuro"] .wa-message-meta{color:#93a7c4}
@@ -1206,20 +1211,31 @@
   html[data-tema="escuro"] .wa-quote-icon{background:#062a24;color:#63dc92}
   html[data-tema="escuro"] .wa-config-state strong{color:#f0c15c}
   html[data-tema="escuro"] .wa-config-field span,html[data-tema="escuro"] .wa-config-foot strong{color:#c6d6ec}
-  html[data-tema="escuro"] .wa-config-field input:disabled{background:#071528;border-color:#17375e;color:#7c90ae}
+  html[data-tema="escuro"] .wa-api-layout .wa-config-field input{background:#fff;border-color:#d8dedb;color:#65716b;-webkit-text-fill-color:#65716b}
+  html[data-tema="escuro"] .wa-api-layout .wa-config-field input:disabled::placeholder{color:#85918b;-webkit-text-fill-color:#85918b}
+  html[data-tema="escuro"] .wa-message-list .wa-empty{color:#526159}
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
     .wa-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}
   }
-  @media (max-width:680px){
+  @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
     .wa-page-head{align-items:flex-start}
     .wa-page-state{margin-left:auto}
     .wa-demo-banner{align-items:flex-start;flex-wrap:wrap}
     .wa-demo-reset{margin-left:38px}
-    .wa-grid{grid-template-columns:1fr}
-    .wa-conversation-list{max-height:250px}
-    .wa-thread{min-height:480px}
-    .wa-message-list{min-height:220px;max-height:330px}
+    #pg-whatsapp .wa-grid{grid-template-columns:minmax(0,1fr)}
+    #pg-whatsapp .wa-thread{display:none}
+    #pg-whatsapp .wa-conversation-list{max-height:min(58dvh,520px)}
+    #pg-whatsapp.wa-mobile-thread-open .page-head,
+    #pg-whatsapp.wa-mobile-thread-open .wa-page-head,
+    #pg-whatsapp.wa-mobile-thread-open .wa-demo-banner{display:none}
+    #pg-whatsapp.wa-mobile-thread-open .wa-grid>[aria-label="Lista de conversas"]{display:none}
+    #pg-whatsapp.wa-mobile-thread-open .wa-grid>.wa-thread{
+      display:flex;min-height:calc(100dvh - 180px)
+    }
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-head{padding:10px 12px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-mobile-back{display:inline-flex}
+    #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none}
     .wa-api-layout{width:100%}
     .wa-api-layout .wa-config-fields{grid-template-columns:1fr}
     .wa-api-layout .wa-config-field:last-child{grid-column:auto}
@@ -5399,6 +5415,11 @@ function sincronizarSub(){
 }
 
 function ir(page){
+  const paginaAnterior = paginaAtual();
+  if (page === 'whatsapp' && paginaAnterior !== 'whatsapp'){
+    const chat = document.getElementById('pg-whatsapp');
+    if (chat) chat.classList.remove('wa-mobile-thread-open');
+  }
   PAGES.forEach(p => document.getElementById('pg-' + p).classList.toggle('hidden', p !== page));
   if (page === 'perfil' && typeof renderPerfilIndicadores === 'function') renderPerfilIndicadores();
   if (page === 'planos' && typeof renderPerfilPlano === 'function') renderPerfilPlano();
@@ -5616,6 +5637,10 @@ function waRenderThread(){
   }
 
   cabecalho.innerHTML =
+    '<button type="button" class="wa-mobile-back" data-wa-back aria-label="' +
+      waEscape(textoUI('Voltar à lista de conversas')) + '">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>' +
+    '</button>' +
     '<span class="wa-avatar" aria-hidden="true">' + waEscape(waIniciais(conversa.nome)) + '</span>' +
     '<span class="wa-thread-contact"><strong>' + waEscape(textoUI(conversa.nome)) + '</strong>' +
     '<span>' + waEscape(conversa.telefone) + ' &#183; ' + waEscape(conversa.carro) + '</span></span>' +
@@ -5652,6 +5677,8 @@ function waAbrirConversa(id){
   waGuardarDemo();
   waRenderLista();
   waRenderThread();
+  const pagina = document.getElementById('pg-whatsapp');
+  if (pagina) pagina.classList.add('wa-mobile-thread-open');
 }
 
 function waAdicionarMensagem(direcao,texto,extra){
@@ -5674,6 +5701,10 @@ function waAdicionarMensagem(direcao,texto,extra){
 const waPagina = document.getElementById('pg-whatsapp');
 if (waPagina){
   waPagina.addEventListener('click', e => {
+    if (e.target.closest('[data-wa-back]')){
+      waPagina.classList.remove('wa-mobile-thread-open');
+      return;
+    }
     const filtro = e.target.closest('[data-wa-filter]');
     if (filtro){
       waDemoFiltro = filtro.dataset.waFilter === 'nao-lidas' ? 'nao-lidas' : 'todas';
@@ -10018,6 +10049,7 @@ Object.assign(T.en, {
   "Abrir":"Open",
   "Chat":"Chat",
   "WhatsApp Business":"WhatsApp Business",
+  "Voltar à lista de conversas":"Back to conversation list",
   "Conversas WhatsApp Business.":"WhatsApp Business conversations.",
   "Conversas de clientes em demonstração":"Customer conversations in demo",
   "Conversas e integração WhatsApp Business":"Conversations and WhatsApp Business integration",
@@ -10075,6 +10107,7 @@ Object.assign(T.fr, {
   "Abrir":"Ouvrir",
   "Chat":"Discussion",
   "WhatsApp Business":"WhatsApp Business",
+  "Voltar à lista de conversas":"Retour à la liste des conversations",
   "Conversas WhatsApp Business.":"Conversations WhatsApp Business.",
   "Conversas de clientes em demonstração":"Conversations clients de démonstration",
   "Conversas e integração WhatsApp Business":"Conversations et intégration WhatsApp Business",
@@ -10132,6 +10165,7 @@ Object.assign(T.de, {
   "Abrir":"Öffnen",
   "Chat":"Chat",
   "WhatsApp Business":"WhatsApp Business",
+  "Voltar à lista de conversas":"Zurück zur Gesprächsliste",
   "Conversas WhatsApp Business.":"WhatsApp-Business-Gespräche.",
   "Conversas de clientes em demonstração":"Kundengespräche in der Demo",
   "Conversas e integração WhatsApp Business":"Chats und WhatsApp-Business-Integration",
@@ -10189,6 +10223,7 @@ Object.assign(T.zh, {
   "Abrir":"打开",
   "Chat":"聊天",
   "WhatsApp Business":"WhatsApp Business",
+  "Voltar à lista de conversas":"返回对话列表",
   "Conversas WhatsApp Business.":"WhatsApp Business 对话。",
   "Conversas de clientes em demonstração":"客户对话演示",
   "Conversas e integração WhatsApp Business":"对话与 WhatsApp Business 集成",
