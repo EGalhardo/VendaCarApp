@@ -5744,10 +5744,24 @@ function ir(page){
 
 /* WhatsApp Business — caixa de demonstração local, sem chamadas à Meta */
 const WA_DEMO_STORAGE_KEY = 'vendacar_whatsapp_demo_v1';
+const WA_DEMO_CONTEUDO_VERSAO_KEY = 'vendacar_whatsapp_demo_content_version';
+const WA_DEMO_CONTEUDO_VERSAO = 2;
 const WA_FILE_DB_PREFIX = 'wa-chat-file:';
 const WA_FILE_MAX_BYTES = 10 * 1024 * 1024;
 const WA_FILE_MAX_BATCH = 5;
 const WA_MAX_CONVERSAS = 40;
+const WA_DEMO_PREFIXOS_MENSAGENS = {
+  'demo-paulo-manuel':'paulo-',
+  'demo-ana-costa':'ana-',
+  'demo-catarina-manuel':'catarina-',
+  'demo-jose-pedro':'jose-',
+  'demo-elisabete-joaquim':'elisabete-',
+  'demo-fernando-mateus':'fernando-',
+  'demo-lucia-miguel':'lucia-',
+  'demo-antonio-paulo':'antonio-',
+  'demo-isabel-santos':'isabel-',
+  'demo-eduardo-mendes':'eduardo-'
+};
 let waDemoConversas = [];
 let waDemoAtivaId = '';
 let waDemoFiltro = 'todas';
@@ -5764,85 +5778,128 @@ function waDadosDemoIniciais(){
       id:'demo-paulo-manuel', nome:'Paulo Manuel', telefone:'+244 923 *** 222',
       carro:'Mitsubishi Pajero 2017', naoLidas:1,
       mensagens:[
-        {id:'paulo-1',direcao:'in',texto:'O Pajero ainda está disponível?',ts:haMin(95)},
-        {id:'paulo-2',direcao:'out',texto:'Sim, Paulo. Posso preparar uma proposta com as opções de entrada.',ts:haMin(88)}
+        {id:'paulo-1',direcao:'in',texto:'Boa tarde. O Mitsubishi Pajero 2017 ainda está disponível? Pode enviar o preço e as condições de compra?',ts:haMin(95)},
+        {id:'paulo-2',direcao:'out',texto:'Boa tarde, Paulo. Está disponível. Vou preparar o orçamento com o valor do automóvel, o IVA e as opções de pagamento.',ts:haMin(88)},
+        {id:'paulo-3',direcao:'in',texto:'Tenho preferência por dar uma entrada e pagar o restante em prestações. Que prazos posso escolher?',ts:haMin(82)},
+        {id:'paulo-4',direcao:'out',texto:'Posso comparar diferentes prazos e incluir também o valor para pagamento à vista. Que entrada pretende considerar?',ts:haMin(76)}
       ]
     },
     {
       id:'demo-ana-costa', nome:'Ana Costa', telefone:'+244 923 *** 333',
       carro:'Suzuki Swift 2020', naoLidas:1,
       mensagens:[
-        {id:'ana-1',direcao:'out',texto:'Olá, Ana! Segue a proposta para o Suzuki Swift.',ts:haMin(260)},
-        {id:'ana-2',direcao:'in',texto:'Obrigada. Vou analisar e depois dou uma resposta.',ts:haMin(240)}
+        {id:'ana-1',direcao:'out',texto:'Ana, preparei a proposta para o Suzuki Swift 2020 com o valor à vista e uma opção de pagamento em prestações.',ts:haMin(260)},
+        {id:'ana-2',direcao:'in',texto:'Obrigada. O total já inclui o IVA? O desconto para pagamento à vista também está indicado?',ts:haMin(250)},
+        {id:'ana-3',direcao:'out',texto:'Sim. A proposta discrimina o preço, o desconto, o IVA e o total. Também posso ajustar a simulação da entrada.',ts:haMin(245)},
+        {id:'ana-4',direcao:'in',texto:'Perfeito. Quero comparar o pagamento à vista com uma entrada e prestações.',ts:haMin(240)}
       ]
     },
     {
       id:'demo-catarina-manuel', nome:'Catarina Manuel', telefone:'+244 923 *** 444',
       carro:'Toyota Corolla 2018', naoLidas:1,
       mensagens:[
-        {id:'catarina-1',direcao:'in',texto:'Boa tarde! O Toyota Corolla 2018 ainda está disponível?',ts:haMin(16)},
-        {id:'catarina-2',direcao:'out',texto:'Boa tarde, Catarina. Sim, continua disponível.',ts:haMin(12)},
-        {id:'catarina-3',direcao:'in',texto:'Pode enviar as condições de pagamento?',ts:haMin(5)}
+        {id:'catarina-1',direcao:'in',texto:'Boa tarde! O Toyota Corolla 2018 ainda está disponível? Gostava de receber um orçamento.',ts:haMin(16)},
+        {id:'catarina-2',direcao:'out',texto:'Boa tarde, Catarina. Sim, está disponível. Vou incluir no orçamento o preço e o total com IVA.',ts:haMin(12)},
+        {id:'catarina-3',direcao:'in',texto:'Pode indicar as opções de entrada e pagamento em 12, 24 ou 36 prestações?',ts:haMin(8)},
+        {id:'catarina-4',direcao:'out',texto:'Claro. Vou apresentar essas modalidades e o valor para pagamento à vista para poder comparar.',ts:haMin(5)}
       ]
     },
     {
       id:'demo-jose-pedro', nome:'José Pedro', telefone:'+244 923 *** 555',
       carro:'Hyundai Tucson 2019', naoLidas:0,
       mensagens:[
-        {id:'jose-1',direcao:'in',texto:'Gostaria de saber mais sobre o Hyundai Tucson.',ts:haMin(22)},
-        {id:'jose-2',direcao:'out',texto:'Claro, José. Posso preparar uma simulação com entrada e prestações.',ts:haMin(12)}
+        {id:'jose-1',direcao:'in',texto:'Estou interessado no Hyundai Tucson 2019. Pode preparar uma proposta com entrada e saldo parcelado?',ts:haMin(22)},
+        {id:'jose-2',direcao:'out',texto:'Claro, José. Posso simular a entrada que pretende e mostrar diferentes prazos para o saldo.',ts:haMin(18)},
+        {id:'jose-3',direcao:'in',texto:'Quero comparar 24 e 36 meses. A proposta mostra todos os encargos e o total?',ts:haMin(15)},
+        {id:'jose-4',direcao:'out',texto:'Sim. A proposta discrimina os valores e as prestações estimadas; a aprovação final depende do financiamento.',ts:haMin(12)}
       ]
     },
     {
       id:'demo-elisabete-joaquim', nome:'Elisabete Joaquim', telefone:'+244 923 *** 666',
       carro:'Mitsubishi Pajero 2017', naoLidas:1,
       mensagens:[
-        {id:'elisabete-1',direcao:'in',texto:'Aceitam retoma de outra viatura?',ts:haMin(31)},
-        {id:'elisabete-2',direcao:'out',texto:'Sim, Elisabete. Podemos avaliar a sua viatura na loja.',ts:haMin(28)},
-        {id:'elisabete-3',direcao:'in',texto:'Perfeito, vou passar amanhã.',ts:haMin(24)}
+        {id:'elisabete-1',direcao:'in',texto:'Tenho interesse no Mitsubishi Pajero 2017. Aceitam a retoma da minha viatura como parte da entrada?',ts:haMin(31)},
+        {id:'elisabete-2',direcao:'out',texto:'Podemos avaliar a sua viatura e, depois da avaliação, actualizar o orçamento com o valor considerado.',ts:haMin(28)},
+        {id:'elisabete-3',direcao:'in',texto:'Esse valor pode reduzir o saldo que fica por pagar?',ts:haMin(26)},
+        {id:'elisabete-4',direcao:'out',texto:'Sim. Após a avaliação, apresentamos a entrada e as opções de prestações com o saldo recalculado.',ts:haMin(24)}
       ]
     },
     {
       id:'demo-fernando-mateus', nome:'Fernando Mateus', telefone:'+244 923 *** 777',
       carro:'Chevrolet Sport 2026', naoLidas:0,
       mensagens:[
-        {id:'fernando-1',direcao:'in',texto:'Podemos marcar uma visita para sexta-feira?',ts:haMin(42)},
-        {id:'fernando-2',direcao:'out',texto:'Claro, Fernando. Que horário seria melhor para si?',ts:haMin(34)}
+        {id:'fernando-1',direcao:'in',texto:'Quero conhecer o Chevrolet Sport 2026 e receber uma proposta de compra. Podemos marcar uma visita?',ts:haMin(42)},
+        {id:'fernando-2',direcao:'out',texto:'Claro, Fernando. Posso levar a simulação com preço, entrada e modalidades de pagamento.',ts:haMin(39)},
+        {id:'fernando-3',direcao:'in',texto:'Sexta-feira às 10h seria bom. Inclua, por favor, a opção de 36 prestações.',ts:haMin(36)},
+        {id:'fernando-4',direcao:'out',texto:'Combinado. Vou preparar o orçamento com essa modalidade para analisarmos durante a visita.',ts:haMin(34)}
       ]
     },
     {
       id:'demo-lucia-miguel', nome:'Lúcia Miguel', telefone:'+244 923 *** 888',
       carro:'Kia EV9 2026', naoLidas:1,
       mensagens:[
-        {id:'lucia-1',direcao:'out',texto:'Olá, Lúcia. Conseguiu analisar a proposta?',ts:haMin(51)},
-        {id:'lucia-2',direcao:'in',texto:'Sim, tenho interesse. Podemos rever a entrada?',ts:haMin(45)}
+        {id:'lucia-1',direcao:'out',texto:'Olá, Lúcia. Enviei a proposta do Kia EV9 2026 com as opções de pagamento.',ts:haMin(51)},
+        {id:'lucia-2',direcao:'in',texto:'Já analisei. Tenho interesse, mas gostaria de aumentar a entrada para reduzir as prestações.',ts:haMin(48)},
+        {id:'lucia-3',direcao:'out',texto:'Posso actualizar o orçamento e comparar os valores das prestações com a nova entrada.',ts:haMin(46)},
+        {id:'lucia-4',direcao:'in',texto:'Obrigada. Pode mostrar também a diferença entre 12 e 24 meses?',ts:haMin(45)}
       ]
     },
     {
       id:'demo-antonio-paulo', nome:'António Paulo', telefone:'+244 923 *** 999',
       carro:'Toyota Hilux 2020', naoLidas:0,
       mensagens:[
-        {id:'antonio-1',direcao:'in',texto:'A Toyota Hilux ainda está disponível?',ts:haMin(64)},
-        {id:'antonio-2',direcao:'out',texto:'Sim, António. Posso enviar-lhe uma proposta actualizada.',ts:haMin(54)}
+        {id:'antonio-1',direcao:'in',texto:'A Toyota Hilux 2020 está disponível? Gostava de saber o valor para pagamento à vista e a crédito.',ts:haMin(64)},
+        {id:'antonio-2',direcao:'out',texto:'Está disponível, António. Vou preparar uma proposta com o desconto à vista e as opções de financiamento.',ts:haMin(60)},
+        {id:'antonio-3',direcao:'in',texto:'No orçamento consigo ver o preço original, o desconto e o total com IVA?',ts:haMin(57)},
+        {id:'antonio-4',direcao:'out',texto:'Sim. Esses valores ficam discriminados para comparar as condições antes de decidir.',ts:haMin(54)}
       ]
     },
     {
       id:'demo-isabel-santos', nome:'Isabel Santos', telefone:'+244 923 *** 101',
       carro:'Suzuki Swift 2020', naoLidas:1,
       mensagens:[
-        {id:'isabel-1',direcao:'out',texto:'Olá, Isabel. Seguem os detalhes do Suzuki Swift.',ts:haMin(73)},
-        {id:'isabel-2',direcao:'in',texto:'Obrigada. Qual é o consumo médio?',ts:haMin(65)}
+        {id:'isabel-1',direcao:'in',texto:'Estou a considerar comprar o Suzuki Swift 2020. Pode enviar uma proposta com pagamento à vista e em prestações?',ts:haMin(73)},
+        {id:'isabel-2',direcao:'out',texto:'Claro, Isabel. Vou preparar as duas opções e indicar a entrada e o saldo em cada modalidade.',ts:haMin(70)},
+        {id:'isabel-3',direcao:'in',texto:'Gostava de comparar o plano de 24 meses com o pagamento à vista.',ts:haMin(67)},
+        {id:'isabel-4',direcao:'out',texto:'Perfeito. Vou deixar os valores lado a lado no orçamento para facilitar a comparação.',ts:haMin(65)}
       ]
     },
     {
       id:'demo-eduardo-mendes', nome:'Eduardo Mendes', telefone:'+244 923 *** 202',
       carro:'Toyota Hilux 2020', naoLidas:0,
       mensagens:[
-        {id:'eduardo-1',direcao:'in',texto:'Recebi a proposta. Posso analisá-la com calma?',ts:haMin(88)},
-        {id:'eduardo-2',direcao:'out',texto:'Com certeza, Eduardo. Estou disponível se tiver dúvidas.',ts:haMin(78)}
+        {id:'eduardo-1',direcao:'in',texto:'Recebi o orçamento da Toyota Hilux 2020. Pode rever a proposta com uma entrada maior?',ts:haMin(88)},
+        {id:'eduardo-2',direcao:'out',texto:'Sim, Eduardo. Posso actualizar a entrada e recalcular o saldo e as prestações.',ts:haMin(85)},
+        {id:'eduardo-3',direcao:'in',texto:'Quero comparar essa opção com o pagamento à vista e com 24 prestações.',ts:haMin(81)},
+        {id:'eduardo-4',direcao:'out',texto:'Vou preparar a comparação no orçamento para podermos confirmar a modalidade mais conveniente.',ts:haMin(78)}
       ]
     }
   ];
+}
+
+function waMigrarConteudoDemo(conversas,padroes){
+  const versaoGuardada = Number(lsGet(WA_DEMO_CONTEUDO_VERSAO_KEY)) || 0;
+  if (versaoGuardada >= WA_DEMO_CONTEUDO_VERSAO) return false;
+  const padraoPorId = new Map(padroes.map(c => [c.id,c]));
+  let atualizou = false;
+  conversas.forEach(conversa => {
+    const padrao = padraoPorId.get(conversa.id);
+    if (!padrao) return;
+    const prefixoDemo = WA_DEMO_PREFIXOS_MENSAGENS[conversa.id];
+    const limiteMensagensUtilizador = Math.max(0,100 - padrao.mensagens.length);
+    const mensagensUtilizadorOrdenadas = conversa.mensagens
+      .filter(m => !prefixoDemo || !String(m.id || '').startsWith(prefixoDemo))
+      .sort((a,b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
+    const mensagensDoUtilizador = limiteMensagensUtilizador
+      ? mensagensUtilizadorOrdenadas.slice(-limiteMensagensUtilizador)
+      : [];
+    conversa.mensagens = padrao.mensagens.concat(mensagensDoUtilizador)
+      .sort((a,b) => (Number(a.ts) || 0) - (Number(b.ts) || 0))
+      .slice(0,100);
+    if (!conversa.carro) conversa.carro = padrao.carro;
+    atualizou = true;
+  });
+  return atualizou;
 }
 
 function waNormalizarDemo(lista){
@@ -5942,7 +5999,14 @@ function waCarregarDemo(){
   waDemoConversas = listaSemMaria && listaSemMaria.length
     ? listaSemMaria.concat(padroesEmFalta).slice(0,WA_MAX_CONVERSAS)
     : padroes.slice(0,WA_MAX_CONVERSAS);
-  if (!listaSemMaria || !listaSemMaria.length || removeuMaria || padroesEmFalta.length) waGuardarDemo();
+  const atualizouConteudoDemo = waMigrarConteudoDemo(waDemoConversas,padroes);
+  const precisaGuardar = !listaSemMaria || !listaSemMaria.length || removeuMaria ||
+    padroesEmFalta.length || atualizouConteudoDemo;
+  if (precisaGuardar){
+    const guardado = waGuardarDemo();
+    if (guardado && Number(lsGet(WA_DEMO_CONTEUDO_VERSAO_KEY)) < WA_DEMO_CONTEUDO_VERSAO)
+      lsSet(WA_DEMO_CONTEUDO_VERSAO_KEY,String(WA_DEMO_CONTEUDO_VERSAO));
+  }
   waDemoAtivaId = waDemoConversas[0] ? waDemoConversas[0].id : '';
   waDemoCarregada = true;
 }
