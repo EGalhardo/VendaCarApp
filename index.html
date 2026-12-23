@@ -1321,6 +1321,12 @@
     .wa-conversations,.wa-thread{height:min(690px,calc(100dvh - 200px));
       min-height:min(480px,calc(100dvh - 300px))}
   }
+  @media (min-width:1181px) and (orientation:landscape){
+    #pg-whatsapp .wa-page{gap:8px}
+  }
+  @media (min-width:1700px){
+    #pg-whatsapp{max-width:1537px}
+  }
   @media (max-width:600px), (max-width:1180px) and (orientation:portrait), (max-width:1180px) and (max-aspect-ratio:1/1), (max-width:1180px) and (orientation:landscape) and (max-height:600px){
     #pg-whatsapp{position:fixed;inset:58px 0 calc(56px + env(safe-area-inset-bottom));z-index:55;
       height:auto;min-height:0;margin:0;padding:10px 12px;overflow:hidden;background:#fff}
