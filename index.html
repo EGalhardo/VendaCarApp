@@ -556,10 +556,6 @@
     position:relative;transform-origin:50% 50%;
   }
   .nav .ico svg,.nav-item .ico svg{display:block}
-  /* O carro tem um viewBox panorâmico; a escala compensa a menor área visual. */
-  .nav[data-go="modelos"] .ico svg,.nav-item[data-go="modelos"] .ico svg{
-    transform:scale(1.2);overflow:visible
-  }
   .nav .ico .head,.nav-item .ico .head{transform-origin:12px 7px}
 
   /* Perfil  acena: inclina, a cabeca cresce e um anel sai dela */
@@ -1125,7 +1121,7 @@
   .wa-filter{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;
     color:var(--muted-2);font:inherit;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
   .wa-filter.on{border-color:#43A047;background:#43A047;color:#fff}
-  .wa-conversations{display:flex;flex-direction:column;height:calc(100dvh - 132px);
+  .wa-conversations{display:flex;flex-direction:column;height:min(900px,calc(100dvh - 132px));
     min-height:min(480px,calc(100dvh - 232px));
     border-right:1px solid var(--line)}
   .wa-conversation-list{display:flex;flex:1;flex-direction:column;gap:3px;min-height:0;overflow:auto;padding:0 10px 10px}
@@ -1147,7 +1143,7 @@
     line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
   .wa-unread{min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;
     flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff;font-size:10px;font-weight:800}
-  .wa-thread{display:flex;flex-direction:column;height:calc(100dvh - 132px);
+  .wa-thread{display:flex;flex-direction:column;height:min(900px,calc(100dvh - 132px));
     min-height:min(480px,calc(100dvh - 232px));overflow:hidden;
     background:#f2eee7}
   .wa-thread-head{display:flex;align-items:center;gap:11px;padding:15px 18px;background:#43A047;color:#fff}
@@ -1310,7 +1306,7 @@
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
     .wa-grid{grid-template-columns:minmax(230px,.9fr) minmax(0,1.3fr);gap:0}
-    .wa-conversations,.wa-thread{height:calc(100dvh - 132px);
+    .wa-conversations,.wa-thread{height:min(900px,calc(100dvh - 132px));
       min-height:min(480px,calc(100dvh - 232px))}
   }
   @media (min-width:1181px) and (orientation:landscape){
