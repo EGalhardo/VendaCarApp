@@ -1093,18 +1093,7 @@
   }
 
   /* Chat WhatsApp Business — demonstração local até a API Meta ser configurada */
-  .wa-page{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .wa-page-head{display:flex;align-items:center;gap:14px;min-width:0;padding:2px 2px 13px;
-    border-bottom:1px solid var(--line-2)}
-  .wa-page-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;
-    flex:0 0 auto;border-radius:13px;background:#43A047;color:#fff}
-  .wa-page-title{min-width:0}
-  .wa-page-title h2{margin:0;color:var(--ink);font-size:18px;font-weight:800;letter-spacing:-.2px;line-height:1.25}
-  .wa-page-title p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
-  .wa-page-state{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;
-    border:1px solid #f0dcb4;border-radius:999px;background:#fdf6e6;color:#8a6100;
-    font-size:11px;font-weight:800;white-space:nowrap}
-  .wa-page-state i{width:7px;height:7px;border-radius:50%;background:#d99b2b}
+  .wa-page{display:flex;flex-direction:column;gap:0;min-width:0}
   .wa-grid{display:grid;grid-template-columns:minmax(270px, .9fr) minmax(0, 1.6fr);
     gap:0;align-items:stretch;min-width:0;min-height:0;border:1px solid var(--gray-line);
     border-radius:16px;overflow:hidden;background:#fff}
@@ -1132,8 +1121,8 @@
   .wa-filter{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;
     color:var(--muted-2);font:inherit;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
   .wa-filter.on{border-color:#43A047;background:#43A047;color:#fff}
-  .wa-conversations{display:flex;flex-direction:column;height:min(690px,calc(100dvh - 200px));
-    min-height:min(480px,calc(100dvh - 300px));
+  .wa-conversations{display:flex;flex-direction:column;height:min(760px,calc(100dvh - 132px));
+    min-height:min(480px,calc(100dvh - 232px));
     border-right:1px solid var(--line)}
   .wa-conversation-list{display:flex;flex:1;flex-direction:column;gap:3px;min-height:0;overflow:auto;padding:0 10px 10px}
   .wa-conversation{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:11px 10px;
@@ -1154,8 +1143,8 @@
     line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
   .wa-unread{min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;
     flex:0 0 auto;border-radius:50%;background:#43A047;color:#fff;font-size:10px;font-weight:800}
-  .wa-thread{display:flex;flex-direction:column;height:min(690px,calc(100dvh - 200px));
-    min-height:min(480px,calc(100dvh - 300px));overflow:hidden;
+  .wa-thread{display:flex;flex-direction:column;height:min(760px,calc(100dvh - 132px));
+    min-height:min(480px,calc(100dvh - 232px));overflow:hidden;
     background:#f2eee7}
   .wa-thread-head{display:flex;align-items:center;gap:11px;padding:15px 18px;background:#43A047;color:#fff}
   .wa-thread-head .wa-avatar{width:40px;height:40px;background:rgba(255,255,255,.18);color:#fff}
@@ -1165,8 +1154,11 @@
   .wa-thread-contact{min-width:0;flex:1}
   .wa-thread-contact strong{display:block;overflow:hidden;color:#fff;font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
   .wa-thread-contact span{display:block;overflow:hidden;margin-top:3px;color:rgba(255,255,255,.82);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
-  .wa-demo-tag{padding:5px 8px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(255,255,255,.16);
-    color:#fff;font-size:10px;font-weight:850;letter-spacing:.3px}
+  .wa-thread-brand{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;max-width:230px;
+    padding:7px 10px;border:1px solid rgba(255,255,255,.42);border-radius:999px;
+    background:rgba(255,255,255,.16);color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+  .wa-thread-brand svg{width:18px;height:18px;display:block;flex:0 0 auto}
+  .wa-thread-brand span{overflow:hidden;text-overflow:ellipsis}
   .wa-message-list{display:flex;flex:1;flex-direction:column;gap:10px;min-height:0;max-height:none;
     overflow:auto;padding:18px;background:#f2eee7}
   .wa-message{max-width:78%;padding:10px 13px;border:1px solid #e3e9e5;border-radius:13px 13px 13px 4px;
@@ -1260,11 +1252,9 @@
   .wa-requirements summary{color:#367448;font-size:10px;font-weight:800;cursor:pointer}
   .wa-requirements ul{margin:8px 0 0;padding-left:17px;color:var(--muted);font-size:10px;line-height:1.55}
   .wa-requirements code{font-size:9px}
-  html[data-tema="escuro"] .wa-page-icon{background:#43A047;color:#fff}
-  html[data-tema="escuro"] .wa-page-head{border-bottom-color:#17375e}
-  html[data-tema="escuro"] .wa-page-title h2,html[data-tema="escuro"] .wa-panel-head h3,
+  html[data-tema="escuro"] .wa-panel-head h3,
   html[data-tema="escuro"] .wa-conversation-name,html[data-tema="escuro"] .wa-thread-contact strong{color:#eaf1fb}
-  html[data-tema="escuro"] .wa-page-title p,html[data-tema="escuro"] .wa-panel-caption,
+  html[data-tema="escuro"] .wa-panel-caption,
   html[data-tema="escuro"] .wa-count,html[data-tema="escuro"] .wa-conversation-time,
   html[data-tema="escuro"] .wa-conversation-preview,
   html[data-tema="escuro"] .wa-compose-note,
@@ -1277,13 +1267,11 @@
   html[data-tema="escuro"] .wa-requirements summary{color:#63dc92}
   html[data-tema="escuro"] .wa-new-chat{background:#071528;border-color:#17375e;color:#63dc92}
   html[data-tema="escuro"] .wa-new-chat:hover{background:#43A047;border-color:#43A047;color:#fff}
-  html[data-tema="escuro"] .wa-page-state{background:#2a1e04;border-color:#4a3608;color:#f0c15c}
   html[data-tema="escuro"] .wa-filter{background:#040d1f;border-color:#17375e;color:#93a7c4}
   html[data-tema="escuro"] .wa-filter.on,html[data-tema="escuro"] .wa-conversation.on,
   html[data-tema="escuro"] .wa-avatar,
   html[data-tema="escuro"] .wa-quote-icon{background:#43A047;border-color:#43A047;color:#fff}
   html[data-tema="escuro"] .wa-thread-head .wa-avatar{background:rgba(255,255,255,.18);color:#fff}
-  html[data-tema="escuro"] .wa-demo-tag{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.42);color:#fff}
   html[data-tema="escuro"] .wa-thread-contact span{color:rgba(255,255,255,.82)}
   html[data-tema="escuro"] .wa-conversation:hover:not(.on){background:#071a2e;border-color:#17375e;color:#eaf1fb}
   html[data-tema="escuro"] .wa-thread-head{border-bottom-color:#17375e}
@@ -1318,8 +1306,8 @@
   html[data-tema="escuro"] .wa-requirements{border-top-color:#17375e}
   @media (max-width:1180px){
     .wa-grid{grid-template-columns:minmax(230px,.9fr) minmax(0,1.3fr);gap:0}
-    .wa-conversations,.wa-thread{height:min(690px,calc(100dvh - 200px));
-      min-height:min(480px,calc(100dvh - 300px))}
+    .wa-conversations,.wa-thread{height:min(760px,calc(100dvh - 132px));
+      min-height:min(480px,calc(100dvh - 232px))}
   }
   @media (min-width:1181px) and (orientation:landscape){
     #pg-whatsapp .wa-page{gap:8px}
@@ -1332,12 +1320,6 @@
       height:auto;min-height:0;margin:0;padding:10px 12px;overflow:hidden;background:#fff}
     html[data-tema="escuro"] #pg-whatsapp{background:#040d1f}
     .wa-page{height:100%;min-height:0;gap:10px}
-    .wa-page-head{align-items:center;gap:9px;padding:0 0 9px}
-    .wa-page-icon{width:36px;height:36px;border-radius:11px}
-    .wa-page-title{flex:1}
-    .wa-page-title h2{font-size:15px;line-height:1.15}
-    .wa-page-title p{display:none}
-    .wa-page-state{height:28px;margin-left:auto;padding:0 8px;gap:6px;font-size:9px}
     #pg-whatsapp .wa-grid{height:auto;min-height:0;flex:1 1 auto;grid-template-columns:minmax(0,1fr);
       grid-template-rows:minmax(0,1fr);gap:0;border-radius:15px;
       box-shadow:0 4px 16px rgba(23,48,32,.055)}
@@ -1362,7 +1344,6 @@
     #pg-whatsapp .wa-conversation-time{font-size:9.5px}
     #pg-whatsapp .wa-conversation-preview{margin-top:3px;font-size:11px}
     #pg-whatsapp .wa-thread{display:none}
-    #pg-whatsapp.wa-mobile-thread-open .wa-page-head,
     #pg-whatsapp.wa-mobile-thread-open .wa-grid>[aria-label="Lista de conversas"]{display:none}
     #pg-whatsapp.wa-mobile-thread-open{inset:58px 0 calc(56px + env(safe-area-inset-bottom));padding:0;background:#f2eee7}
     html[data-tema="escuro"] #pg-whatsapp.wa-mobile-thread-open{background:#030a18}
@@ -1379,7 +1360,8 @@
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-head .wa-avatar{width:38px;height:38px}
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-contact strong{font-size:13px}
     #pg-whatsapp.wa-mobile-thread-open .wa-thread-contact span{font-size:10px}
-    #pg-whatsapp.wa-mobile-thread-open .wa-demo-tag{padding:4px 7px;font-size:9px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-brand{gap:4px;max-width:132px;padding:4px 5px;font-size:9px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-brand svg{width:15px;height:15px}
     #pg-whatsapp.wa-mobile-thread-open .wa-message-list{min-height:0;max-height:none;gap:9px;padding:10px 12px}
     #pg-whatsapp.wa-mobile-thread-open .wa-message{max-width:min(88%,480px);padding:9px 11px;
       border-radius:14px 14px 14px 5px;font-size:12.5px;line-height:1.48}
@@ -1402,15 +1384,14 @@
   }
   @media (max-width:380px){
     #pg-whatsapp{padding-left:10px;padding-right:10px}
-    #pg-whatsapp .wa-page-head{gap:7px}
-    #pg-whatsapp .wa-page-icon{width:34px;height:34px}
-    #pg-whatsapp .wa-page-title h2{font-size:14px}
-    #pg-whatsapp .wa-page-state{height:26px;padding:0 7px;font-size:9px}
     #pg-whatsapp .wa-conversations .wa-panel-head{padding-left:12px;padding-right:12px}
     #pg-whatsapp .wa-search{padding-left:12px;padding-right:12px}
     #pg-whatsapp .wa-filter-row{padding-left:12px;padding-right:12px}
     #pg-whatsapp .wa-conversation{gap:8px;padding-left:7px;padding-right:7px}
     #pg-whatsapp .wa-conversation .wa-avatar{width:39px;height:39px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-brand{width:30px;max-width:30px;justify-content:center;padding:4px 5px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-brand svg{width:14px;height:14px}
+    #pg-whatsapp.wa-mobile-thread-open .wa-thread-brand span{display:none}
     #pg-whatsapp.wa-mobile-thread-open .wa-attach-toggle{width:40px;height:40px}
     #pg-whatsapp.wa-mobile-thread-open .wa-compose .btn{width:40px;min-width:40px;height:40px}
     #pg-whatsapp.wa-mobile-thread-open .wa-compose textarea{min-height:40px;padding-left:11px;padding-right:11px}
@@ -3526,22 +3507,8 @@ setTimeout(function(){
     </section>
 
     <!-- ---------- CHAT WHATSAPP BUSINESS ---------- -->
-    <section id="pg-whatsapp" class="hidden" aria-labelledby="ttWhatsAppChat">
+    <section id="pg-whatsapp" class="hidden" aria-label="Chat WhatsApp Business">
       <div class="wa-page">
-        <div class="wa-page-head">
-          <div class="wa-page-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.5 11.5a8.4 8.4 0 0 1-12.1 7.6L3 21l1.8-5.4A8.4 8.4 0 1 1 20.5 11.5Z"/>
-              <path d="M8.5 9.2c.5 2.2 2.2 3.9 4.5 4.6l1-1.1 2 .9-.3 1.6c-.1.5-.6.8-1.1.8-3.9-.4-7.1-3.5-7.6-7.4-.1-.5.3-1 .8-1.1l1.5-.3.9 2z"/>
-            </svg>
-          </div>
-          <div class="wa-page-title">
-            <h2 id="ttWhatsAppChat">WhatsApp Business</h2>
-            <p>Conversas de clientes em demonstra&#231;&#227;o</p>
-          </div>
-          <span class="wa-page-state"><i aria-hidden="true"></i>API n&#227;o ligada</span>
-        </div>
-
         <div class="wa-grid">
           <aside class="wa-panel wa-conversations" aria-label="Lista de conversas">
             <div class="wa-panel-head">
@@ -5701,7 +5668,7 @@ const TITLES = {
   perfil:['Perfil','Dados da loja e prefer\u00EAncias'],
   planos:['Planos','Compare os planos e escolha o mais adequado à sua loja.'],
   modelosmsg:['Modelos de Mensagem','Escolha o modelo de mensagem usado nos or\u00E7amentos e envios do app.'],
-  whatsapp:['Chat','Conversas WhatsApp Business.'],
+  whatsapp:['Chat',''],
   'whatsapp-api':['Integra\u00E7\u00E3o da API','Liga\u00E7\u00E3o segura no servidor']
 };
 const PAGES = ['modelos','detalhe','orcamento','listaorc','orcdetalhe','clientes','cliente','vendas','perfil','planos','modelosmsg','whatsapp','whatsapp-api'];
@@ -5736,7 +5703,10 @@ function ir(page){
 
   document.getElementById('barTitle').textContent = TITLES[page][0];
   const barSub = document.getElementById('barSub');
-  if (barSub) barSub.textContent = TITLES[page][1];
+  if (barSub){
+    barSub.textContent = TITLES[page][1];
+    barSub.hidden = !TITLES[page][1];
+  }
   setTimeout(sincronizarSub, 0);
   const voltar = (page === 'detalhe' || page === 'orcamento' || page === 'cliente' || page === 'orcdetalhe' || page === 'planos' || page === 'modelosmsg' || page === 'whatsapp-api');
   document.getElementById('btnBack').style.visibility = voltar ? 'visible' : 'hidden';
@@ -6181,6 +6151,7 @@ function waRenderThread(){
 
   const dadosContacto = waEscape(conversa.telefone) +
     (conversa.carro ? ' &#183; ' + waEscape(conversa.carro) : '');
+  const marcaWhatsApp = waEscape(textoUI('WhatsApp Business'));
   cabecalho.innerHTML =
     '<button type="button" class="wa-mobile-back" data-wa-back aria-label="' +
       waEscape(textoUI('Voltar à lista de conversas')) + '">' +
@@ -6189,7 +6160,11 @@ function waRenderThread(){
     '<span class="wa-avatar" aria-hidden="true">' + waEscape(waIniciais(conversa.nome)) + '</span>' +
     '<span class="wa-thread-contact"><strong>' + waEscape(textoUI(conversa.nome)) + '</strong>' +
     '<span>' + dadosContacto + '</span></span>' +
-    '<span class="wa-demo-tag">DEMO</span>';
+    '<span class="wa-thread-brand" aria-label="' + marcaWhatsApp + '" title="' + marcaWhatsApp + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M20.5 11.5a8.4 8.4 0 0 1-12.1 7.6L3 21l1.8-5.4A8.4 8.4 0 1 1 20.5 11.5Z"/>' +
+        '<path d="M8.5 9.2c.5 2.2 2.2 3.9 4.5 4.6l1-1.1 2 .9-.3 1.6c-.1.5-.6.8-1.1.8-3.9-.4-7.1-3.5-7.6-7.4-.1-.5.3-1 .8-1.1l1.5-.3.9 2z"/>' +
+      '</svg><span>' + marcaWhatsApp + '</span></span>';
 
   mensagens.innerHTML = conversa.mensagens.map(m => {
     const classe = m.direcao === 'out' ? ' out' : '';
